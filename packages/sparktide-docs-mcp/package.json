@@ -1,0 +1,28 @@
+{
+  "name": "@sparktide/docs-mcp",
+  "version": "0.2.0",
+  "description": "SparkTide (启澜) 0.2.0 官方文档 MCP Server (stdio) 与开发者 CLI，内置离线索引，零第三方依赖。",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "sparktide-docs-mcp": "./bin/sparktide-docs.mjs",
+    "sparktide-docs": "./bin/sparktide-docs.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/mcp-index.json",
+    "README.md"
+  ],
+  "keywords": [
+    "sparktide",
+    "mcp",
+    "model-context-protocol",
+    "cli",
+    "docs",
+    "ai-agent"
+  ]
+}

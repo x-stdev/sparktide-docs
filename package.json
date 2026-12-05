@@ -11,7 +11,8 @@
     "docs:examples": "python scripts/package-examples.py",
     "docs:api": "node scripts/generate-reference.mjs",
     "docs:check:design": "node scripts/check-docs-design.mjs",
-    "docs:skills": "python scripts/package-skills.py"
+    "docs:skills": "python scripts/package-skills.py",
+    "docs:ai": "node scripts/generate-ai-artifacts.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4"

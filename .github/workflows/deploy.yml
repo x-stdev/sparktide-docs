@@ -35,6 +35,8 @@ jobs:
         run: npm run docs:api
       - name: Package versioned Agent Skills
         run: npm run docs:skills
+      - name: Generate AI artifacts (llms.txt and MCP index)
+        run: npm run docs:ai
       - name: Build
         env:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}/
