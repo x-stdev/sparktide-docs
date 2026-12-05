@@ -23,7 +23,7 @@ Java 17 的同一 Starter 支持 Spring Boot 3.5.7 与 4.0.8。宿主使用自�
 | 模块（`fun.stdev.sparktide`） | 适用环境 | 核心职责 | 详情 |
 | --- | --- | --- | --- |
 | `sdk-spring-boot-starter` | **Java 17 + Spring Boot 3.5.7 或 4.0.8**（Jakarta） | 默认推荐；自动扫描注解、挂载 `/api/ai`、管理注册生命周期（传递 `sdk-java`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
-| `sdk-spring-boot2-starter` | **Java 8 + Spring Boot 2.6.6**（javax） | 兼容旧版 Spring Boot 2 工程，配置键与 Boot 4 完全一致（传递 `sdk-java8`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
+| `sdk-spring-boot2-starter` | **Java 8 + Spring Boot 2.6.6**（javax） | 兼容旧版 Spring Boot 2 工程，配置键与 Boot 3/4 完全一致（传递 `sdk-java8`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
 | `sdk-kotlin` | **Java 17 + Kotlin**（2.3.20） | 提供协程挂起工具、Kotlin DSL、挂起权限判定与 `chatAs`（基于 `sdk-java`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
 | `sdk-java` | **Java 17（非 Spring）** | 公开客户端 `PlatformClient` 与注解/上下文契约，无 Spring 时手动接入 | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
 | `sdk-java8` | **Java 8（非 Spring）** | 与 `sdk-java` 同包名、同 API，字节码目标 Java 8 | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |

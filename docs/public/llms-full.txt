@@ -234,6 +234,8 @@ docker run -d --name sparktide --stop-timeout 75 `
   ghcr.io/x-stdev/sparktide-platform:0.2.1
 ```
 
+
+
 2. 检查平台是否就绪：
 
 ```powershell
@@ -286,6 +288,8 @@ class BusinessModel : OpenAICompatibleProvider.Model()
 )
 class OpsAssistant
 ```
+
+
 
 把第 1 步复制出来的连接配置贴进 `application.yml`（开发联调阶段把 `deployment.mode` 设为 `DEVELOPMENT`，启动时会自动把你的声明同步到平台）：
 
@@ -364,6 +368,8 @@ new Vue({
   render: h => h(ChatPanel, {props: {agent: 'main'}}),
 }).$mount('#assistant');
 ```
+
+
 
 ---
 
@@ -487,6 +493,8 @@ pnpm add @sparktide/frontend-sdk@0.2.1 @sparktide/ui-basic@0.2.1
 yarn add @sparktide/frontend-sdk@0.2.1 @sparktide/ui-basic@0.2.1
 ```
 
+
+
 > React 支持 `>=18 <20`，Vue 支持 `2.6+` 与 `3.5+`（Vue 2 子路径不会引入 Vue 3 运行时）。
 
 ## 4. 推荐 6 步接入顺序
@@ -565,6 +573,8 @@ dependencies {
 </dependency>
 ```
 
+
+
 - **Java 8 / Spring Boot 2.6.6**：把 `sdk-spring-boot-starter` 换成 `sdk-spring-boot2-starter`（不要在同一个服务里同时引入 `sdk-java` 和 `sdk-java8`）。
 - **其他模型厂商**：DeepSeek 用 `sdk-model-deepseek`、官方 OpenAI 用 `sdk-model-openai`、本地 Ollama 用 `sdk-model-ollama`。
 
@@ -621,6 +631,8 @@ class BusinessModel : OpenAICompatibleProvider.Model()
 class OpsAssistant
 ```
 
+
+
 > 请把 `example-chat-model` 换成你的模型厂商真实模型 ID。一个应用内最多只允许一个 `defaultAgent = true` 的默认助手。
 
 如果使用 DeepSeek（注意 Kotlin 字符串里 `${` 要转义为 `\${`）：
@@ -642,6 +654,8 @@ class BusinessDeepSeekProvider : DeepSeekProvider()
     streaming = Support.SUPPORTED, toolCalling = Support.SUPPORTED)
 class BusinessModel : DeepSeekProvider.Model()
 ```
+
+
 
 `@Agent` 还支持按需配置安全护栏参数：单次对话最大思考步数 `maxSteps`（默认 `8`）、最大工具调用次数 `maxToolCalls`（默认 `8`）、单次等待上限 `timeoutSeconds`（默认 `60`，不能超过 `60` 秒）。
 
@@ -678,6 +692,8 @@ class EquipmentStatusTool {
 }
 ```
 
+
+
 ### 高危写操作工具（强制用户弹窗确认 + 防重复执行）
 
 凡是会修改数据或触发外部动作的工具，加上 `confirmation = Confirmation.REQUIRED`：执行前会在前端聊天窗里弹窗请用户点击「同意」；同时把 `context.callId()` 作为你的业务幂等键，防止网络异常导致重复执行：
@@ -701,6 +717,8 @@ fun execute(input: Input, context: ToolContext): Output =
     equipmentService.restart(input.equipmentId, context.callId())
 ```
 
+
+
 ### 接入你现有的知识检索
 
 > **```java [Java]**
@@ -715,6 +733,8 @@ public KnowledgeResult retrieve(KnowledgeQuery query, KnowledgeContext context) 
 fun retrieve(query: KnowledgeQuery, context: KnowledgeContext): KnowledgeResult =
     runbooks.search(context.tenantId(), query.query(), query.topK())
 ```
+
+
 
 如果想把工具返回的数据渲染成业务卡片，在工具方法上补一个 `@RenderWith("组件名", version = "1.0.0")`，前端用同名组件接收即可，见 [自定义界面](./自定义界面.md)。
 
@@ -831,6 +851,8 @@ fun businessPrincipalMapper(): BusinessPrincipalMapper = BusinessPrincipalMapper
 }
 ```
 
+
+
 > 未登录或匿名用户会被直接拦截返回 `401`，不会进入启澜平台。
 
 ### 复用原有功能权限与数据权限
@@ -864,6 +886,8 @@ val bearer = auth.token()
 val shiroToken = auth.header("token")
 equipmentClient.call(bearer, input.equipmentId)
 ```
+
+
 
 > **安全提醒**：`context.authentication()` 仅在当次工具执行期间有效，且属于敏感凭据——只可传给受信任的下游业务接口，**绝对不要**写进工具返回值、日志或聊天消息里。如果你要转发非默认自定义登录头，配置 `sparktide.authentication.headers` 时记得把仍需使用的 `Authorization` / `Cookie` 一并写上。
 
@@ -942,6 +966,8 @@ export const ai = createClient({
 });
 ```
 
+
+
 ### Cookie / Session 登录
 
 > **```ts [TypeScript]**
@@ -960,6 +986,8 @@ auth: {
 }
 ```
 
+
+
 ### 自定义请求头（如 Shiro）
 
 > **```ts [TypeScript]**
@@ -977,6 +1005,8 @@ auth: {
   identityKey: () => loginStore.sessionRevision,
 }
 ```
+
+
 
 > 如果使用同源 Cookie 且无需自定义头，直接省略 `auth` 即可。应用销毁不再使用时调用 `ai.dispose()` 清理订阅。
 
@@ -1022,6 +1052,8 @@ new Vue({
   render: h => h(ChatPanel, {props: {agent: 'main'}}),
 }).$mount('#assistant');
 ```
+
+
 
 **开箱即得的体验：**
 - **指定助手**：`agent="main"` 对应后端 `@Agent(name = "main")`；省略则使用后端默认助手。
@@ -1082,6 +1114,8 @@ export const CustomChat = Vue.extend({
 });
 ```
 
+
+
 ### 原生 JS / 无框架调用
 
 > **```ts [TypeScript]**
@@ -1107,6 +1141,8 @@ chat.setInput('查询设备');
 chat.send();
 ```
 
+
+
 如果只是一次性触发并等待结果（例如后台任务或按钮点击），可以直接用 `ai.chat.run`：
 
 > **```ts [TypeScript]**
@@ -1118,6 +1154,8 @@ const result = await task.completed();
 const task = await ai.chat.run({message: '查询设备', agent: 'main'});
 const result = await task.completed();
 ```
+
+
 
 ---
 
@@ -1243,6 +1281,8 @@ fun execute(input: Input, context: ToolContext): Output =
     equipmentService.status(input.equipmentId)
 ```
 
+
+
 ### 第二步：前端用 `defineAiComponent` 定义并注册卡片
 
 在发起对话前调用 `ai.registerComponents(...)` 注册（单个客户端最多注册 64 个不同 `名称@版本` 的卡片）：
@@ -1308,6 +1348,8 @@ export const equipmentStatus = defineAiComponent({
 });
 ```
 
+
+
 ### 卡片校验与生命周期说明
 
 - **严格字段校验**：`s.object` 默认拒绝未声明的多余属性，可选字段需显式标注 `.optional()`；数组用 `s.array(...)`，数组元素本身不能标为 optional。
@@ -1358,6 +1400,8 @@ ai.registerComponents(CommonComponents, {
 });
 ```
 
+
+
 - **静态资源托管**：组件引擎脚本默认从 `/genui-assets/` 按需加载（可通过 `assetBase` 修改）；Vite 项目可直接引入 `@sparktide/ai-components/vite` 的 `genuiAssets()` 插件自动处理开发与构建托管。
 - **组合注册**：用 `createCommonComponents(options)` 可以拿到组件数组，方便和你的业务卡片合并后再一起调用 `registerComponents`。
 - **后端开关**：后端 `@Agent` 默认 `commonComponents = true`；如果某个助手不希望使用通用组件，设为 `false` 即可关闭。
@@ -1398,6 +1442,8 @@ ai.createChat({
   onDownloadArtifact: (artifact) => downloadWithBusinessAuth(artifact.downloadUrl),
 });
 ```
+
+
 
 - 未配置 `onPreviewArtifact` 时，界面会自动隐藏业务自有文件的预览按钮。
 - 出于安全考虑，SDK 不会自动把用户登录头附加到外部 `downloadUrl` 上。
@@ -1626,6 +1672,8 @@ dependencies {
 </dependency>
 ```
 
+
+
 ---
 
 ## 2. 后端声明模型、工具与助手
@@ -1684,6 +1732,8 @@ class EquipmentStatusTool {
     defaultAgent = true)
 class OpsAssistant
 ```
+
+
 
 - `EquipmentStatusTool` 就是普通 Spring Bean，`OpsAssistant` 无需加 `@Component`。
 - 把 `example-chat-model` 换成你的真实模型 ID；确认模型支持流式与工具调用后，可补充 `streaming = Support.SUPPORTED, toolCalling = Support.SUPPORTED`。
@@ -1749,6 +1799,8 @@ export const ai = createClient({
 });
 ```
 
+
+
 > **```tsx [React]**
 import {SparkTideProvider} from '@sparktide/frontend-sdk/react';
 import {ChatPanel} from '@sparktide/ui-basic/react';
@@ -1785,6 +1837,8 @@ new Vue({
   render: h => h(ChatPanel, {props: {agent: 'main'}}),
 }).$mount('#assistant');
 ```
+
+
 
 > 推荐通过前端站点反向代理访问 `/api/ai`（保持同源）。用户退出登录时调用 `ai.reset()` 清空本地状态；应用卸载时调用 `ai.dispose()` 释放资源。
 
@@ -1868,6 +1922,8 @@ new Vue({
 2. 如日志中有具体错误码（如 `COMMIT_OUTCOME_UNKNOWN`、`409`、`403`），运行 `npx -y @sparktide/docs-mcp error <错误码>` 查询官方处置红线；涉及接口或 SSE 事件时用 `api` / `event` 子命令核对字段。
 3. 先给出根因分析与最小修复方案，不要擅自放宽权限、自动重放未知结果写入或更换幂等键。
 ```
+
+
 
 > **为什么一段话就能直接用？**
 > npm 包 `@sparktide/docs-mcp@0.2.0` 独立发布，内置 0.2.0 文档与诊断建议。使用在线索引查阅 0.2.1，索引不可达时 CLI 会回退到旧版；需要离线使用时请选择下方 0.2.1 Skills。
@@ -3132,6 +3188,8 @@ docker run -d --name sparktide --restart unless-stopped --stop-timeout 75 `
 Remove-Item Env:SPARKTIDE_ADMIN_TOKEN
 ```
 
+
+
 ### 或使用 Docker Compose 编排
 
 在部署目录新建 `compose.yaml`：
@@ -3292,6 +3350,8 @@ $bytes = New-Object byte[] 32
 [Convert]::ToBase64String($bytes)
 ```
 
+
+
 ---
 
 ## 3. 文档解析器（上传 PDF / Office 文件时配置）
@@ -3327,6 +3387,7 @@ $bytes = New-Object byte[] 32
 # 网络与认证
 
 管理接口和业务接口各自认证。浏览器控制台只保存内存中的 Bearer 令牌。出站调用另有 origin 白名单，通过注册 JSON 校验不等于允许访问该主机。
+
 
 ## 范围
 
@@ -3384,48 +3445,57 @@ $bytes = New-Object byte[] 32
 
 # 升级与恢复
 
-升级先备份，再在明确的目标库上执行初始化。初始化只提升平台表，启动过程不会补做这件事。当前执行库格式是 21，不是旧说明中的 18 或 19。
+升级先备份，再在明确的目标库上只读核对表结构版本。平台启动只做严格格式校验（`st_node_execution_meta.version === 23`），绝不会隐式修改已有数据库；当前执行库格式是 **`23`**，不是旧说明中的 `18`、`19`、`21` 或 `22`。
 
-> **从 0.2.0 升级到 0.2.1**：执行库格式仍为 `21`，平台侧只需先备份数据库与 `SPARKTIDE_CREDENTIAL_KEYRING`，将镜像标签由 `:0.2.0`（或 `:0.2.0-parser`）切换为 `:0.2.1`（或 `:0.2.1-parser`）并按下方步骤重启即可；业务侧同步将后端 Maven 依赖与前端四个 npm 包升级至 `0.2.1`（Boot 4 宿主请确认显式声明 `spring-boot-starter-webmvc`，详见[更新日志](../参考资料/更新日志.md)）。
+> **切勿按产品版本号推断数据库格式**：升级前务必先对目标库做只读查询 `SELECT version FROM st_node_execution_meta WHERE singleton;` 核实实际格式：
+> - **目标库已是格式 `23`**（例如由已发布的 `0.2.0` 官方 GHCR 镜像部署的同格式 `23` 环境）：只读核对确认为 `23` 后，本次 `0.2.0 → 0.2.1` 版本同步**无需执行格式迁移**；仍须先备份 PostgreSQL 与 `SPARKTIDE_CREDENTIAL_KEYRING`，优雅停机后切换镜像标签为 `:0.2.1`（或 `:0.2.1-parser`）再启动。
+> - **目标库为 `22`、`21` 或更早格式（`1..22`）**：禁止直接换镜像启动（主进程会因格式不匹配拒绝启动）。必须先停机并完整备份，再在显式授权（`SPARKTIDE_ALLOW_DATABASE_INITIALIZATION=true`）下执行初始化迁移至 `23`，移除授权变量后再启动新版本。
+>
+> 业务侧同步将后端 Maven 依赖与前端四个 npm 包升级至 `0.2.1`（Boot 4 宿主请确认显式声明 `spring-boot-starter-webmvc`，详见[更新日志](../参考资料/更新日志.md)）。
 
 本文不授权在当前仓库机器上初始化、恢复或切换服务。
 
 ## 范围
 
-备份工具由部署方提供并自行验证。平台不附带自动备份任务。监控见 [监控与排障](./监控与排障.md)。
+备份工具由部署方提供并自行验证。平台不附带自动备份任务。单镜像内置 PostgreSQL 17 模式下，仅当数据卷根（`/var/lib/sparktide/pgdata`）完全为空时，容器入口才在独占锁内自动执行 `initdb` 并对首次建表临时授权；已有数据卷再次启动、首次安装未完成（`pending`）或外置库模式均不会隐式改表。监控见 [监控与排障](./监控与排障.md)。
 
 ## 步骤
 
-1. 确认目标主机、库名和维护窗口。通知调用方停止新的写入，或接受维护期间新请求失败。
-2. 对 PostgreSQL 做全库备份，覆盖业务表、原生日志、公共事件、调用和审批事实、人工证据、预算以及凭据密文。metadata 归档快照不是这份备份。
+1. 确认目标主机、库名和维护窗口，并只读查询 `st_node_execution_meta` 确认当前实际格式号。通知调用方停止新的写入，或接受维护期间新请求失败。
+2. 对 PostgreSQL 做全库备份，覆盖业务表、原生日志、公共事件、调用和审批事实、人工证据、预算以及凭据密文。单镜像内置模式下，文件级卷快照须在容器安全停机后覆盖整个卷根（`/var/lib/sparktide/pgdata`，含 `cluster/` 与状态文件），或使用 `pg_dump` 做逻辑备份。metadata 归档快照不是这份备份。
 3. 单独备份 `SPARKTIDE_CREDENTIAL_KEYRING`。只恢复数据库而没有同一套密钥时，托管凭据无法解密。
-4. 停掉唯一的启澜容器，确认互斥锁已经释放，再启动新版本的初始化。不要在旧容器仍在运行时并行初始化：
+4. 停掉唯一的启澜容器（保留 `75s` 宽限期），确认互斥锁已经释放。若第 1 步确认目标库格式低于 `23`，在显式授权（`SPARKTIDE_ALLOW_DATABASE_INITIALIZATION=true`）下执行初始化迁移，不要在旧容器仍在运行时并行初始化：
 
 ```bash
 docker compose stop -t 75 main
+# 仅当目标库 st_node_execution_meta.version < 23 时执行显式授权迁移；
+# 已确认同为格式 23 时可跳过此行，直接切换至 0.2.1 镜像后启动。
 docker compose --profile setup run --rm initialize
 docker compose up -d main
 ```
 
-5. 去掉初始化开关后启动一个新进程。就绪检查通过后，再让调用方恢复流量。
+5. 确保移除 `SPARKTIDE_ALLOW_DATABASE_INITIALIZATION` 授权开关后启动唯一的新版本主进程。就绪检查（`/actuator/health/readiness`）通过后，再让调用方恢复流量。
 6. 抽查一条旧会话、一条模型账本和一条终态运行。未知 `COMMIT`、未知工具副作用和 `UNKNOWN` 预算占用应仍保持未知，而不是变成成功或 0。
 
-从格式 20 及更早版本升级时，初始化把 `st_node_execution_meta.version` 更新为 21，并尽量把会话定义中仍保存的公开消息窗口抄入 `st_node_conversation_message`。它不重建已经不在该窗口里的历史正文。
+显式初始化迁移至格式 `23` 时的真实表结构变更如下（所有历史事实原样保留）：
+- **从 `20` 及更早升级**：把会话定义中仍保存的公开消息窗口抄入 `st_node_conversation_message`，不重建已不在窗口内的历史正文。
+- **从 `21` 及更早升级**：将 `st_node_agent_call_depth_check` 从旧的深度 `8` 上限放宽为 `CHECK(depth>=0)`，不改写历史运行、事件、用量或已固化限额。
+- **升级至 `23`**：为 `st_node_run` 新增可空列 `output_mode` 与 `event_version`（历史及当前新建 Run 均保持未知，不依据请求、正文或旧事件回填），并将 `st_node_execution_meta.version` 更新为 `23`。
 
-## 配置
+## 配置与回滚约束
 
 | 对象 | 升级后应看到的值 |
 | --- | --- |
-| `st_node_execution_meta.version` | `21` |
+| `st_node_execution_meta.version` | `23` |
 | `st_node_journal_meta.version` | `1` |
 | `st_node_control_meta.version` | `1` |
 | `st_node_registry_meta.version` | `1` |
 | 成果与预览信用 | `st_node_report_artifact`、`st_node_preview_hold` 仍在。`HELD` 与 `UNKNOWN` 不能清零 |
-| 应用回退 | 新程序必须能读 21。不能删新表、把版本号改小，或把未知事实改成成功后再启动旧程序 |
+| 应用回退 | 应用回退必须兼容目标库格式（`23`）。严禁删除新表或新列、手动把 `st_node_execution_meta.version` 改小，或把未知事实改成成功来启动不兼容的旧程序 |
 
-没有旧版程序能够正确识别信用占用的证据时，不要把版本改回 19 或 18。若必须回到升级前状态，在隔离环境恢复升级前备份，并明确升级之后新增事实的损失范围。
-
-留存策略里的清理开关不能当作升级回滚。可靠运行、会话、事件、审批和调用历史不通过普通留存入口删除。
+- **跨格式回退约束**：从 `22` / `23` 回退到更早格式（如 `21`）时，不能仅降低 `st_node_execution_meta.version`（例如格式 `22` 已放宽 `depth<=8` 约束、格式 `23` 已新增 `st_node_run.output_mode` / `event_version` 列）。若必须回到升级前状态，须在隔离环境恢复升级前完整备份与对应密钥环，核查表版本、原生日志序号、关联约束与未知操作清单，并明确升级之后新增事实的损失范围后再决定是否切换。
+- **同格式回退**：若升级前目标库本就已是格式 `23`，回退到同样面向格式 `23` 的 `0.2.0` 镜像时，仍须先停机并核对运行状态与未知事实，不改写任何元数据或未知记录。
+- 留存策略里的清理开关不能当作升级回滚。可靠运行、会话、事件、审批和调用历史不通过普通留存入口删除。
 
 ## 结果
 
@@ -3475,7 +3545,7 @@ curl -fsS http://127.0.0.1:9296/actuator/health/readiness
 
 | 故障现象 | 大概率原因 | 建议处理方式 |
 | --- | --- | --- |
-| **启动直接退出，提示缺少变量或格式错** | 未设置 `SPARKTIDE_NODE_DATABASE_URL`、OIDC 三项只填了一部分、或 `KEYRING` Base64 格式不对 | 对照启动日志里指出的变量名检查 [环境变量](./环境变量.md) |
+| **启动直接退出，提示缺少变量或格式错** | `SPARKTIDE_NODE_DATABASE_URL` 显式留空或格式非法、OIDC 三项只填了一部分、或 `KEYRING` Base64 格式不对 | 对照启动日志里指出的变量名检查 [环境变量](./环境变量.md) |
 | **启动退出，要求先执行初始化** | 目标数据库尚未初始化，或表结构版本未升级到当前版本 | 按 [Docker 部署](./Docker部署.md) 或 [升级与恢复](./升级与恢复.md) 执行一次性初始化命令，不要手改表数据 |
 | **日志报错 `Another Node executor owns this database`** | 同一数据库上已经运行着另一个启澜平台实例 | 检查现有容器/进程，确保同一数据库只保留一个主实例 |
 | **运行中突然就绪变 `503`，报错 `EXECUTION_OWNERSHIP_LOST`** | 平台与数据库的互斥锁连接意外断开 | 先确认旧连接已释放且无双实例冲突，再重启当前实例 |
@@ -3588,6 +3658,8 @@ dependencies {
 </dependency>
 ```
 
+
+
 ---
 
 ## 2. Spring Boot 自动装配与配置详解
@@ -3655,6 +3727,8 @@ class ReleaseService(private val registration: SparkTideRegistration) {
 }
 ```
 
+
+
 ---
 
 ## 4. 非 Spring 手动调用与 Kotlin 协程扩展
@@ -3680,6 +3754,8 @@ val receipt = client.chatAs(user, { userCredential }) {
     agent("main", "1.0.0")
 }
 ```
+
+
 
 > **取消语义**：取消 Kotlin 协程或 `CompletionStage` 只会停止本地等待，**不会**自动取消平台侧已在运行的任务。
 
@@ -3833,6 +3909,8 @@ class BackupModel : OpenAICompatibleProvider.Model()
 class OpsAssistant
 ```
 
+
+
 ### 3.2 DeepSeek 与本地 Ollama
 
 > **```java [Java]**
@@ -3871,6 +3949,8 @@ class LocalOllama : OllamaProvider()
 class LocalQwenModel : OllamaProvider.Model()
 ```
 
+
+
 ---
 
 ## 4. 自定义 HTTP 超时与并发限制（`HttpTransportOptions`）
@@ -3907,6 +3987,8 @@ class BoundedOpsProvider : OpenAICompatibleProvider() {
 }
 ```
 
+
+
 下一步：[核心与 Spring Boot](./核心与SpringBoot.md) · [文档与 GraphQL 扩展](./文档与GraphQL扩展.md)。
 
 ---
@@ -3938,6 +4020,8 @@ dependencies {
   <version>0.2.1</version>
 </dependency>
 ```
+
+
 
 ### 1.2 核心组件与规格限制
 
@@ -4007,6 +4091,8 @@ class ReportTools(
 }
 ```
 
+
+
 > 前端如何预览和下载业务自有存储生成的 PDF 文件，见 [自定义界面](../../开发接入/自定义界面.md)。
 
 ---
@@ -4031,6 +4117,8 @@ dependencies {
   <version>0.2.1</version>
 </dependency>
 ```
+
+
 
 ### 2.2 安全边界与防失控机制
 
@@ -4069,6 +4157,8 @@ class GraphqlQueryTool(readOnlySchema: GraphQLSchema) {
 }
 ```
 
+
+
 返回参考总览：[后端 SDK](../后端SDK.md)。
 
 ---
@@ -4094,6 +4184,8 @@ pnpm add @sparktide/frontend-sdk@0.2.1
 ```sh [Yarn]
 yarn add @sparktide/frontend-sdk@0.2.1
 ```
+
+
 
 ## 入口
 
@@ -4147,6 +4239,8 @@ export const ai = createClient({
 });
 ```
 
+
+
 界面从 [基础界面](./基础界面.md) 或 [大屏界面](./大屏界面.md) 引入。业务卡片的 `defineAiComponent` 见 [自定义界面](../../开发接入/自定义界面.md)。
 
 ---
@@ -4172,6 +4266,8 @@ pnpm add @sparktide/frontend-sdk@0.2.1 @sparktide/ui-basic@0.2.1
 ```sh [Yarn]
 yarn add @sparktide/frontend-sdk@0.2.1 @sparktide/ui-basic@0.2.1
 ```
+
+
 
 ## 导出
 
@@ -4255,6 +4351,8 @@ pnpm add @sparktide/frontend-sdk@0.2.1 @sparktide/ui-dashboard@0.2.1
 yarn add @sparktide/frontend-sdk@0.2.1 @sparktide/ui-dashboard@0.2.1
 ```
 
+
+
 把基础包的导入从 `@sparktide/ui-basic` 换成 `@sparktide/ui-dashboard`，并改引 `@sparktide/ui-dashboard/style.css`。子路径仍是 `/react`、`/vue`、`/vue2`。
 
 ## 关键参数
@@ -4290,6 +4388,8 @@ new Vue({
 }).$mount('#assistant');
 ```
 
+
+
 React 的对照文件在 `examples/0.2.1/react-chat/src/dashboard.tsx`。Vue 示例为了只加载一套样式，默认使用基础界面；把导入换成上面的包名即可。
 
 ---
@@ -4315,6 +4415,8 @@ pnpm add @sparktide/frontend-sdk@0.2.1 @sparktide/ai-components@0.2.1
 ```sh [Yarn]
 yarn add @sparktide/frontend-sdk@0.2.1 @sparktide/ai-components@0.2.1
 ```
+
+
 
 样式导入 `@sparktide/ai-components/style.css`。
 
@@ -4364,6 +4466,8 @@ ai.registerComponents(CommonComponents, {
 });
 ```
 
+
+
 三个框架示例都注册了这组合同。业务自己的卡片仍用 `defineAiComponent`，不要把地图假装成这个包里的组件。
 
 ---
@@ -4411,7 +4515,7 @@ Java 17 的同一 Starter 支持 Spring Boot 3.5.7 与 4.0.8。宿主使用自�
 | 模块（`fun.stdev.sparktide`） | 适用环境 | 核心职责 | 详情 |
 | --- | --- | --- | --- |
 | `sdk-spring-boot-starter` | **Java 17 + Spring Boot 3.5.7 或 4.0.8**（Jakarta） | 默认推荐；自动扫描注解、挂载 `/api/ai`、管理注册生命周期（传递 `sdk-java`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
-| `sdk-spring-boot2-starter` | **Java 8 + Spring Boot 2.6.6**（javax） | 兼容旧版 Spring Boot 2 工程，配置键与 Boot 4 完全一致（传递 `sdk-java8`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
+| `sdk-spring-boot2-starter` | **Java 8 + Spring Boot 2.6.6**（javax） | 兼容旧版 Spring Boot 2 工程，配置键与 Boot 3/4 完全一致（传递 `sdk-java8`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
 | `sdk-kotlin` | **Java 17 + Kotlin**（2.3.20） | 提供协程挂起工具、Kotlin DSL、挂起权限判定与 `chatAs`（基于 `sdk-java`） | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
 | `sdk-java` | **Java 17（非 Spring）** | 公开客户端 `PlatformClient` 与注解/上下文契约，无 Spring 时手动接入 | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
 | `sdk-java8` | **Java 8（非 Spring）** | 与 `sdk-java` 同包名、同 API，字节码目标 Java 8 | [核心与 Spring Boot](./SDK依赖/核心与SpringBoot.md) |
@@ -4481,6 +4585,8 @@ dependencies {
   <artifactId>spring-boot-starter-web</artifactId>
 </dependency>
 ```
+
+
 
 ---
 
@@ -4558,6 +4664,8 @@ class EquipmentTools {
         equipmentService.restart(input.equipmentId, context.callId())
 }
 ```
+
+
 
 ---
 
@@ -4672,8 +4780,10 @@ Starter 自动注册了 `SparkTideRegistration` Bean，用于在运行期检查�
 
 # HTTP 接口
 
+
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 当前文档对应启澜平台 **0.2.1**（HTTP 协议版本 `1.0.0`）。所有接口页面均已支持**参数与响应结构内联展开**及**响应状态码标签页切换**，无需跳转即可完整查看字段与示例 JSON。
 
@@ -4712,6 +4822,7 @@ Starter 自动注册了 `SparkTideRegistration` Bean，用于在运行期检查�
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -6775,6 +6886,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -9162,6 +9274,7 @@ Content-Type: `multipart/form-data`
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
 
+
 #### 请求参数
 
 | 参数名 | 位置 | 必填 | 类型 | 说明与约束 |
@@ -9239,6 +9352,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -9348,6 +9462,7 @@ Content-Type: `application/json`
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
 
+
 #### 请求参数
 
 | 参数名 | 位置 | 必填 | 类型 | 说明与约束 |
@@ -9391,6 +9506,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -9472,6 +9588,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -9931,6 +10048,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -10822,6 +10940,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 本页为业务后端 SDK 暴露的 `/api/ai` 聊天网关接口。浏览器直接调用本组接口并沿用原有业务登录态，平台密钥始终留在业务后端。
 
@@ -11878,6 +11997,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -13708,6 +13828,7 @@ Content-Type: `application/json`
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
 
+
 #### 请求参数
 
 | 参数名 | 位置 | 必填 | 类型 | 说明与约束 |
@@ -13759,6 +13880,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -13847,6 +13969,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -16793,7 +16916,7 @@ Content-Type: `application/json`
 1. 同一环境使用同一组 0.2.1 平台、SDK 和组件制品，并记录实际构建来源。
 2. 从 `0.2.0` 升级到 `0.2.1` 时：将平台镜像、后端 Maven 坐标和前端四个 npm 包统一升至 `0.2.1`；Boot 4 宿主请确认已显式声明 `spring-boot-starter-webmvc`（0.2.1 起 `sdk-spring-boot-starter` 不再传递 Spring Boot 运行时），Boot 3 宿主保留 `spring-boot-starter-web` 即可直接接入。详细步骤见[更新日志](更新日志.md)与[升级与恢复](../部署运维/升级与恢复.md)。
 3. 不混入旧站 0.1.0 示例包或旧候选 API。
-4. 发布资源前检查依赖、身份、模型和回调配置；升级平台前核对存储格式与恢复方案。
+4. 发布资源前检查依赖、身份、模型和回调配置；升级平台前不要按产品版本号推断数据库格式，先只读核对 `st_node_execution_meta`（当前目标格式 `23`）并落实备份与恢复方案。
 5. 版本号一致不代替联合验证：真实模型、业务登录、权限、长会话、背压与生产容量需在实际环境验收。
 
 ## 文档版本管理
@@ -16821,7 +16944,7 @@ Content-Type: `application/json`
    - **Spring Boot 4.0.8 宿主**：引入 `sdk-spring-boot-starter:0.2.1`，并确保宿主已显式声明 `org.springframework.boot:spring-boot-starter-webmvc`（0.2.1 Starter 不再传递拉取 Spring Boot 4 运行时）。
    - **Java 8 / Spring Boot 2.6.6 宿主**：继续使用 `sdk-spring-boot2-starter:0.2.1`（传递 `sdk-java8`），无需迁移至 Jakarta。
 2. **前端 SDK**：将 `@sparktide/frontend-sdk`、`@sparktide/ui-basic`、`@sparktide/ui-dashboard`、`@sparktide/ai-components` 统一升级至 `0.2.1`（接口与组件用法保持兼容）。
-3. **启澜平台**：将镜像标签从 `:0.2.0`（或 `:0.2.0-parser`）更新为 `:0.2.1`（或 `:0.2.1-parser`），升级前按[升级与恢复](../部署运维/升级与恢复.md)备份 PostgreSQL 与密钥环；执行库格式仍为 `21`。
+3. **启澜平台**：将镜像标签从 `:0.2.0`（或 `:0.2.0-parser`）更新为 `:0.2.1`（或 `:0.2.1-parser`）。**不要按产品版本号推断数据库格式**：升级前先只读核对 `st_node_execution_meta`（当前执行库目标格式为 `23`）并备份 PostgreSQL 与 `SPARKTIDE_CREDENTIAL_KEYRING`——若目标库已是格式 `23`（如已发布 `0.2.0` 官方 GHCR 镜像），同格式下无需格式迁移；若目标库为 `22` / `21` 或更早版本，须停机备份并显式授权执行初始化迁移，详见[升级与恢复](../部署运维/升级与恢复.md)。
 4. **独立文档 MCP 包**：`@sparktide/docs-mcp` 按自身节奏独立发布（当前 npm 版本为 `0.2.0`），接入 0.2.1 时设置 `SPARKTIDE_DOCS_INDEX_URL=https://sparktide.stdev.fun/mcp-index.json` 或下载 0.2.1 离线 Skills。
 
 ### 0.2.1 与 0.2.0 差异一览
@@ -16831,7 +16954,7 @@ Content-Type: `application/json`
 | Java 17 Starter 兼容范围 | Spring Boot 4.0.8 | **Spring Boot 3.5.7 与 4.0.8 双兼容**（同一 `sdk-spring-boot-starter`） |
 | Spring MVC 依赖来源 | Starter 传递引入 Boot 4 依赖 | **宿主提供 Spring MVC**（Boot 3 用 `spring-boot-starter-web`，Boot 4 用 `spring-boot-starter-webmvc`），避免污染 Boot 3 宿主 |
 | Java 8 / Boot 2 线 | `sdk-spring-boot2-starter:0.2.0`（`sdk-java8`） | `sdk-spring-boot2-starter:0.2.1`（`sdk-java8`，独立维护） |
-| 平台镜像与前端四包 | 统一 `0.2.0` | 统一 `0.2.1`（公共协议号 `AgentEvent 1.0` 与数据库格式 `21` 不变） |
+| 平台镜像与前端四包 | 统一 `0.2.0` | 统一 `0.2.1`（公共协议号 `AgentEvent 1.0` 不变；执行库目标格式为 `23`，升级前须只读核对 `st_node_execution_meta`） |
 
 ### 平台能力
 
@@ -16943,6 +17066,8 @@ Content-Type: `application/json`
 ```
 
 > 更多场景提示词、MCP 长期配置与离线 Skills 下载，见 [用 AI 助手接入启澜](开发接入/Agent技能.md)。
+
+
 
 ## 按你的角色直接开始
 
