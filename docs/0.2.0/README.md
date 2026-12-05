@@ -1,7 +1,7 @@
 ---
 title: "启澜 0.2.0 文档"
 productVersion: "0.2.0"
-updated: "2026-12-03"
+updated: "2026-12-05"
 ---
 
 # 启澜 0.2.0 文档
@@ -11,6 +11,26 @@ updated: "2026-12-03"
 不需要重写登录和权限，不需要把业务数据库迁到外部平台，也不用从零拼接流式对话、工具调用、人工审批和预算防线——后端加几个注解，前端放一个组件，你的系统就拥有了可控的企业级 AI 助手。
 
 > 当前文档对应启澜 **0.2.0**（含平台服务、后端 SDK、前端 SDK 与配套 UI 组件）。
+
+## 复制这段话给你的 AI 助手，立即接入
+
+如果你使用 Claude Code、Cursor、Codex、Windsurf 等 AI 编程助手，不用先翻文档或配 MCP，直接把下面这段话发给它，即可自动查阅启澜 **0.2.0** 官方规范并完成接入与自检：
+
+```text
+请帮我将当前项目接入启澜（SparkTide）0.2.0。
+
+执行要求：
+1. 先通过命令行运行 `npx -y @sparktide/docs-mcp doc 接入总览`（以及按需运行 `search` / `doc` / `api` / `event` / `error`）查阅启澜 0.2.0 官方文档；如果当前环境没有 Node，请优先查阅启澜文档站的 `/llms.txt`。
+2. 先检查当前项目的真实技术栈（Java / Spring Boot 或 React / Vue 版本、构建工具、现有登录与数据权限方式），沿用现有架构，不要凭空猜测或替换框架。
+3. 严格使用 0.2.0 正式制品：
+   - 后端 Maven Central 坐标为 `fun.stdev.sparktide:*:0.2.0`（Java 包名 `dev.sparktide.sdk.*`），Java 17/Boot 4 与 Java 8/Boot 2 核心不可混用；
+   - 前端 npm 包为 `@sparktide/frontend-sdk`、`@sparktide/ui-basic`、`@sparktide/ui-dashboard`、`@sparktide/ai-components`（均 0.2.0）；
+   - 启澜底座容器镜像为 `ghcr.io/x-stdev/sparktide-platform:0.2.0`（默认端口 `9296`）。
+4. 安全红线：浏览器只访问业务后端 `/api/ai`，平台密钥留在后端；完全复用当前用户登录态与数据权限；不要索要或硬编码真实密钥。
+5. 完成后先运行 `npx -y @sparktide/docs-mcp doctor --dir .` 做接入自检，再按项目原构建流程编译验证，最后列出改动清单、验证结果和最小联调步骤。
+```
+
+> 更多场景提示词、MCP 长期配置与离线 Skills 下载，见 [用 AI 助手接入启澜](开发接入/Agent技能.md)。
 
 <DocsPortal section="start" />
 

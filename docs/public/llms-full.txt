@@ -233,6 +233,8 @@ docker run -d --name sparktide --stop-timeout 75 `
   ghcr.io/x-stdev/sparktide-platform:0.2.0
 ```
 
+
+
 2. 检查平台是否就绪：
 
 ```powershell
@@ -285,6 +287,8 @@ class BusinessModel : OpenAICompatibleProvider.Model()
 )
 class OpsAssistant
 ```
+
+
 
 把第 1 步复制出来的连接配置贴进 `application.yml`（开发联调阶段把 `deployment.mode` 设为 `DEVELOPMENT`，启动时会自动把你的声明同步到平台）：
 
@@ -363,6 +367,8 @@ new Vue({
   render: h => h(ChatPanel, {props: {agent: 'main'}}),
 }).$mount('#assistant');
 ```
+
+
 
 ---
 
@@ -484,6 +490,8 @@ pnpm add @sparktide/frontend-sdk@0.2.0 @sparktide/ui-basic@0.2.0
 yarn add @sparktide/frontend-sdk@0.2.0 @sparktide/ui-basic@0.2.0
 ```
 
+
+
 > React 支持 `>=18 <20`，Vue 支持 `2.6+` 与 `3.5+`（Vue 2 子路径不会引入 Vue 3 运行时）。
 
 ## 4. 推荐 6 步接入顺序
@@ -553,6 +561,8 @@ dependencies {
 </dependency>
 ```
 
+
+
 - **Java 8 / Spring Boot 2.6.6**：把 `sdk-spring-boot-starter` 换成 `sdk-spring-boot2-starter`（不要在同一个服务里同时引入 `sdk-java` 和 `sdk-java8`）。
 - **其他模型厂商**：DeepSeek 用 `sdk-model-deepseek`、官方 OpenAI 用 `sdk-model-openai`、本地 Ollama 用 `sdk-model-ollama`。
 
@@ -609,6 +619,8 @@ class BusinessModel : OpenAICompatibleProvider.Model()
 class OpsAssistant
 ```
 
+
+
 > 请把 `example-chat-model` 换成你的模型厂商真实模型 ID。一个应用内最多只允许一个 `defaultAgent = true` 的默认助手。
 
 如果使用 DeepSeek（注意 Kotlin 字符串里 `${` 要转义为 `\${`）：
@@ -630,6 +642,8 @@ class BusinessDeepSeekProvider : DeepSeekProvider()
     streaming = Support.SUPPORTED, toolCalling = Support.SUPPORTED)
 class BusinessModel : DeepSeekProvider.Model()
 ```
+
+
 
 `@Agent` 还支持按需配置安全护栏参数：单次对话最大思考步数 `maxSteps`（默认 `8`）、最大工具调用次数 `maxToolCalls`（默认 `8`）、单次等待上限 `timeoutSeconds`（默认 `60`，不能超过 `60` 秒）。
 
@@ -666,6 +680,8 @@ class EquipmentStatusTool {
 }
 ```
 
+
+
 ### 高危写操作工具（强制用户弹窗确认 + 防重复执行）
 
 凡是会修改数据或触发外部动作的工具，加上 `confirmation = Confirmation.REQUIRED`：执行前会在前端聊天窗里弹窗请用户点击「同意」；同时把 `context.callId()` 作为你的业务幂等键，防止网络异常导致重复执行：
@@ -689,6 +705,8 @@ fun execute(input: Input, context: ToolContext): Output =
     equipmentService.restart(input.equipmentId, context.callId())
 ```
 
+
+
 ### 接入你现有的知识检索
 
 > **```java [Java]**
@@ -703,6 +721,8 @@ public KnowledgeResult retrieve(KnowledgeQuery query, KnowledgeContext context) 
 fun retrieve(query: KnowledgeQuery, context: KnowledgeContext): KnowledgeResult =
     runbooks.search(context.tenantId(), query.query(), query.topK())
 ```
+
+
 
 如果想把工具返回的数据渲染成业务卡片，在工具方法上补一个 `@RenderWith("组件名", version = "1.0.0")`，前端用同名组件接收即可，见 [自定义界面](./自定义界面.md)。
 
@@ -819,6 +839,8 @@ fun businessPrincipalMapper(): BusinessPrincipalMapper = BusinessPrincipalMapper
 }
 ```
 
+
+
 > 未登录或匿名用户会被直接拦截返回 `401`，不会进入启澜平台。
 
 ### 复用原有功能权限与数据权限
@@ -852,6 +874,8 @@ val bearer = auth.token()
 val shiroToken = auth.header("token")
 equipmentClient.call(bearer, input.equipmentId)
 ```
+
+
 
 > **安全提醒**：`context.authentication()` 仅在当次工具执行期间有效，且属于敏感凭据——只可传给受信任的下游业务接口，**绝对不要**写进工具返回值、日志或聊天消息里。如果你要转发非默认自定义登录头，配置 `sparktide.authentication.headers` 时记得把仍需使用的 `Authorization` / `Cookie` 一并写上。
 
@@ -930,6 +954,8 @@ export const ai = createClient({
 });
 ```
 
+
+
 ### Cookie / Session 登录
 
 > **```ts [TypeScript]**
@@ -948,6 +974,8 @@ auth: {
 }
 ```
 
+
+
 ### 自定义请求头（如 Shiro）
 
 > **```ts [TypeScript]**
@@ -965,6 +993,8 @@ auth: {
   identityKey: () => loginStore.sessionRevision,
 }
 ```
+
+
 
 > 如果使用同源 Cookie 且无需自定义头，直接省略 `auth` 即可。应用销毁不再使用时调用 `ai.dispose()` 清理订阅。
 
@@ -1010,6 +1040,8 @@ new Vue({
   render: h => h(ChatPanel, {props: {agent: 'main'}}),
 }).$mount('#assistant');
 ```
+
+
 
 **开箱即得的体验：**
 - **指定助手**：`agent="main"` 对应后端 `@Agent(name = "main")`；省略则使用后端默认助手。
@@ -1070,6 +1102,8 @@ export const CustomChat = Vue.extend({
 });
 ```
 
+
+
 ### 原生 JS / 无框架调用
 
 > **```ts [TypeScript]**
@@ -1095,6 +1129,8 @@ chat.setInput('查询设备');
 chat.send();
 ```
 
+
+
 如果只是一次性触发并等待结果（例如后台任务或按钮点击），可以直接用 `ai.chat.run`：
 
 > **```ts [TypeScript]**
@@ -1106,6 +1142,8 @@ const result = await task.completed();
 const task = await ai.chat.run({message: '查询设备', agent: 'main'});
 const result = await task.completed();
 ```
+
+
 
 ---
 
@@ -1231,6 +1269,8 @@ fun execute(input: Input, context: ToolContext): Output =
     equipmentService.status(input.equipmentId)
 ```
 
+
+
 ### 第二步：前端用 `defineAiComponent` 定义并注册卡片
 
 在发起对话前调用 `ai.registerComponents(...)` 注册（单个客户端最多注册 64 个不同 `名称@版本` 的卡片）：
@@ -1296,6 +1336,8 @@ export const equipmentStatus = defineAiComponent({
 });
 ```
 
+
+
 ### 卡片校验与生命周期说明
 
 - **严格字段校验**：`s.object` 默认拒绝未声明的多余属性，可选字段需显式标注 `.optional()`；数组用 `s.array(...)`，数组元素本身不能标为 optional。
@@ -1346,6 +1388,8 @@ ai.registerComponents(CommonComponents, {
 });
 ```
 
+
+
 - **静态资源托管**：组件引擎脚本默认从 `/genui-assets/` 按需加载（可通过 `assetBase` 修改）；Vite 项目可直接引入 `@sparktide/ai-components/vite` 的 `genuiAssets()` 插件自动处理开发与构建托管。
 - **组合注册**：用 `createCommonComponents(options)` 可以拿到组件数组，方便和你的业务卡片合并后再一起调用 `registerComponents`。
 - **后端开关**：后端 `@Agent` 默认 `commonComponents = true`；如果某个助手不希望使用通用组件，设为 `false` 即可关闭。
@@ -1386,6 +1430,8 @@ ai.createChat({
   onDownloadArtifact: (artifact) => downloadWithBusinessAuth(artifact.downloadUrl),
 });
 ```
+
+
 
 - 未配置 `onPreviewArtifact` 时，界面会自动隐藏业务自有文件的预览按钮。
 - 出于安全考虑，SDK 不会自动把用户登录头附加到外部 `downloadUrl` 上。
@@ -1605,6 +1651,8 @@ dependencies {
 </dependency>
 ```
 
+
+
 ---
 
 ## 2. 后端声明模型、工具与助手
@@ -1663,6 +1711,8 @@ class EquipmentStatusTool {
     defaultAgent = true)
 class OpsAssistant
 ```
+
+
 
 - `EquipmentStatusTool` 就是普通 Spring Bean，`OpsAssistant` 无需加 `@Component`。
 - 把 `example-chat-model` 换成你的真实模型 ID；确认模型支持流式与工具调用后，可补充 `streaming = Support.SUPPORTED, toolCalling = Support.SUPPORTED`。
@@ -1728,6 +1778,8 @@ export const ai = createClient({
 });
 ```
 
+
+
 > **```tsx [React]**
 import {SparkTideProvider} from '@sparktide/frontend-sdk/react';
 import {ChatPanel} from '@sparktide/ui-basic/react';
@@ -1764,6 +1816,8 @@ new Vue({
   render: h => h(ChatPanel, {props: {agent: 'main'}}),
 }).$mount('#assistant');
 ```
+
+
 
 > 推荐通过前端站点反向代理访问 `/api/ai`（保持同源）。用户退出登录时调用 `ai.reset()` 清空本地状态；应用卸载时调用 `ai.dispose()` 释放资源。
 
@@ -1847,6 +1901,8 @@ new Vue({
 2. 如日志中有具体错误码（如 `COMMIT_OUTCOME_UNKNOWN`、`409`、`403`），运行 `npx -y @sparktide/docs-mcp error <错误码>` 查询官方处置红线；涉及接口或 SSE 事件时用 `api` / `event` 子命令核对字段。
 3. 先给出根因分析与最小修复方案，不要擅自放宽权限、自动重放未知结果写入或更换幂等键。
 ```
+
+
 
 > **为什么一段话就能直接用？**
 > 这段提示词会自动引导你的 Agent 调用启澜官方零依赖工具 `@sparktide/docs-mcp`（内置 0.2.0 完整离线文档、181 个接口字段树、20 种 SSE 事件、272 个错误码与 `doctor` 自检命令），无需手动安装插件或复制大段文档。
@@ -3108,6 +3164,8 @@ docker run -d --name sparktide --restart unless-stopped --stop-timeout 75 `
 Remove-Item Env:SPARKTIDE_ADMIN_TOKEN
 ```
 
+
+
 ### 或使用 Docker Compose 编排
 
 在部署目录新建 `compose.yaml`：
@@ -3267,6 +3325,8 @@ $bytes = New-Object byte[] 32
 [System.Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
 [Convert]::ToBase64String($bytes)
 ```
+
+
 
 ---
 
@@ -3555,6 +3615,8 @@ dependencies {
 </dependency>
 ```
 
+
+
 ---
 
 ## 2. Spring Boot 自动装配与配置详解
@@ -3622,6 +3684,8 @@ class ReleaseService(private val registration: SparkTideRegistration) {
 }
 ```
 
+
+
 ---
 
 ## 4. 非 Spring 手动调用与 Kotlin 协程扩展
@@ -3647,6 +3711,8 @@ val receipt = client.chatAs(user, { userCredential }) {
     agent("main", "1.0.0")
 }
 ```
+
+
 
 > **取消语义**：取消 Kotlin 协程或 `CompletionStage` 只会停止本地等待，**不会**自动取消平台侧已在运行的任务。
 
@@ -3800,6 +3866,8 @@ class BackupModel : OpenAICompatibleProvider.Model()
 class OpsAssistant
 ```
 
+
+
 ### 3.2 DeepSeek 与本地 Ollama
 
 > **```java [Java]**
@@ -3838,6 +3906,8 @@ class LocalOllama : OllamaProvider()
 class LocalQwenModel : OllamaProvider.Model()
 ```
 
+
+
 ---
 
 ## 4. 自定义 HTTP 超时与并发限制（`HttpTransportOptions`）
@@ -3874,6 +3944,8 @@ class BoundedOpsProvider : OpenAICompatibleProvider() {
 }
 ```
 
+
+
 下一步：[核心与 Spring Boot](./核心与SpringBoot.md) · [文档与 GraphQL 扩展](./文档与GraphQL扩展.md)。
 
 ---
@@ -3905,6 +3977,8 @@ dependencies {
   <version>0.2.0</version>
 </dependency>
 ```
+
+
 
 ### 1.2 核心组件与规格限制
 
@@ -3974,6 +4048,8 @@ class ReportTools(
 }
 ```
 
+
+
 > 前端如何预览和下载业务自有存储生成的 PDF 文件，见 [自定义界面](../../开发接入/自定义界面.md)。
 
 ---
@@ -3998,6 +4074,8 @@ dependencies {
   <version>0.2.0</version>
 </dependency>
 ```
+
+
 
 ### 2.2 安全边界与防失控机制
 
@@ -4035,6 +4113,8 @@ class GraphqlQueryTool(readOnlySchema: GraphQLSchema) {
         graphql.execute(input, context.deadline())
 }
 ```
+
+
 
 返回参考总览：[后端 SDK](../后端SDK.md)。
 
@@ -4454,6 +4534,8 @@ dependencies {
 </dependency>
 ```
 
+
+
 ---
 
 ## 2. 核心注解与上下文 API 速查
@@ -4530,6 +4612,8 @@ class EquipmentTools {
         equipmentService.restart(input.equipmentId, context.callId())
 }
 ```
+
+
 
 ---
 
@@ -4644,8 +4728,10 @@ Starter 自动注册了 `SparkTideRegistration` Bean，用于在运行期检查�
 
 # HTTP 接口
 
+
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 当前文档对应启澜平台 **0.2.0**（HTTP 协议版本 `1.0.0`）。所有接口页面均已支持**参数与响应结构内联展开**及**响应状态码标签页切换**，无需跳转即可完整查看字段与示例 JSON。
 
@@ -4684,6 +4770,7 @@ Starter 自动注册了 `SparkTideRegistration` Bean，用于在运行期检查�
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -6750,6 +6837,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -9140,6 +9228,7 @@ Content-Type: `multipart/form-data`
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
 
+
 #### 请求参数
 
 | 参数名 | 位置 | 必填 | 类型 | 说明与约束 |
@@ -9217,6 +9306,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -9326,6 +9416,7 @@ Content-Type: `application/json`
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
 
+
 #### 请求参数
 
 | 参数名 | 位置 | 必填 | 类型 | 说明与约束 |
@@ -9369,6 +9460,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -9450,6 +9542,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -9909,6 +10002,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -10800,6 +10894,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 本页为业务后端 SDK 暴露的 `/api/ai` 聊天网关接口。浏览器直接调用本组接口并沿用原有业务登录态，平台密钥始终留在业务后端。
 
@@ -11863,6 +11958,7 @@ Content-Type: `application/json`
 
 > **接口开放范围说明**
 本页基于当前版本的 OpenAPI 规范生成，包含部分预留接口；哪些能力已在当前版本开放请以[能力与限制](../能力与限制.md)为准。完整错误码说明见[公共错误码](../公共错误码.md)。
+
 
 [HTTP 接口总览](README.md) · [公共错误码](../公共错误码.md)
 
@@ -13693,6 +13789,7 @@ Content-Type: `application/json`
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
 
+
 #### 请求参数
 
 | 参数名 | 位置 | 必填 | 类型 | 说明与约束 |
@@ -13744,6 +13841,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -13832,6 +13930,7 @@ Content-Type: `application/json`
 
 > **当前未开放**
 当前版本暂未开放此接口，请以[能力与限制](../能力与限制.md)为准。
+
 
 #### 请求参数
 
@@ -16845,6 +16944,26 @@ Content-Type: `application/json`
 不需要重写登录和权限，不需要把业务数据库迁到外部平台，也不用从零拼接流式对话、工具调用、人工审批和预算防线——后端加几个注解，前端放一个组件，你的系统就拥有了可控的企业级 AI 助手。
 
 > 当前文档对应启澜 **0.2.0**（含平台服务、后端 SDK、前端 SDK 与配套 UI 组件）。
+
+## 复制这段话给你的 AI 助手，立即接入
+
+如果你使用 Claude Code、Cursor、Codex、Windsurf 等 AI 编程助手，不用先翻文档或配 MCP，直接把下面这段话发给它，即可自动查阅启澜 **0.2.0** 官方规范并完成接入与自检：
+
+```text
+请帮我将当前项目接入启澜（SparkTide）0.2.0。
+
+执行要求：
+1. 先通过命令行运行 `npx -y @sparktide/docs-mcp doc 接入总览`（以及按需运行 `search` / `doc` / `api` / `event` / `error`）查阅启澜 0.2.0 官方文档；如果当前环境没有 Node，请优先查阅启澜文档站的 `/llms.txt`。
+2. 先检查当前项目的真实技术栈（Java / Spring Boot 或 React / Vue 版本、构建工具、现有登录与数据权限方式），沿用现有架构，不要凭空猜测或替换框架。
+3. 严格使用 0.2.0 正式制品：
+   - 后端 Maven Central 坐标为 `fun.stdev.sparktide:*:0.2.0`（Java 包名 `dev.sparktide.sdk.*`），Java 17/Boot 4 与 Java 8/Boot 2 核心不可混用；
+   - 前端 npm 包为 `@sparktide/frontend-sdk`、`@sparktide/ui-basic`、`@sparktide/ui-dashboard`、`@sparktide/ai-components`（均 0.2.0）；
+   - 启澜底座容器镜像为 `ghcr.io/x-stdev/sparktide-platform:0.2.0`（默认端口 `9296`）。
+4. 安全红线：浏览器只访问业务后端 `/api/ai`，平台密钥留在后端；完全复用当前用户登录态与数据权限；不要索要或硬编码真实密钥。
+5. 完成后先运行 `npx -y @sparktide/docs-mcp doctor --dir .` 做接入自检，再按项目原构建流程编译验证，最后列出改动清单、验证结果和最小联调步骤。
+```
+
+> 更多场景提示词、MCP 长期配置与离线 Skills 下载，见 [用 AI 助手接入启澜](开发接入/Agent技能.md)。
 
 ## 按你的角色直接开始
 
