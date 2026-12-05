@@ -7,9 +7,20 @@ import './custom.css'
 import DocsPortal from './DocsPortal.vue'
 import DocsBrand from './DocsBrand.vue'
 import ProductHome from './ProductHome.vue'
+import SystemFlowDiagram from './SystemFlowDiagram.vue'
+import ApiEndpoint from './ApiEndpoint.vue'
+import ApiSchemaTree from './ApiSchemaTree.vue'
+import ApiResponses from './ApiResponses.vue'
 export default {
   extends: DefaultTheme,
-  enhanceApp({ app }) { app.component('DocsPortal', DocsPortal); app.component('ProductHome', ProductHome) },
+  enhanceApp({ app }) {
+    app.component('DocsPortal', DocsPortal)
+    app.component('ProductHome', ProductHome)
+    app.component('SystemFlowDiagram', SystemFlowDiagram)
+    app.component('ApiEndpoint', ApiEndpoint)
+    app.component('ApiSchemaTree', ApiSchemaTree)
+    app.component('ApiResponses', ApiResponses)
+  },
   Layout: defineComponent({ setup() {
     useSyncedCodeGroups()
     const { frontmatter } = useData()

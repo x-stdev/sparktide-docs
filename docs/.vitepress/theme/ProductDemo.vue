@@ -23,7 +23,7 @@ const waiting = computed(() => elapsed.value >= 350 && elapsed.value < 950)
 const answering = computed(() => elapsed.value >= 950)
 const demoBody = ref<HTMLElement>()
 const responseParts = {
-  knowledge: ['独立进程部署需要准备以下三项：', 'Node.js 24.22.1 / npm 10.9.4', '平台运行时与依赖管理。', 'PostgreSQL 17', '保存会话、任务及运行记录。', '单个启澜执行器', '同一数据库只运行一个执行器。', '文档解析需要 Java 17；默认镜像不含 Java。Redis 不是当前必需服务。'],
+  knowledge: ['Docker 单镜像部署需要准备以下三项：', 'Docker（linux/amd64）', '拉取 ghcr.io/x-stdev/sparktide-platform:0.2.0 单镜像。', '持久化数据卷', '内置 PostgreSQL 17（也可外接独立 PG 17）。', '单个启澜实例', '同一数据库只运行一个主实例，默认端口 9296。', '需要文档解析时直接换用 :0.2.0-parser 镜像。Redis 不是当前必需服务。'],
   query: ['已找到 3 项未完成的接入事项，其中 1 项为高优先级。以下是查询结果：'],
   approval: ['已整理这次变更。请核对任务与截止时间，确认后再执行。']
 }
@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
           <li v-if="part(5)"><strong>{{ part(5) }}</strong><span>{{ part(6) }}</span></li>
         </ol>
         <p v-if="part(7)" class="pd-note">{{ part(7) }}</p>
-        <div v-if="complete" class="pd-references pd-arrive"><a :href="doc('部署准备')"><span>01</span> 部署准备 <PortalIcon name="arrow" /></a><a :href="doc('独立进程部署')"><span>02</span> 独立进程部署 <PortalIcon name="arrow" /></a></div>
+        <div v-if="complete" class="pd-references pd-arrive"><a :href="doc('部署准备')"><span>01</span> 部署准备 <PortalIcon name="arrow" /></a><a :href="doc('Docker部署')"><span>02</span> Docker 部署 <PortalIcon name="arrow" /></a></div>
         <button type="button" v-if="complete" class="pd-source-toggle" :aria-expanded="sourcesOpen" @click="sourcesOpen = !sourcesOpen">{{ sourcesOpen ? '收起来源摘录 −' : '查看来源摘录 ＋' }}</button>
         <blockquote v-if="sourcesOpen" class="pd-source">“确认同一 PostgreSQL 上只会启动一个启澜执行器。第二个进程会在取得顾问锁失败后退出。”<cite>《部署准备》· 步骤 6</cite></blockquote>
       </div>
