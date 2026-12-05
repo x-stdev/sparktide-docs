@@ -30,7 +30,7 @@ for component in ['backend', 'frontend', 'platform']:
 if manifests['backend'].get('sourceIncluded') is not False:
     raise SystemExit('后台包未声明排除源码')
 image = manifests['platform']
-if image['image'] != f'ghcr.io/sagetripp/sparktide-platform:{args.version}' or not re.fullmatch(r'sha256:[0-9a-f]{64}', image['imageDigest']):
+if image['image'] != f'ghcr.io/x-stdev/sparktide-platform:{args.version}' or not re.fullmatch(r'sha256:[0-9a-f]{64}', image['imageDigest']):
     raise SystemExit('镜像名称或 digest 不合法')
 archive = source/'backend'/f'sparktide-backend-maven-{args.version}.zip'
 maven = root/'docs/public/maven'

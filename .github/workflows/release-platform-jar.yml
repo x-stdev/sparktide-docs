@@ -29,8 +29,8 @@ jobs:
           assert re.fullmatch(r'sha256:[0-9a-f]{64}',os.environ['DIGEST'])
           PY
           gh release download "v$VERSION" --repo "$REPOSITORY" --pattern SHA256SUMS-platform
-          docker pull "ghcr.io/sagetripp/sparktide-platform@$DIGEST"
-          docker create --name sparktide-release-extract "ghcr.io/sagetripp/sparktide-platform@$DIGEST"
+          docker pull "ghcr.io/x-stdev/sparktide-platform@$DIGEST"
+          docker create --name sparktide-release-extract "ghcr.io/x-stdev/sparktide-platform@$DIGEST"
           docker cp sparktide-release-extract:/app/platform.jar "sparktide-platform-$VERSION.jar"
           docker rm sparktide-release-extract
           sha256sum -c SHA256SUMS-platform
