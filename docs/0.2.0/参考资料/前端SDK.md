@@ -1,7 +1,7 @@
 ---
 title: 前端 SDK
 productVersion: "0.2.0"
-updated: "2026-10-31"
+updated: "2026-12-04"
 source:
   - sparktide-frontend-sdk/package.json
   - sparktide-frontend-sdk/packages/ui-basic/package.json
@@ -11,7 +11,7 @@ source:
 
 # 前端 SDK
 
-业务页面使用 `@sparktide/frontend-sdk@0.2.0`。界面包和通用组件也是 `0.2.0`，并且 peer 精确依赖核心 `0.2.0`。四个包都是 `private`，尚未发布到 npm registry。本页保留为稳定入口，字段表在对应依赖章节。
+业务页面使用 `@sparktide/frontend-sdk@0.2.0`。界面包和通用组件也是 `0.2.0`，并且 peer 精确依赖核心 `0.2.0`。四个包均已公开发布至 npm registry。本页保留为稳定入口，字段表在对应依赖章节。
 
 安装见 [接入总览](../开发接入/接入总览.md)。页面步骤见 [前端接入](../开发接入/前端接入.md)。
 
@@ -28,7 +28,7 @@ source:
 
 ## createClient
 
-`baseUrl`、`auth`、`timeoutMs`、`identityKey`、`chat.run`、`createChat` 和 `registerComponents` 的约束在 [前端核心](./SDK依赖/前端核心.md)。TypeScript 与 JavaScript 的可检查源码在文档仓库 `examples/0.2.0/core-client`。
+`baseUrl`、`auth`、`timeoutMs`、`identityKey`、`chat.run`、`createChat` 和 `registerComponents` 的约束在 [前端核心](./SDK依赖/前端核心.md)。无界面调用的完整示例可在 [完整示例](../开发接入/完整示例.md) 下载。
 
 ## 组件契约
 

@@ -4,7 +4,7 @@ description: 排查启澜 SparkTide 0.2.0 集成中的认证、错误码、流�
 metadata:
   product: SparkTide
   product-version: "0.2.0"
-  status: development
+  status: released
 ---
 
 # 启澜问题排查

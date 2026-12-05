@@ -1,66 +1,138 @@
 ---
-title: Agent 技能
+title: Agent 技能与 AI 接入
 productVersion: "0.2.0"
-updated: "2026-10-31"
+updated: "2026-12-05"
 ---
 
-# Agent 技能
+# 用 AI 助手接入启澜
 
-把启澜的接入规则交给你的开发 Agent，让它根据 **0.2.0 的真实 SDK** 编写代码、选择依赖和定位问题。每个 Skill 都包含 `SKILL.md` 与按需读取的离线参考，无需访问启澜私有源码。
+不需要先配置 MCP、也不用手动下载压缩包。直接**复制下面这段话发给你的 AI 编程助手**（Claude Code、Cursor、Codex、Windsurf 等），它会自动拉取启澜 **0.2.0** 官方规范、检查你的项目环境并完成接入与自检。
 
-## 选择与下载
+## 复制这段话给你的 Agent，立即使用
 
-[下载全部 Skills](/版本/0.2.0/sparktide-agent-skills-0.2.0.zip) · [SHA-256 校验](/版本/0.2.0/sparktide-agent-skills-0.2.0.zip.sha256.txt)
+::: code-group
 
-| Skill | 什么时候用 | 单独下载 |
+```text [一键通用接入（推荐）]
+请帮我将当前项目接入启澜（SparkTide）0.2.0。
+
+执行要求：
+1. 先通过命令行运行 `npx -y @sparktide/docs-mcp doc 接入总览`（以及按需运行 `search` / `doc` / `api` / `event` / `error`）查阅启澜 0.2.0 官方文档；如果当前环境没有 Node，请优先查阅启澜文档站的 `/llms.txt`。
+2. 先检查当前项目的真实技术栈（Java / Spring Boot 或 React / Vue 版本、构建工具、现有登录与数据权限方式），沿用现有架构，不要凭空猜测或替换框架。
+3. 严格使用 0.2.0 正式制品：
+   - 后端 Maven Central 坐标为 `fun.stdev.sparktide:*:0.2.0`（Java 包名 `dev.sparktide.sdk.*`），Java 17/Boot 4 与 Java 8/Boot 2 核心不可混用；
+   - 前端 npm 包为 `@sparktide/frontend-sdk`、`@sparktide/ui-basic`、`@sparktide/ui-dashboard`、`@sparktide/ai-components`（均 0.2.0）；
+   - 启澜底座容器镜像为 `ghcr.io/x-stdev/sparktide-platform:0.2.0`（默认端口 `9296`）。
+4. 安全红线：浏览器只访问业务后端 `/api/ai`，平台密钥留在后端；完全复用当前用户登录态与数据权限；不要索要或硬编码真实密钥。
+5. 完成后先运行 `npx -y @sparktide/docs-mcp doctor --dir .` 做接入自检，再按项目原构建流程编译验证，最后列出改动清单、验证结果和最小联调步骤。
+```
+
+```text [仅后端接入（Java / Kotlin）]
+请帮我将当前后端项目接入启澜（SparkTide）0.2.0。
+
+1. 先运行 `npx -y @sparktide/docs-mcp doc 后端接入` 和 `npx -y @sparktide/docs-mcp doc 身份与权限` 确认准确注解、配置与依赖坐标（`fun.stdev.sparktide:*:0.2.0`）。
+2. 检查我项目的 Java / Spring Boot 版本（Java 17/Boot 4 用 `sdk-spring-boot-starter`，Java 8/Boot 2.6.6 用 `sdk-spring-boot2-starter`，不可混用），并按需补充模型适配器依赖。
+3. 复用我现有的 Service、登录校验和数据权限，不要另起服务或绕过鉴权；平台密钥和模型密钥只通过配置/环境变量注入。
+4. 完成后运行 `npx -y @sparktide/docs-mcp doctor --dir .` 并编译验证，汇报结果与联调步骤。
+```
+
+```text [仅前端接入（React / Vue）]
+请帮我将当前前端项目接入启澜（SparkTide）0.2.0 聊天面板。
+
+1. 先运行 `npx -y @sparktide/docs-mcp doc 前端接入` 确认对应框架（React / Vue 3 / Vue 2 / 原生 JS）的入口和样式导入方式。
+2. 安装同版本 `0.2.0` 的 `@sparktide/frontend-sdk` 与对应 UI 包，客户端只连业务后端 `/api/ai`，不要直连平台管理端口，也不要在前端放平台密钥。
+3. 复用当前项目登录态，并写好退出登录、切换账号时的状态清理（`identityKey` 或 `reset()`）与卸载释放逻辑。
+4. 完成后运行 `npx -y @sparktide/docs-mcp doctor --dir .` 并执行类型检查/构建验证。
+```
+
+```text [排障与项目自检]
+请帮我排查当前项目接入启澜（SparkTide）0.2.0 时遇到的问题。
+
+1. 先运行 `npx -y @sparktide/docs-mcp doctor --dir . --platform-url http://127.0.0.1:9296` 检查依赖、配置与平台连通性。
+2. 如日志中有具体错误码（如 `COMMIT_OUTCOME_UNKNOWN`、`409`、`403`），运行 `npx -y @sparktide/docs-mcp error <错误码>` 查询官方处置红线；涉及接口或 SSE 事件时用 `api` / `event` 子命令核对字段。
+3. 先给出根因分析与最小修复方案，不要擅自放宽权限、自动重放未知结果写入或更换幂等键。
+```
+
+:::
+
+> **为什么一段话就能直接用？**
+> 这段提示词会自动引导你的 Agent 调用启澜官方零依赖工具 `@sparktide/docs-mcp`（内置 0.2.0 完整离线文档、181 个接口字段树、20 种 SSE 事件、272 个错误码与 `doctor` 自检命令），无需手动安装插件或复制大段文档。
+
+---
+
+## 进阶：长期集成方式（可选）
+
+如果你会在多个项目里频繁使用启澜，也可以把下面的任意一种方式配到你的工具里，以后连提示词都不用每次粘贴。
+
+### 方式 A：配置文档 MCP Server（`npx` stdio）
+
+配置一次后，你在日常对话里直接提启澜需求，Agent 会自动静默查文档、接口、事件和错误码，**内置离线索引，国内与内网均可用**。
+
+- **Claude Code**：
+  ```bash
+  claude mcp add sparktide-docs -- npx -y @sparktide/docs-mcp
+  ```
+- **Cursor / Windsurf / Antigravity**（`mcp.json`）：
+  ```json
+  {
+    "mcpServers": {
+      "sparktide-docs": {
+        "command": "npx",
+        "args": ["-y", "@sparktide/docs-mcp"]
+      }
+    }
+  }
+  ```
+- **Codex**（`~/.codex/config.toml`）：
+  ```toml
+  [mcp_servers.sparktide-docs]
+  command = "npx"
+  args = ["-y", "@sparktide/docs-mcp"]
+  ```
+
+<details>
+<summary>查看内置的 5 个 MCP 工具与 CLI 命令速查</summary>
+
+**MCP 工具**：
+- `search_docs`：全文检索文档、接口、事件与错误码
+- `get_doc`：读取指定文档的完整纯文本 Markdown
+- `get_api_endpoint`：查询 HTTP 接口详情（含展开后的请求体与响应字段树）
+- `get_event_schema`：查询全部 20 种 SSE 事件的 `data` 字段结构与示例 JSON
+- `lookup_error_code`：查询公共错误码含义与处置红线
+
+**CLI 命令**（均支持 `--json` 输出）：
+```bash
+npx @sparktide/docs-mcp search "Spring Boot 2"
+npx @sparktide/docs-mcp doc 后端接入
+npx @sparktide/docs-mcp api "/runs/{id}/confirm"
+npx @sparktide/docs-mcp event tool.completed
+npx @sparktide/docs-mcp error COMMIT_OUTCOME_UNKNOWN
+npx @sparktide/docs-mcp doctor --dir . --platform-url http://127.0.0.1:9296
+```
+
+</details>
+
+---
+
+### 方式 B：`llms.txt` 与 Context7（零安装）
+
+- **轻量导航索引**：[/llms.txt](/llms.txt)
+- **全量纯文本文档**：[/llms-full.txt](/llms-full.txt)（已展开全部 HTTP 接口和事件字段树）
+- **结构化 JSON 索引**：[/mcp-index.json](/mcp-index.json)
+- **Context7**：文档仓库根目录已内置 `context7.json` 规则配置，已启用 Context7 的工具可直接检索。
+
+---
+
+### 方式 C：离线 Agent Skills 压缩包（适合完全隔离内网）
+
+如果你在无法访问 npm 的隔离内网环境中开发，或习惯把 Skill 目录放进项目的 `.claude/skills/` / `.agents/skills/` / `.cursor/skills/`，可以直接下载离线合集：
+
+[下载全部 4 个 Skills 合集（ZIP）](/版本/0.2.0/sparktide-agent-skills-0.2.0.zip) · [SHA-256 校验](/版本/0.2.0/sparktide-agent-skills-0.2.0.zip.sha256.txt)
+
+| Skill | 适用场景 | 单独下载 |
 | --- | --- | --- |
-| `sparktide-backend` | 现有后台接入、Java / Kotlin 声明、业务工具、身份与权限 | [ZIP](/版本/0.2.0/sparktide-backend-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-backend-skill-0.2.0.zip.sha256.txt) |
-| `sparktide-frontend` | 选择前端依赖，接入 React、Vue 3、Vue 2 或普通 JS / TS 页面 | [ZIP](/版本/0.2.0/sparktide-frontend-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-frontend-skill-0.2.0.zip.sha256.txt) |
-| `sparktide-models` | 配置供应商、模型注解、OpenAI 兼容服务与 HTTP 传输 | [ZIP](/版本/0.2.0/sparktide-models-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-models-skill-0.2.0.zip.sha256.txt) |
-| `sparktide-troubleshooting` | 根据错误码、运行状态、事件与权限信息排查问题 | [ZIP](/版本/0.2.0/sparktide-troubleshooting-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-troubleshooting-skill-0.2.0.zip.sha256.txt) |
+| `sparktide-backend` | Java / Kotlin 后端接入：选依赖、声明智能体与工具、复用登录与权限 | [ZIP](/版本/0.2.0/sparktide-backend-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-backend-skill-0.2.0.zip.sha256.txt) |
+| `sparktide-frontend` | React、Vue 3、Vue 2 或原生 JS/TS 页面接入聊天面板与自定义卡片 | [ZIP](/版本/0.2.0/sparktide-frontend-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-frontend-skill-0.2.0.zip.sha256.txt) |
+| `sparktide-models` | 配置模型供应商、模型注解、OpenAI 兼容网关与 HTTP 传输参数 | [ZIP](/版本/0.2.0/sparktide-models-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-models-skill-0.2.0.zip.sha256.txt) |
+| `sparktide-troubleshooting` | 根据 HTTP 状态码、错误码与日志快速排查认证、工具、流式等问题 | [ZIP](/版本/0.2.0/sparktide-troubleshooting-skill-0.2.0.zip) · [SHA-256](/版本/0.2.0/sparktide-troubleshooting-skill-0.2.0.zip.sha256.txt) |
 
-## 交给 Agent 使用
-
-1. 下载并解压，保留各 Skill 中的 `SKILL.md` 与 `references/` 相对位置。
-2. 如果 Agent 支持 Skills，将所需文件夹复制到它支持的项目级 skills 目录，按该工具的方式启用。无需一次启用全部四个。
-3. 如果没有 Skills 加载功能，让 Agent 先读取对应 `SKILL.md`，再按任务读取其中引用的文件；可把整个文件夹作为项目上下文提供。
-4. 告诉 Agent 项目的真实运行时、框架、已有登录方式和任务目标。不要把密钥、用户凭据或业务正文粘贴进提示词。
-5. 审查生成代码，并用配套制品编译与验证。Skill 的存在不代表真实服务已连接成功。
-
-这些包是开发指导，不是 SDK 安装包，也不会自动修改项目或发布服务。当前 `0.2.0` 制品获取方式见[接入总览](./接入总览.md)。版本不一致时先核对对应版本文档，不能直接套用。
-
-## 提问示例
-
-### 后端接入
-
-```text
-请先阅读 sparktide-backend/SKILL.md，按需读取 references。
-我的应用使用 Java 8、Spring Boot 2.6.6，已有登录和数据权限过滤。
-请先检查依赖，再把已有的任务查询 Service 接成启澜工具。
-沿用当前用户身份和权限，提供依赖、声明、配置和最小验证步骤。
-启澜和 SDK 使用 0.2.0；配套制品已放在项目约定的本地仓库。
-```
-
-### 前端接入
-
-```text
-请先阅读 sparktide-frontend/SKILL.md。
-当前项目是 Vue 3，登录采用同源 Cookie，业务后台的聊天入口为 /api/ai。
-请复用现有布局接入基础聊天面板，说明退出登录和切换用户时的清理方式。
-不要把平台应用凭据放到浏览器，先检查配套 SDK 包和样式入口。
-```
-
-### 模型配置与排查
-
-```text
-请先阅读 sparktide-models/SKILL.md，使用启澜 0.2.0 的公开配置类型。
-我们已有 OpenAI 兼容网关和已确认的模型标识，密钥由宿主配置注入。
-请给出带参数注释的 Kotlin 声明；不要猜测模型能力、单价和上下文窗口。
-遇到失败时再阅读 sparktide-troubleshooting/SKILL.md，依据实际错误码定位。
-```
-
-## 内容与维护
-
-Skills 源文件与公开示例一起维护在文档仓库的 `skills/0.2.0/`。包内参考从本套文档生成，只包含对应任务需要的页面；参考页的其他文档路径可在同版本网站中查阅。
-
-指导覆盖接入方式和真实能力边界，不代替项目已有规范、人工审查与业务验收。参考：[后端 SDK](../参考资料/后端SDK.md) · [前端 SDK](../参考资料/前端SDK.md) · [公共错误码](../参考资料/公共错误码.md)。
+相关参考：[后端 SDK](../参考资料/后端SDK.md) · [前端 SDK](../参考资料/前端SDK.md) · [公共错误码](../参考资料/公共错误码.md)。

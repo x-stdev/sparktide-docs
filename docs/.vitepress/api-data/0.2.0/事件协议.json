@@ -1,0 +1,1335 @@
+{
+  "message.started": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "description": "任务启动后的初始状态（通常为 RUNNING）；客户端据此展示“思考中/生成中”状态。"
+      }
+    ],
+    "example": "{\n  \"status\": \"string\"\n}",
+    "schemaName": "message.started"
+  },
+  "status.changed": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "description": "任务最新状态（如 RUNNING、WAITING_CONFIRMATION、CANCELLING）；客户端据此切换输入栏、停止按钮或等待确认提示。"
+      }
+    ],
+    "example": "{\n  \"status\": \"string\"\n}",
+    "schemaName": "status.changed"
+  },
+  "text.delta": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true,
+        "description": "本次新增的正文文本片段；客户端直接追加拼接到当前助手消息末尾即可实现打字机流式输出。"
+      }
+    ],
+    "example": "{\n  \"text\": \"string\"\n}",
+    "schemaName": "text.delta"
+  },
+  "agent.started": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "agentCallId",
+        "type": "string",
+        "required": true,
+        "description": "本次智能体调用的唯一标识；用来把同一次调用下的模型、工具、知识与卡片事件串联起来。"
+      },
+      {
+        "name": "parentAgentCallId",
+        "type": "string | null",
+        "required": true,
+        "description": "父级智能体调用 ID（主智能体为 null）；用于构建主/子智能体树形调用链。"
+      },
+      {
+        "name": "depth",
+        "type": "integer",
+        "required": true,
+        "description": "嵌套深度（0 表示主智能体，>=1 表示被委派的子智能体）；客户端可据此决定是否折叠展示子步骤。",
+        "constraints": [
+          "范围: 0..∞"
+        ]
+      },
+      {
+        "name": "agentId",
+        "type": "string",
+        "required": true,
+        "description": "当前执行的智能体标识，对应后端 @Agent(name = ...)。"
+      },
+      {
+        "name": "agentVersion",
+        "type": "string",
+        "required": false,
+        "description": "当前执行的智能体精确版本号（如 1.0.0）。",
+        "constraints": [
+          "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        ]
+      }
+    ],
+    "example": "{\n  \"agentCallId\": \"string\",\n  \"parentAgentCallId\": \"string\",\n  \"depth\": 0,\n  \"agentId\": \"string\",\n  \"agentVersion\": \"string\"\n}",
+    "schemaName": "agent.started"
+  },
+  "agent.completed": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "description": "本次智能体调用的执行结果状态（如 SUCCEEDED / FAILED）。"
+      },
+      {
+        "name": "result",
+        "type": "object",
+        "required": false,
+        "refName": "AgentResult",
+        "description": "智能体执行完成后的汇总结果对象（含最终文本、结构化输出或子智能体返回值）。",
+        "children": [
+          {
+            "name": "agentCallId",
+            "type": "string",
+            "required": true,
+            "description": "本次智能体调用的唯一标识；用来把同一次调用下的模型、工具、知识与卡片事件串联起来。",
+            "constraints": [
+              "长度: 1..∞"
+            ]
+          },
+          {
+            "name": "parentAgentCallId",
+            "type": "string | null",
+            "required": true,
+            "description": "父级智能体调用 ID（主智能体为 null）；用于构建主/子智能体树形调用链。"
+          },
+          {
+            "name": "depth",
+            "type": "integer",
+            "required": true,
+            "description": "嵌套深度（0 表示主智能体，>=1 表示被委派的子智能体）；客户端可据此决定是否折叠展示子步骤。",
+            "constraints": [
+              "范围: 0..8"
+            ]
+          },
+          {
+            "name": "agentId",
+            "type": "string",
+            "required": true,
+            "description": "当前执行的智能体标识，对应后端 @Agent(name = ...)。",
+            "constraints": [
+              "长度: 1..∞"
+            ]
+          },
+          {
+            "name": "agentVersion",
+            "type": "string",
+            "required": true,
+            "description": "当前执行的智能体精确版本号（如 1.0.0）。",
+            "constraints": [
+              "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "required": true,
+            "description": "本次智能体调用的执行结果状态（如 SUCCEEDED / FAILED）。",
+            "constraints": [
+              "固定值: \"SUCCEEDED\""
+            ]
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": "文本正文。可指知识文档原文、模型增量文本、Agent 结果文本，或托管文档内容与导入文本，语义随所在对象而定。 在所属结构适用时为必填项。"
+          },
+          {
+            "name": "output",
+            "type": "object | object",
+            "required": true,
+            "description": "助手结果的输出载荷，具体结构由该次结果决定。 在所属结构适用时为必填项。",
+            "branches": [
+              {
+                "label": "分支：TEXT",
+                "nodes": [
+                  {
+                    "name": "type",
+                    "type": "string",
+                    "required": true,
+                    "description": "类型标记。工具调用对象上固定为 function；文本、工具、用量、完成和错误帧各自用自己的类型常量。 在所属结构适用时为必填项；固定值：\"TEXT\"。",
+                    "constraints": [
+                      "固定值: \"TEXT\""
+                    ]
+                  },
+                  {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "description": "所在对象的取值。配额策略中是分桶键；助手输出中是字符串或对象；告警中是观测整数，变迁上可为 null。 在所属结构适用时为必填项。"
+                  }
+                ]
+              },
+              {
+                "label": "分支：JSON",
+                "nodes": [
+                  {
+                    "name": "type",
+                    "type": "string",
+                    "required": true,
+                    "description": "类型标记。工具调用对象上固定为 function；文本、工具、用量、完成和错误帧各自用自己的类型常量。 在所属结构适用时为必填项；固定值：\"JSON\"。",
+                    "constraints": [
+                      "固定值: \"JSON\""
+                    ]
+                  },
+                  {
+                    "name": "value",
+                    "type": "object",
+                    "required": true,
+                    "description": "所在对象的取值。配额策略中是分桶键；助手输出中是字符串或对象；告警中是观测整数，变迁上可为 null。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "usage",
+            "type": "object",
+            "required": true,
+            "refName": "AgentBudgetUsage",
+            "description": "本次智能体调用累计消耗的步数、工具次数、预算单位与模型用量汇总。",
+            "children": [
+              {
+                "name": "steps",
+                "type": "integer",
+                "required": true,
+                "description": "预算用量中已计入的步骤数，出现在预算事件和 AgentBudgetUsage。它是计数，不是步骤上限，合同未声明到达某值会自动停止。 在所属结构适用时为必填项；最小值0；最大值32。",
+                "constraints": [
+                  "范围: 0..32"
+                ]
+              },
+              {
+                "name": "toolCalls",
+                "type": "integer",
+                "required": true,
+                "description": "预算用量中已计入的工具调用次数，出现在预算事件和 AgentBudgetUsage。它是计数，合同未声明次数上限或自动重试。 在所属结构适用时为必填项；最小值0；最大值64。",
+                "constraints": [
+                  "范围: 0..64"
+                ]
+              },
+              {
+                "name": "agentCalls",
+                "type": "integer",
+                "required": true,
+                "description": "Agent 事件或预算用量中已发生的 Agent 调用次数，是计次结果，不表示允许的上限。 在所属结构适用时为必填项；最小值0；最大值64。",
+                "constraints": [
+                  "范围: 0..64"
+                ]
+              },
+              {
+                "name": "budgetUnits",
+                "type": "integer",
+                "required": true,
+                "description": "Agent 事件或预算用量中累计的预算单位数，是消耗计数，不表示预算上限。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                "constraints": [
+                  "范围: 0..1000000"
+                ]
+              },
+              {
+                "name": "modelInvocationIds",
+                "type": "array<string>",
+                "required": true,
+                "description": "预算用量或相关事件所关联的模型调用标识列表。 在所属结构适用时为必填项；最多项数256。",
+                "constraints": [
+                  "项数: 0..256"
+                ]
+              },
+              {
+                "name": "citationIds",
+                "type": "array<string>",
+                "required": true,
+                "description": "Agent 事件或预算用量中引用到的引用标识列表。 在所属结构适用时为必填项；最多项数256。",
+                "constraints": [
+                  "项数: 0..256"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "usage",
+        "type": "object",
+        "required": false,
+        "refName": "AgentBudgetUsage",
+        "description": "本次智能体调用累计消耗的步数、工具次数、预算单位与模型用量汇总。",
+        "children": [
+          {
+            "name": "steps",
+            "type": "integer",
+            "required": true,
+            "description": "预算用量中已计入的步骤数，出现在预算事件和 AgentBudgetUsage。它是计数，不是步骤上限，合同未声明到达某值会自动停止。 在所属结构适用时为必填项；最小值0；最大值32。",
+            "constraints": [
+              "范围: 0..32"
+            ]
+          },
+          {
+            "name": "toolCalls",
+            "type": "integer",
+            "required": true,
+            "description": "预算用量中已计入的工具调用次数，出现在预算事件和 AgentBudgetUsage。它是计数，合同未声明次数上限或自动重试。 在所属结构适用时为必填项；最小值0；最大值64。",
+            "constraints": [
+              "范围: 0..64"
+            ]
+          },
+          {
+            "name": "agentCalls",
+            "type": "integer",
+            "required": true,
+            "description": "Agent 事件或预算用量中已发生的 Agent 调用次数，是计次结果，不表示允许的上限。 在所属结构适用时为必填项；最小值0；最大值64。",
+            "constraints": [
+              "范围: 0..64"
+            ]
+          },
+          {
+            "name": "budgetUnits",
+            "type": "integer",
+            "required": true,
+            "description": "Agent 事件或预算用量中累计的预算单位数，是消耗计数，不表示预算上限。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+            "constraints": [
+              "范围: 0..1000000"
+            ]
+          },
+          {
+            "name": "modelInvocationIds",
+            "type": "array<string>",
+            "required": true,
+            "description": "预算用量或相关事件所关联的模型调用标识列表。 在所属结构适用时为必填项；最多项数256。",
+            "constraints": [
+              "项数: 0..256"
+            ]
+          },
+          {
+            "name": "citationIds",
+            "type": "array<string>",
+            "required": true,
+            "description": "Agent 事件或预算用量中引用到的引用标识列表。 在所属结构适用时为必填项；最多项数256。",
+            "constraints": [
+              "项数: 0..256"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "errorCode",
+        "type": "string",
+        "required": false,
+        "description": "失败时的错误码（成功时为 null）；可对照公共错误码提示用户或记录诊断日志。"
+      }
+    ],
+    "example": "{\n  \"status\": \"string\",\n  \"result\": {\n    \"agentCallId\": \"string\",\n    \"parentAgentCallId\": \"string\",\n    \"depth\": 0,\n    \"agentId\": \"string\",\n    \"agentVersion\": \"string\",\n    \"status\": \"SUCCEEDED\",\n    \"text\": \"string\",\n    \"output\": {\n      \"type\": \"TEXT\",\n      \"value\": \"string\"\n    },\n    \"usage\": {\n      \"steps\": 0,\n      \"toolCalls\": 0,\n      \"agentCalls\": 0,\n      \"budgetUnits\": 0,\n      \"modelInvocationIds\": [\n        \"string\"\n      ],\n      \"citationIds\": [\n        \"string\"\n      ]\n    }\n  },\n  \"usage\": {\n    \"steps\": 0,\n    \"toolCalls\": 0,\n    \"agentCalls\": 0,\n    \"budgetUnits\": 0,\n    \"modelInvocationIds\": [\n      \"string\"\n    ],\n    \"citationIds\": [\n      \"string\"\n    ]\n  },\n  \"errorCode\": \"string\"\n}",
+    "schemaName": "agent.completed"
+  },
+  "tool.started": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "callId",
+        "type": "string",
+        "required": true,
+        "description": "本次工具调用的唯一 ID，用于与 tool.completed 配对，也是业务写操作的幂等键。"
+      },
+      {
+        "name": "toolId",
+        "type": "string",
+        "required": true,
+        "description": "被调用的业务工具名称，对应后端 @Tool(name = ...)。"
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "description": "被调用工具的版本号。"
+      },
+      {
+        "name": "effect",
+        "type": "any",
+        "required": true,
+        "description": "工具副作用级别：READ（只读）、WRITE（写操作）、DANGEROUS（高危操作）；前端可据此展示不同图标或提示。",
+        "constraints": [
+          "可选值: \"READ\" / \"COMPUTE\" / \"WRITE\" / \"DANGEROUS\""
+        ]
+      }
+    ],
+    "example": "{\n  \"callId\": \"string\",\n  \"toolId\": \"string\",\n  \"version\": \"string\",\n  \"effect\": \"READ\"\n}",
+    "schemaName": "tool.started"
+  },
+  "tool.completed": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "callId",
+        "type": "string",
+        "required": true,
+        "description": "与 tool.started 配对的调用 ID。"
+      },
+      {
+        "name": "toolId",
+        "type": "string",
+        "required": true,
+        "description": "完成的工具名称。"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "description": "工具执行终态（SUCCEEDED / FAILED / REJECTED / UNKNOWN 等）；UNKNOWN 表示结果待核实，不可自动重放。"
+      }
+    ],
+    "example": "{\n  \"callId\": \"string\",\n  \"toolId\": \"string\",\n  \"status\": \"string\"\n}",
+    "schemaName": "tool.completed"
+  },
+  "knowledge.retrieved": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "knowledgeId",
+        "type": "string",
+        "required": true,
+        "description": "被检索的知识库 ID。"
+      },
+      {
+        "name": "count",
+        "type": "integer",
+        "required": true,
+        "description": "该知识库本次命中的片段数量。",
+        "constraints": [
+          "范围: 0..∞"
+        ]
+      },
+      {
+        "name": "knowledgeVersion",
+        "type": "string",
+        "required": false,
+        "description": "被检索的知识库版本。",
+        "constraints": [
+          "长度: 1..64"
+        ]
+      },
+      {
+        "name": "status",
+        "type": "any",
+        "required": false,
+        "description": "单源检索状态（成功、跳过或失败）。",
+        "constraints": [
+          "可选值: \"SUCCEEDED\" / \"EMPTY\" / \"FAILED\""
+        ]
+      },
+      {
+        "name": "errorCode",
+        "type": "string",
+        "required": false,
+        "description": "该知识源检索失败或被跳过时的错误码。",
+        "constraints": [
+          "长度: 1..128"
+        ]
+      },
+      {
+        "name": "retrievalId",
+        "type": "string",
+        "required": false,
+        "description": "所属知识检索任务 ID。",
+        "constraints": [
+          "长度: 1..128"
+        ]
+      },
+      {
+        "name": "selectionReason",
+        "type": "any",
+        "required": false,
+        "description": "命中该知识库的路由原因（如关键词规则、标签匹配）。",
+        "constraints": [
+          "可选值: \"MODEL_REQUEST\" / \"EAGER\" / \"RULE_ALWAYS\" / \"TRUSTED_CONTEXT\" / \"QUERY_MATCH\" / \"TAG_MATCH\" / \"DESCRIPTION_TAG_MATCH\""
+        ]
+      }
+    ],
+    "example": "{\n  \"knowledgeId\": \"string\",\n  \"count\": 0,\n  \"knowledgeVersion\": \"string\",\n  \"status\": \"SUCCEEDED\",\n  \"errorCode\": \"string\",\n  \"retrievalId\": \"string\",\n  \"selectionReason\": \"MODEL_REQUEST\"\n}",
+    "schemaName": "knowledge.retrieved"
+  },
+  "citation.created": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": "候选引用 ID；调用预览接口 GET /runs/{runId}/citations/{id}/preview 时传入此值。"
+      },
+      {
+        "name": "documentId",
+        "type": "string",
+        "required": true,
+        "description": "命中的知识文档 ID。"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "引用文档标题，用于前端展示来源名称。"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "required": true,
+        "description": "来源描述或路径标识。"
+      },
+      {
+        "name": "knowledgeId",
+        "type": "string",
+        "required": true,
+        "description": "所属知识库 ID。"
+      },
+      {
+        "name": "sourceRef",
+        "type": "object",
+        "required": false,
+        "refName": "KnowledgeSource",
+        "description": "源文档定位信息（如页码、章节或外部标识）。"
+      },
+      {
+        "name": "score",
+        "type": "number",
+        "required": false,
+        "description": "原始检索相关度得分。",
+        "constraints": [
+          "范围: 0..1"
+        ]
+      },
+      {
+        "name": "metadata",
+        "type": "object",
+        "required": false,
+        "description": "文档附带的扩展元数据（仅供展示，不作为权限依据）。"
+      },
+      {
+        "name": "itemId",
+        "type": "string",
+        "required": false,
+        "description": "关联的知识条目 ID。",
+        "constraints": [
+          "长度: 1..128"
+        ]
+      },
+      {
+        "name": "retrievalId",
+        "type": "string",
+        "required": false,
+        "description": "所属知识检索任务 ID。",
+        "constraints": [
+          "长度: 1..128"
+        ]
+      },
+      {
+        "name": "knowledgeVersion",
+        "type": "string",
+        "required": false,
+        "description": "所属知识库版本。",
+        "constraints": [
+          "长度: 1..64"
+        ]
+      },
+      {
+        "name": "fusionScore",
+        "type": "number",
+        "required": false,
+        "description": "多源融合重排后的综合得分。",
+        "constraints": [
+          "范围: 0..1"
+        ]
+      },
+      {
+        "name": "chunkId",
+        "type": "string",
+        "required": false,
+        "description": "命中的文档切片 ID。",
+        "constraints": [
+          "长度: 1..160"
+        ]
+      }
+    ],
+    "example": "{\n  \"id\": \"string\",\n  \"documentId\": \"string\",\n  \"title\": \"string\",\n  \"source\": \"string\",\n  \"knowledgeId\": \"string\",\n  \"sourceRef\": {},\n  \"score\": 0,\n  \"metadata\": {},\n  \"itemId\": \"string\",\n  \"retrievalId\": \"string\",\n  \"knowledgeVersion\": \"string\",\n  \"fusionScore\": 0,\n  \"chunkId\": \"string\"\n}",
+    "schemaName": "citation.created"
+  },
+  "ui.created": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "component",
+        "type": "string",
+        "required": true,
+        "description": "要渲染的卡片组件标识（对应前端 defineAiComponent 的 name 或通用组件如 common.genui-form）。"
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "description": "组件精确版本号；前端需按 component@version 精确匹配已注册组件，匹配不到时显示兜底文案。"
+      },
+      {
+        "name": "props",
+        "type": "object",
+        "required": true,
+        "description": "传给前端组件的已校验属性对象，直接作为组件 props 渲染。"
+      },
+      {
+        "name": "inputRequestId",
+        "type": "string",
+        "required": false,
+        "description": "仅阻塞式表单/问卷携带；前端在用户提交表单后，用此 ID 调用 POST /conversations/{id}/inputs/{inputRequestId}/answer 回传答案。"
+      }
+    ],
+    "example": "{\n  \"component\": \"string\",\n  \"version\": \"string\",\n  \"props\": {},\n  \"inputRequestId\": \"string\"\n}",
+    "schemaName": "ui.created"
+  },
+  "confirmation.required": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "confirmationId",
+        "type": "string",
+        "required": true,
+        "description": "本次审批请求唯一 ID；用户点击同意/拒绝后调用 POST /runs/{runId}/confirm 时必传。"
+      },
+      {
+        "name": "toolId",
+        "type": "string",
+        "required": true,
+        "description": "请求执行的高危工具名称，用于在确认弹窗中告知用户将要执行什么操作。"
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "description": "目标工具版本号。"
+      },
+      {
+        "name": "arguments",
+        "type": "object",
+        "required": true,
+        "description": "AI 计划传给该工具的具体参数，前端应在弹窗中清晰展示给用户核对。"
+      },
+      {
+        "name": "argumentsHash",
+        "type": "string",
+        "required": true,
+        "description": "参数摘要哈希，用于确保用户批准的参数与实际执行完全一致。"
+      },
+      {
+        "name": "expiresAt",
+        "type": "integer",
+        "required": true,
+        "description": "审批过期时间戳（Unix 毫秒）；超过此时间未操作审批将自动失效，前端可据此展示倒计时。"
+      }
+    ],
+    "example": "{\n  \"confirmationId\": \"string\",\n  \"toolId\": \"string\",\n  \"version\": \"string\",\n  \"arguments\": {},\n  \"argumentsHash\": \"string\",\n  \"expiresAt\": 0\n}",
+    "schemaName": "confirmation.required"
+  },
+  "usage.updated": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "budgetUnits",
+        "type": "integer",
+        "required": true,
+        "description": "当前已消耗的字符预算单位。",
+        "constraints": [
+          "范围: 0..1000000"
+        ]
+      },
+      {
+        "name": "steps",
+        "type": "integer",
+        "required": true,
+        "description": "当前已执行的思考步数。"
+      },
+      {
+        "name": "toolCalls",
+        "type": "integer",
+        "required": true,
+        "description": "当前已调用的业务工具总次数。"
+      },
+      {
+        "name": "providerUsage",
+        "type": "object",
+        "required": true,
+        "description": "累计的模型供应商 Token 用量汇总。"
+      },
+      {
+        "name": "cost",
+        "type": "object",
+        "required": true,
+        "description": "累计估算费用对象（按币种统计；缺失单价或用量不完整时可能为未知）。",
+        "children": [
+          {
+            "name": "source",
+            "type": "string",
+            "required": true,
+            "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"configured-pricing\"。",
+            "constraints": [
+              "固定值: \"configured-pricing\""
+            ]
+          },
+          {
+            "name": "amounts",
+            "type": "object",
+            "required": true,
+            "description": "按币种组织的金额对象，出现在运行费用、模型核算、调用费用、有效费用和探测费用中，不是单一合计数字。 在所属结构适用时为必填项。"
+          }
+        ]
+      },
+      {
+        "name": "agentCalls",
+        "type": "integer",
+        "required": false,
+        "description": "当前已委派的子智能体调用次数。",
+        "constraints": [
+          "范围: 0..64"
+        ]
+      },
+      {
+        "name": "scopeUsage",
+        "type": "object",
+        "required": false,
+        "refName": "AgentBudgetUsage",
+        "description": "按作用域细分的用量明细。",
+        "children": [
+          {
+            "name": "steps",
+            "type": "integer",
+            "required": true,
+            "description": "当前已执行的思考步数。",
+            "constraints": [
+              "范围: 0..32"
+            ]
+          },
+          {
+            "name": "toolCalls",
+            "type": "integer",
+            "required": true,
+            "description": "当前已调用的业务工具总次数。",
+            "constraints": [
+              "范围: 0..64"
+            ]
+          },
+          {
+            "name": "agentCalls",
+            "type": "integer",
+            "required": true,
+            "description": "当前已委派的子智能体调用次数。",
+            "constraints": [
+              "范围: 0..64"
+            ]
+          },
+          {
+            "name": "budgetUnits",
+            "type": "integer",
+            "required": true,
+            "description": "当前已消耗的字符预算单位。",
+            "constraints": [
+              "范围: 0..1000000"
+            ]
+          },
+          {
+            "name": "modelInvocationIds",
+            "type": "array<string>",
+            "required": true,
+            "description": "已关联的模型调用 ID 列表，可用于排障追踪。",
+            "constraints": [
+              "项数: 0..256"
+            ]
+          },
+          {
+            "name": "citationIds",
+            "type": "array<string>",
+            "required": true,
+            "description": "已关联的引用 ID 列表。",
+            "constraints": [
+              "项数: 0..256"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "modelInvocationIds",
+        "type": "array<string>",
+        "required": false,
+        "description": "已关联的模型调用 ID 列表，可用于排障追踪。",
+        "constraints": [
+          "项数: 0..256"
+        ]
+      },
+      {
+        "name": "citationIds",
+        "type": "array<string>",
+        "required": false,
+        "description": "已关联的引用 ID 列表。",
+        "constraints": [
+          "项数: 0..256"
+        ]
+      }
+    ],
+    "example": "{\n  \"budgetUnits\": 0,\n  \"steps\": 0,\n  \"toolCalls\": 0,\n  \"providerUsage\": {},\n  \"cost\": {\n    \"source\": \"configured-pricing\",\n    \"amounts\": {}\n  },\n  \"agentCalls\": 0,\n  \"scopeUsage\": {\n    \"steps\": 0,\n    \"toolCalls\": 0,\n    \"agentCalls\": 0,\n    \"budgetUnits\": 0,\n    \"modelInvocationIds\": [\n      \"string\"\n    ],\n    \"citationIds\": [\n      \"string\"\n    ]\n  },\n  \"modelInvocationIds\": [\n    \"string\"\n  ],\n  \"citationIds\": [\n    \"string\"\n  ]\n}",
+    "schemaName": "usage.updated"
+  },
+  "error": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": true,
+        "description": "机器可读错误码（如 QUOTA_EXCEEDED、MODEL_TIMED_OUT）；前端应按此码映射友好提示，详见公共错误码。"
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": true,
+        "description": "脱敏后的可读错误描述，可直接展示或记入前端诊断日志。"
+      },
+      {
+        "name": "retryable",
+        "type": "boolean",
+        "required": true,
+        "description": "是否属于临时性错误；注意：即使为 true，也绝不能对写操作做静默自动重放，须由用户确认或先查询原任务状态。"
+      }
+    ],
+    "example": "{\n  \"code\": \"string\",\n  \"message\": \"string\",\n  \"retryable\": true\n}",
+    "schemaName": "error"
+  },
+  "message.completed": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "description": "任务最终状态（SUCCEEDED / FAILED / CANCELLED / TIMED_OUT）；收到后结束本次流式加载，按终态更新界面。"
+      },
+      {
+        "name": "createdAt",
+        "type": "integer",
+        "required": false,
+        "description": "任务创建时间戳（Unix 毫秒）；可用于计算耗时或展示消息时间。",
+        "constraints": [
+          "范围: 0..9007199254740991"
+        ]
+      },
+      {
+        "name": "finishedAt",
+        "type": "integer",
+        "required": false,
+        "description": "任务结束时间戳（Unix 毫秒）；与 createdAt 相减即为本次总耗时。",
+        "constraints": [
+          "范围: 0..9007199254740991"
+        ]
+      }
+    ],
+    "example": "{\n  \"status\": \"string\",\n  \"createdAt\": 0,\n  \"finishedAt\": 0\n}",
+    "schemaName": "message.completed"
+  },
+  "model.started": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "invocationId",
+        "type": "string",
+        "required": true,
+        "description": "本次模型调用的唯一 ID，用于与随后的 model.completed 事件配对。"
+      },
+      {
+        "name": "stepId",
+        "type": "string",
+        "required": true,
+        "description": "所属思考步骤 ID；同一步内若发生备选模型切换，stepId 相同而 attempt 递增。"
+      },
+      {
+        "name": "attempt",
+        "type": "integer",
+        "required": true,
+        "description": "当前步骤内的第几次模型尝试（从 1 开始）；>1 表示触发了备选模型容灾切换。",
+        "constraints": [
+          "范围: 1..8"
+        ]
+      },
+      {
+        "name": "binding",
+        "type": "object",
+        "required": true,
+        "description": "实际选中的模型绑定标识（id@version）。",
+        "children": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^[a-z][a-z0-9-]{0,63}$"
+            ]
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": true,
+            "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "model",
+        "type": "object",
+        "required": true,
+        "description": "发往厂商接口的真实模型名称（如 deepseek-chat）。",
+        "children": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^[a-z][a-z0-9-]{0,63}$"
+            ]
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": true,
+            "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            ]
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "required": true,
+            "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项。"
+          }
+        ]
+      },
+      {
+        "name": "selectionReason",
+        "type": "string",
+        "required": true,
+        "description": "选择该候选模型的原因（如首选、成本优先或容灾切换）。"
+      }
+    ],
+    "example": "{\n  \"invocationId\": \"string\",\n  \"stepId\": \"string\",\n  \"attempt\": 1,\n  \"binding\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"model\": {\n    \"id\": \"string\",\n    \"version\": \"string\",\n    \"scope\": \"string\"\n  },\n  \"selectionReason\": \"string\"\n}",
+    "schemaName": "model.started"
+  },
+  "model.completed": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "invocationId",
+        "type": "string",
+        "required": true,
+        "description": "与 model.started 配对的本次模型调用 ID。"
+      },
+      {
+        "name": "stepId",
+        "type": "string",
+        "required": true,
+        "description": "所属思考步骤 ID。"
+      },
+      {
+        "name": "attempt",
+        "type": "integer",
+        "required": true,
+        "description": "当前尝试序号（从 1 开始）。",
+        "constraints": [
+          "范围: 1..8"
+        ]
+      },
+      {
+        "name": "binding",
+        "type": "object",
+        "required": true,
+        "description": "实际调用的模型绑定标识。",
+        "children": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^[a-z][a-z0-9-]{0,63}$"
+            ]
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": true,
+            "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "model",
+        "type": "object",
+        "required": true,
+        "description": "实际调用的厂商模型名称。",
+        "children": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^[a-z][a-z0-9-]{0,63}$"
+            ]
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": true,
+            "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+            "constraints": [
+              "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            ]
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "required": true,
+            "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项。"
+          }
+        ]
+      },
+      {
+        "name": "selectionReason",
+        "type": "string",
+        "required": true,
+        "description": "该次模型选择原因。"
+      },
+      {
+        "name": "status",
+        "type": "any",
+        "required": true,
+        "description": "本次模型调用状态（SUCCEEDED / FAILED / TIMED_OUT 等）。",
+        "constraints": [
+          "可选值: \"RESPONDED\" / \"FAILED\" / \"SKIPPED\""
+        ]
+      },
+      {
+        "name": "errorCode",
+        "type": "string | null",
+        "required": true,
+        "description": "模型调用失败时的错误码（成功时为 null）。"
+      },
+      {
+        "name": "outputStarted",
+        "type": "boolean",
+        "required": true,
+        "description": "失败或中断前是否已经开始输出内容；为 true 时平台不会静默切换备选模型重跑。"
+      },
+      {
+        "name": "usage",
+        "type": "object | null",
+        "required": true,
+        "description": "厂商返回的 Token 用量明细（inputTokens / outputTokens 等）；缺失时为 null。"
+      },
+      {
+        "name": "cost",
+        "type": "object | null",
+        "required": true,
+        "description": "按配置单价估算的本次费用；若用量不完整或未配单价则为 null（未知不等于 0）。"
+      }
+    ],
+    "example": "{\n  \"invocationId\": \"string\",\n  \"stepId\": \"string\",\n  \"attempt\": 1,\n  \"binding\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"model\": {\n    \"id\": \"string\",\n    \"version\": \"string\",\n    \"scope\": \"string\"\n  },\n  \"selectionReason\": \"string\",\n  \"status\": \"RESPONDED\",\n  \"errorCode\": \"string\",\n  \"outputStarted\": true,\n  \"usage\": {},\n  \"cost\": {}\n}",
+    "schemaName": "model.completed"
+  },
+  "knowledge.planned": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "retrievalId",
+        "type": "string",
+        "required": true,
+        "description": "本次知识检索任务的唯一 ID，用于串联 knowledge.retrieved 与 knowledge.fused。",
+        "constraints": [
+          "长度: 1..128"
+        ]
+      },
+      {
+        "name": "mode",
+        "type": "any",
+        "required": true,
+        "description": "知识路由模式：EAGER（回合前自动查）、ON_DEMAND（模型按需查）、AUTO（结合）。",
+        "constraints": [
+          "可选值: \"EAGER\" / \"AUTO\" / \"ON_DEMAND\""
+        ]
+      },
+      {
+        "name": "sources",
+        "type": "array<object>",
+        "required": true,
+        "refName": "KnowledgeSelectedSource[]",
+        "description": "计划检索的知识库来源列表，前端可据此展示“正在检索：XX手册”。",
+        "constraints": [
+          "项数: 0..16"
+        ],
+        "children": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项；最少字符数1；最多字符数64。",
+            "constraints": [
+              "长度: 1..64"
+            ]
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": true,
+            "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项；最少字符数1；最多字符数64。",
+            "constraints": [
+              "长度: 1..64"
+            ]
+          },
+          {
+            "name": "reason",
+            "type": "any",
+            "required": true,
+            "description": "工具执行、文档访问、权限决定、发布或模型对账中的原因文本。发布时必须为非空文本，预检可为空；它说明原因，不替代决策结果。 在所属结构适用时为必填项；允许值：\"MODEL_REQUEST\"、\"EAGER\"、\"RULE_ALWAYS\"、\"TRUSTED_CONTEXT\"、\"QUERY_MATCH\"、\"TAG_MATCH\"、\"DESCRIPTION_TAG_MATCH\"。",
+            "constraints": [
+              "可选值: \"MODEL_REQUEST\" / \"EAGER\" / \"RULE_ALWAYS\" / \"TRUSTED_CONTEXT\" / \"QUERY_MATCH\" / \"TAG_MATCH\" / \"DESCRIPTION_TAG_MATCH\""
+            ]
+          }
+        ]
+      }
+    ],
+    "example": "{\n  \"retrievalId\": \"string\",\n  \"mode\": \"EAGER\",\n  \"sources\": [\n    {\n      \"id\": \"string\",\n      \"version\": \"string\",\n      \"reason\": \"MODEL_REQUEST\"\n    }\n  ]\n}",
+    "schemaName": "knowledge.planned"
+  },
+  "knowledge.fused": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "retrievalId",
+        "type": "string",
+        "required": true,
+        "description": "所属知识检索任务 ID。",
+        "constraints": [
+          "长度: 1..128"
+        ]
+      },
+      {
+        "name": "count",
+        "type": "integer",
+        "required": true,
+        "description": "多来源融合重排后最终进入模型上下文的片段总数。",
+        "constraints": [
+          "范围: 0..50"
+        ]
+      },
+      {
+        "name": "rerank",
+        "type": "any",
+        "required": true,
+        "description": "使用的重排策略（NONE 或 LEXICAL）。",
+        "constraints": [
+          "可选值: \"NONE\" / \"LEXICAL\""
+        ]
+      },
+      {
+        "name": "usage",
+        "type": "object",
+        "required": true,
+        "description": "本次知识检索消耗的统计信息。",
+        "children": [
+          {
+            "name": "retrievals",
+            "type": "integer",
+            "required": true,
+            "description": "Agent 事件用量中的检索次数整数，统计该用量范围内发生的检索次数。 在所属结构适用时为必填项；最小值0；最大值64。",
+            "constraints": [
+              "范围: 0..64"
+            ]
+          },
+          {
+            "name": "contextChars",
+            "type": "integer",
+            "required": true,
+            "description": "Agent 事件用量中的上下文字符数，统计进入上下文的字符规模。 在所属结构适用时为必填项；最小值0；最大值65536。",
+            "constraints": [
+              "范围: 0..65536"
+            ]
+          }
+        ]
+      }
+    ],
+    "example": "{\n  \"retrievalId\": \"string\",\n  \"count\": 0,\n  \"rerank\": \"NONE\",\n  \"usage\": {\n    \"retrievals\": 0,\n    \"contextChars\": 0\n  }\n}",
+    "schemaName": "knowledge.fused"
+  },
+  "citation.verified": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "references",
+        "type": "array<object>",
+        "required": true,
+        "refName": "CitationVerification[]",
+        "description": "通过当前用户权限与真实性核验的引用清单，客户端应以核验后的列表为准渲染角标。",
+        "constraints": [
+          "项数: 0..256"
+        ],
+        "children": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项；最多字符数128。",
+            "constraints": [
+              "长度: 0..128"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "any",
+            "required": true,
+            "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"VERIFIED\"、\"UNVERIFIED\"。",
+            "constraints": [
+              "可选值: \"VERIFIED\" / \"UNVERIFIED\""
+            ]
+          }
+        ]
+      }
+    ],
+    "example": "{\n  \"references\": [\n    {\n      \"id\": \"string\",\n      \"status\": \"VERIFIED\"\n    }\n  ]\n}",
+    "schemaName": "citation.verified"
+  },
+  "reference.cited": {
+    "contentType": "application/json",
+    "summaryType": "object",
+    "nodes": [
+      {
+        "name": "items",
+        "type": "array<object>",
+        "required": true,
+        "description": "最终在回答正文中实际被引用的来源数组（含 kind、title、summary、previewAvailable）；前端据此渲染消息底部的“参考来源”列表，previewAvailable 为 true 时可点击调预览接口。",
+        "constraints": [
+          "项数: 0..256"
+        ],
+        "children": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "服务端生成的本轮资料引用标识。",
+            "constraints": [
+              "正则: ^(ref_|cite_)[a-zA-Z0-9_-]{1,123}$"
+            ]
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "required": true,
+            "description": "系统数据、知识文档或网络资源。",
+            "constraints": [
+              "可选值: \"SYSTEM_DATA\" / \"KNOWLEDGE_DOCUMENT\" / \"WEB_RESOURCE\""
+            ]
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "description": "可展示的资料标题。",
+            "constraints": [
+              "长度: 0..512"
+            ]
+          },
+          {
+            "name": "citationId",
+            "type": "string",
+            "required": false,
+            "description": "可选知识片段引用，用于原引用预览接口。",
+            "constraints": [
+              "正则: ^cite_[a-zA-Z0-9_-]{1,123}$"
+            ]
+          },
+          {
+            "name": "uri",
+            "type": "string",
+            "required": false,
+            "description": "可选 HTTP(S) 原文地址，不构成访问授权。",
+            "constraints": [
+              "长度: 0..2048"
+            ]
+          },
+          {
+            "name": "summary",
+            "type": "string",
+            "required": false,
+            "description": "真实来源的简要说明；历史记录可能没有摘要。",
+            "constraints": [
+              "长度: 0..1000"
+            ]
+          },
+          {
+            "name": "capturedAt",
+            "type": "integer",
+            "required": false,
+            "description": "来源快照时间，Unix 毫秒；未记录时省略。",
+            "constraints": [
+              "范围: 0..∞"
+            ]
+          },
+          {
+            "name": "previewAvailable",
+            "type": "boolean",
+            "required": false,
+            "description": "是否提供预览入口；打开时仍须重新检查当前权限。"
+          }
+        ]
+      }
+    ],
+    "example": "{\n  \"items\": [\n    {\n      \"id\": \"string\",\n      \"kind\": \"SYSTEM_DATA\",\n      \"title\": \"string\",\n      \"citationId\": \"string\",\n      \"uri\": \"string\",\n      \"summary\": \"string\",\n      \"capturedAt\": 0,\n      \"previewAvailable\": true\n    }\n  ]\n}",
+    "schemaName": "reference.cited"
+  }
+}

@@ -1,1 +1,1 @@
-f187160da5a51e5705501c72cdd8b77cda0fc811f8ddfe1b4c66cb7a9e2b337e  sparktide-examples-0.2.0.zip
+578f2abadabbb3b8c41fcedab33da5cb787a6dcd753f7fb3ca99edfbbed57c9c  sparktide-examples-0.2.0.zip

@@ -4,22 +4,22 @@ description: 使用启澜 SparkTide 0.2.0 的 Java/Kotlin 后端 SDK 接入现�
 metadata:
   product: SparkTide
   product-version: "0.2.0"
-  status: development
+  status: released
 ---
 
 # 启澜后端接入
 
-先确认业务项目实际的 Java、Spring Boot、SDK 版本和构建方式。本文对应 **0.2.0 开发版本**；不同版本先取得匹配文档，不能直接套用 API。
+先确认业务项目实际的 Java、Spring Boot、SDK 版本和构建方式。本文对应 **0.2.0 正式版本**；不同版本先取得匹配文档，不能直接套用 API。
 
 ## 选择依赖与参考
 
-- Java 17 / Boot 4：`dev.sparktide:sdk-spring-boot-starter:0.2.0`，传递 `sdk-java`。
-- Java 8 / Boot 2.6.6：`dev.sparktide:sdk-spring-boot2-starter:0.2.0`，传递 `sdk-java8`。两套核心不能混用。
-- Kotlin 扩展 `sdk-kotlin` 基于 Java 17 核心，不能混进 Java 8 线。Spring MVC 的 `suspend` 控制器另外需要协程 Reactor 适配。
+- Java 17 / Boot 4：`fun.stdev.sparktide:sdk-spring-boot-starter:0.2.0`，传递 `sdk-java`。
+- Java 8 / Boot 2.6.6：`fun.stdev.sparktide:sdk-spring-boot2-starter:0.2.0`，传递 `sdk-java8`。两套核心不能混用。
+- Kotlin 扩展 `fun.stdev.sparktide:sdk-kotlin:0.2.0` 基于 Java 17 核心，不能混进 Java 8 线。Spring MVC 的 `suspend` 控制器另外需要协程 Reactor 适配。
 - 供应商适配器按实际服务另加；不能只依赖 `sdk-model-spi` 就调用模型。
-- 0.2.0 尚未公开发行。先确认维护者提供的 Jar/POM 或私有制品仓库，不能把 `mavenCentral()` 当作已能取得启澜制品，也不要求用户取得 SDK 私有源码。
+- 后端 `0.2.0` 制品均已公开发布至 Maven Central（`groupId` 为 `fun.stdev.sparktide`，Java 包名保持 `dev.sparktide.sdk.*`），在项目中配置 `mavenCentral()` 即可直接引入。
 
-先读[后端接入](references/后端接入.md)确认注解和配置；涉及登录、回调或多租户时再读[身份与权限](references/身份与权限.md)。配置键与注册生命周期查[Boot 4 启动器](references/SpringBoot4启动器.md)或[Boot 2 启动器](references/SpringBoot2启动器.md)；Boot 2 使用对应依赖与 `javax` 体系，不能照搬 Jakarta 导入。
+先读[后端接入](references/后端接入.md)确认注解和配置；涉及登录、回调或多租户时再读[身份与权限](references/身份与权限.md)。配置键、注册生命周期与 Kotlin/Java 8 选型查[核心与 Spring Boot](references/核心与SpringBoot.md)；PDF 生成或 GraphQL 查询查[文档与 GraphQL 扩展](references/文档与GraphQL扩展.md)。Boot 2 使用对应依赖与 `javax` 体系，不能照搬 Jakarta 导入。
 
 ## 实施接入
 

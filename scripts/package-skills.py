@@ -23,6 +23,10 @@ for name, pages in manifest.items():
     if not (folder / 'SKILL.md').is_file():
         raise SystemExit(f'{name} 缺少 SKILL.md')
     files = [folder / 'SKILL.md']
+    refs_dir = folder / 'references'
+    if refs_dir.exists():
+        for old_file in refs_dir.glob('*.md'):
+            old_file.unlink()
     for page in pages:
         original = docs / page
         body = re.sub(r'^---\r?\n.*?\r?\n---\r?\n', '', original.read_text(encoding='utf-8'), count=1, flags=re.S)
@@ -46,7 +50,7 @@ for name, pages in manifest.items():
         body = re.sub(r'\[([^\]\n]+)\]\(([^)\n]+)\)', replace_link, body)
         output = folder / 'references' / original.name
         output.parent.mkdir(exist_ok=True)
-        output.write_text(f'<!-- 自动生成；修改 docs/{version}/{page} 后执行 docs:skills。 -->\n\n' + body.lstrip(), encoding='utf-8')
+        output.write_text(body.lstrip(), encoding='utf-8')
         files.append(output)
     bundles[name] = files
 

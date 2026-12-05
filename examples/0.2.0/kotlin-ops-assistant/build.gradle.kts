@@ -9,9 +9,9 @@ kotlin {
 }
 
 dependencies {
-    implementation("dev.sparktide:sdk-spring-boot-starter:0.2.0")
-    implementation("dev.sparktide:sdk-kotlin:0.2.0")
-    implementation("dev.sparktide:sdk-model-openai-compatible:0.2.0")
+    implementation("fun.stdev.sparktide:sdk-spring-boot-starter:0.2.0")
+    implementation("fun.stdev.sparktide:sdk-kotlin:0.2.0")
+    implementation("fun.stdev.sparktide:sdk-model-openai-compatible:0.2.0")
     implementation(platform("org.springframework.boot:spring-boot-dependencies:4.0.8"))
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")

@@ -1,1 +1,1 @@
-9295b8a30eed22fb56274e7cad55e0c2302e40d72503eede00c484a128d454ec  sparktide-backend-skill-0.2.0.zip
+2c18e97ca4fac6b5f946766ba95bf2c5affaad48cfc56a702a1674438067ef0e  sparktide-backend-skill-0.2.0.zip

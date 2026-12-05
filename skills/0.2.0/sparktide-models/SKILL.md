@@ -4,7 +4,7 @@ description: 为启澜 SparkTide 0.2.0 配置模型供应商、模型声明与 H
 metadata:
   product: SparkTide
   product-version: "0.2.0"
-  status: development
+  status: released
 ---
 
 # 启澜模型配置
@@ -13,12 +13,7 @@ metadata:
 
 ## 按任务读取
 
-- 注解字段、默认值、范围、互斥项：[模型声明](references/模型声明.md)。
-- OpenAI 的完整参数和带注释对照：[OpenAI 模型](references/OpenAI模型.md)。
-- 自建兼容网关：[OpenAI 兼容模型](references/OpenAI兼容模型.md)。
-- 传输配置和限制：[模型 HTTP 传输](references/模型HTTP传输.md)。
-
-- 其他服务：[DeepSeek](references/DeepSeek模型.md)、[Ollama](references/Ollama模型.md)、[OpenCode Go](references/OpenCodeGo模型.md)。
+- 全部厂商适配器选型、`@AiProvider` / `@AiModel` / `@Agent` 全字段、Java/Kotlin 实战代码及 HTTP 超时并发调优：[模型与适配器](references/模型与适配器.md)。
 
 这些是包内版本快照，可以离线读取。没有具体参数时，先检查用户已安装制品的公开类型，不能根据名称编造字段。
 

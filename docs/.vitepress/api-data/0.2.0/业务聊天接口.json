@@ -1,0 +1,4864 @@
+{
+  "__commonErrors": [
+    {
+      "status": "400",
+      "label": "参数错误",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "401",
+      "label": "未认证",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "403",
+      "label": "无权限",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "404",
+      "label": "不存在",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "409",
+      "label": "状态冲突",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "412",
+      "label": "版本冲突",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "429",
+      "label": "限流/超额",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "503",
+      "label": "服务不可用",
+      "tone": "error",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "post-chat": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ChatRequest",
+        "nodes": [
+          {
+            "name": "protocolVersion",
+            "type": "string",
+            "required": true,
+            "description": "聊天合同版本，固定为 1.0。",
+            "constraints": [
+              "固定值: \"1.0\""
+            ]
+          },
+          {
+            "name": "appId",
+            "type": "string",
+            "required": false,
+            "description": "可选的应用标识。平台按凭证决定应用；业务网关若收到与配置不同的 appId，会直接拒绝。"
+          },
+          {
+            "name": "agentId",
+            "type": "string | null",
+            "required": false,
+            "description": "指定本次运行使用的智能体。可以是 null，表示没有在请求里指定。"
+          },
+          {
+            "name": "agentVersion",
+            "type": "string",
+            "required": false,
+            "description": "与 agentId 成对的精确版本。只写其中一个不能选择智能体。"
+          },
+          {
+            "name": "conversationId",
+            "type": "string | null",
+            "required": false,
+            "description": "把这次运行接到已有会话。null 表示还没有指定会话。"
+          },
+          {
+            "name": "message",
+            "type": "object",
+            "required": true,
+            "description": "用户本次发送的消息，只含 role 与 content。",
+            "children": [
+              {
+                "name": "role",
+                "type": "string",
+                "required": true,
+                "description": "这条用户消息的角色，合同固定为 user。不是令牌角色 USER 或 APP_ADMIN。",
+                "constraints": [
+                  "固定值: \"user\""
+                ]
+              },
+              {
+                "name": "content",
+                "type": "string",
+                "required": true,
+                "description": "用户输入的正文，长度 1 到 16384。",
+                "constraints": [
+                  "长度: 1..16384"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "context",
+            "type": "object",
+            "required": false,
+            "description": "业务上下文快照。它不是登录身份，也不能代替授权。"
+          },
+          {
+            "name": "client",
+            "type": "object",
+            "required": false,
+            "description": "调用端环境。平台聊天请求可带平台标识和界面能力；业务网关只接受 uiCapabilities。",
+            "children": [
+              {
+                "name": "platform",
+                "type": "string",
+                "required": false,
+                "description": "客户端自称的运行平台，只描述环境，不能当作可信身份。"
+              },
+              {
+                "name": "uiCapabilities",
+                "type": "array<string>",
+                "required": false,
+                "description": "客户端声明自己能展示的界面能力。服务端不会因此扩大权限。"
+              }
+            ]
+          }
+        ],
+        "example": "{\n  \"protocolVersion\": \"1.0\",\n  \"appId\": \"string\",\n  \"agentId\": \"string\",\n  \"agentVersion\": \"string\",\n  \"conversationId\": \"string\",\n  \"message\": {\n    \"role\": \"user\",\n    \"content\": \"string\"\n  },\n  \"context\": {},\n  \"client\": {\n    \"platform\": \"string\",\n    \"uiCapabilities\": [\n      \"string\"\n    ]\n  }\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Run",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": false,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": false,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"QUEUED\"、\"RUNNING\"、\"WAITING_CONFIRMATION\"、\"SUCCEEDED\"、\"FAILED\"、\"CANCELLED\"、\"TIMED_OUT\"。",
+                "constraints": [
+                  "可选值: \"QUEUED\" / \"RUNNING\" / \"WAITING_CONFIRMATION\" / \"SUCCEEDED\" / \"FAILED\" / \"CANCELLED\" / \"TIMED_OUT\""
+                ]
+              },
+              {
+                "name": "lastSequence",
+                "type": "integer",
+                "required": true,
+                "description": "该运行已记录事件的最后序号，用于表示事件进度。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "traceId",
+                "type": "string",
+                "required": true,
+                "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "messageId",
+                "type": "string",
+                "required": true,
+                "description": "服务端分配的会话消息标识。编辑必须使用会话投影中的 message.messageId，不能由客户端编造。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": false,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。"
+              },
+              {
+                "name": "deadline",
+                "type": "integer",
+                "required": false,
+                "description": "当前操作、预留或凭据的绝对截止时刻，使用Unix毫秒；到期后的处理遵循所属操作规则，不代表已经完成或取消。"
+              },
+              {
+                "name": "finishedAt",
+                "type": "integer",
+                "required": false,
+                "description": "结束时刻的整数时间戳。用于运行、工具执行、模型调用、模型探测、配额预留和观测片段；模型调用可为 null，null 表示尚未结束，不是 0。"
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": false,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。"
+              },
+              {
+                "name": "agent",
+                "type": "object",
+                "required": false,
+                "refName": "Ref",
+                "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。 具体结构见引用#/components/schemas/Ref。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "要检查兼容性的智能体标识。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "要检查兼容性的精确智能体版本。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "ownerId",
+                "type": "string",
+                "required": false,
+                "description": "运行记录的所有者标识，只表示归属，不是授权依据。"
+              },
+              {
+                "name": "archived",
+                "type": "boolean",
+                "required": false,
+                "description": "运行或会话归档状态是否已归档。只表示归档标记，不表示内容已被删除。"
+              },
+              {
+                "name": "usage",
+                "type": "object",
+                "required": false,
+                "description": "用量对象。运行上为用量结构；预算类事件引用 AgentBudgetUsage；模型调用与探测引用 ModelProviderUsage。模型事件上可为 null，表示没有用量，不能当成全零。费用未知也不等于 0。"
+              },
+              {
+                "name": "knowledgeAccessEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用知识权限代次；策略变更会使旧运行和会话的知识授权失效，历史读取仍需重新校验当前权限。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "modelLedger",
+                "type": "boolean",
+                "required": false,
+                "description": "该运行是否记录模型账本。它只表示记录开关，不表示账单已经结算。"
+              },
+              {
+                "name": "modelAccounting",
+                "type": "object",
+                "required": false,
+                "refName": "ModelAccountingSummary",
+                "description": "运行上的模型核算摘要，汇总该运行已知的模型用量和已配置金额。 具体结构见引用#/components/schemas/ModelAccountingSummary。",
+                "children": [
+                  {
+                    "name": "coverage",
+                    "type": "any",
+                    "required": true,
+                    "description": "COMPLETE 表示该 Run 启用账本；LEGACY 不补造历史调用。",
+                    "constraints": [
+                      "可选值: \"COMPLETE\" / \"LEGACY\""
+                    ]
+                  },
+                  {
+                    "name": "invocations",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算汇总中的调用次数，统计纳入核算的调用数量，不是费用金额或供应商账单。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "sent",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算摘要中计入已发送的调用次数，只统计越过发送边界的数量，不表示供应商确认收到或调用成功。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "notSent",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算中尚未发往供应商的请求数量；未发送不等于失败或完成。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "unknownCostInvocations",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算摘要中费用未知的调用次数。未知表示无法计价，不能把这些调用的费用当成 0。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "providerUsage",
+                    "type": "object",
+                    "required": true,
+                    "refName": "ModelProviderUsage",
+                    "description": "事件、对账、核算或配额预留中的供应商用量对象。对账要求完整整数用量，且 total_tokens 不得低于输入加输出；未知用量不是 0。 在所属结构适用时为必填项；具体结构见引用#/components/schemas/ModelProviderUsage。",
+                    "children": [
+                      {
+                        "name": "prompt_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "供应商或远端模型用量中的提示词 token 整数。可为 null 时表示未知，不能当成 0；对账用量要求完整整数。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      },
+                      {
+                        "name": "completion_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "模型供应商用量、对账用量或远端模型用量中的完成侧令牌数。供应商用量可为 null，表示未知，不是 0。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      },
+                      {
+                        "name": "total_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "供应商用量或对账、远程模型用量中的 token 合计。ModelProviderUsage 上可为 null，表示未知，不能当成 0；有整数时才是报告的合计。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "cost",
+                    "type": "object",
+                    "required": true,
+                    "description": "运行、模型核算、模型调用、探测检查上的费用对象，或评测用例结果中的费用数值。对象或数值均可为 null，表示费用未知，不是 0。 在所属结构适用时为必填项。",
+                    "children": [
+                      {
+                        "name": "source",
+                        "type": "string",
+                        "required": true,
+                        "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"configured-pricing\"。",
+                        "constraints": [
+                          "固定值: \"configured-pricing\""
+                        ]
+                      },
+                      {
+                        "name": "amounts",
+                        "type": "object",
+                        "required": true,
+                        "description": "按币种组织的金额对象，出现在运行费用、模型核算、调用费用、有效费用和探测费用中，不是单一合计数字。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "knownConfiguredAmounts",
+                    "type": "object",
+                    "required": true,
+                    "description": "按币种累计十进制金额，不自动换算。"
+                  },
+                  {
+                    "name": "providerBilledAmounts",
+                    "type": "object",
+                    "required": true,
+                    "description": "按币种累计十进制金额，不自动换算。"
+                  },
+                  {
+                    "name": "billedComplete",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "模型核算摘要是否已具备完整账单金额。为假表示账单尚未齐备，不是金额为零。 在所属结构适用时为必填项。"
+                  }
+                ]
+              },
+              {
+                "name": "inputRequestId",
+                "type": "string",
+                "required": false,
+                "description": "问卷回答所创建的运行关联的待回答请求标识；这类运行不是可普通编辑的用户主消息。"
+              },
+              {
+                "name": "pendingInput",
+                "type": "object",
+                "required": false,
+                "refName": "ConversationInput",
+                "description": "运行或会话历史上等待用户回答的会话输入，引用 ConversationInput；存在表示仍待回答，不是已完成。 具体结构见引用#/components/schemas/ConversationInput。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "sourceRunId",
+                    "type": "string",
+                    "required": true,
+                    "description": "会话输入所关联的来源运行标识，标明该输入从哪一次运行延续，不是新的授权凭证。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "sourceMessageId",
+                    "type": "string",
+                    "required": true,
+                    "description": "会话输入所引用的来源消息标识，标明该回答或输入对应哪条已有消息。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "component",
+                    "type": "string",
+                    "required": true,
+                    "description": "来源运行所声明的阻塞卡片 UI 能力标识。"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "interaction",
+                    "type": "any",
+                    "required": true,
+                    "description": "会话输入的交互类型，取值为 FORM 或 QUESTION，表示这次输入是表单还是提问，不表示用户已经提交答案。 在所属结构适用时为必填项；允许值：\"FORM\"、\"QUESTION\"。",
+                    "constraints": [
+                      "可选值: \"FORM\" / \"QUESTION\""
+                    ]
+                  },
+                  {
+                    "name": "props",
+                    "type": "object",
+                    "required": true,
+                    "description": "服务端已冻结并通过 ui.created 发布的权威属性；回答据此校验，展示文字也据此重建，不信任客户端提供的标签。"
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0。",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"appId\": \"string\",\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"status\": \"QUEUED\",\n  \"lastSequence\": 0,\n  \"traceId\": \"string\",\n  \"conversationId\": \"string\",\n  \"messageId\": \"string\",\n  \"createdAt\": 0,\n  \"deadline\": 0,\n  \"finishedAt\": 0,\n  \"errorCode\": \"string\",\n  \"agent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"ownerId\": \"string\",\n  \"archived\": true,\n  \"usage\": {},\n  \"knowledgeAccessEpoch\": 0,\n  \"securityEpoch\": 0,\n  \"modelLedger\": true,\n  \"modelAccounting\": {\n    \"coverage\": \"COMPLETE\",\n    \"invocations\": 0,\n    \"sent\": 0,\n    \"notSent\": 0,\n    \"unknownCostInvocations\": 0,\n    \"providerUsage\": {\n      \"prompt_tokens\": 0,\n      \"completion_tokens\": 0,\n      \"total_tokens\": 0\n    },\n    \"cost\": {\n      \"source\": \"configured-pricing\",\n      \"amounts\": {}\n    },\n    \"knownConfiguredAmounts\": {},\n    \"providerBilledAmounts\": {},\n    \"billedComplete\": true\n  },\n  \"inputRequestId\": \"string\",\n  \"pendingInput\": {\n    \"id\": \"string\",\n    \"conversationId\": \"string\",\n    \"sourceRunId\": \"string\",\n    \"sourceMessageId\": \"string\",\n    \"component\": \"string\",\n    \"version\": \"string\",\n    \"interaction\": \"FORM\",\n    \"props\": {},\n    \"createdAt\": 0\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "消息 role 必须是 user，protocolVersion 若出现则必须是 1.0，client 只接受 uiCapabilities。",
+            "handling": "按 ChatRequest 重写。幂等键可省略，省略时网关为本请求生成新键，不会自动重发。"
+          }
+        ]
+      },
+      {
+        "status": "403",
+        "label": "无权限",
+        "tone": "warn",
+        "description": "",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PERMISSION_DENIED",
+            "trigger": "正文 appId 不等于网关配置的应用时，控制器返回 Application outside scope。",
+            "handling": "不要在浏览器请求里指定其它应用。"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConversationCreate",
+        "nodes": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "description": "新建空会话时的标题。业务网关省略时按空字符串创建。",
+            "constraints": [
+              "默认: \"\"",
+              "长度: 0..128"
+            ]
+          }
+        ],
+        "example": "{\n  \"title\": \"\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "201",
+        "label": "已创建",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Conversation",
+            "nodes": [
+              {
+                "name": "messages",
+                "type": "array<object>",
+                "required": true,
+                "description": "本页已保存消息，按时间正序排列，每页最多20条；完整历史通过nextBefore逐页读取。",
+                "constraints": [
+                  "项数: 0..20"
+                ],
+                "children": [
+                  {
+                    "name": "errorCode",
+                    "type": "string",
+                    "required": false,
+                    "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。"
+                  },
+                  {
+                    "name": "runId",
+                    "type": "string",
+                    "required": false,
+                    "description": "Agent 事件、工具执行、业务身份、权限回调、模型调用或远端模型请求所归属的运行标识，把记录关联到同一次运行。"
+                  },
+                  {
+                    "name": "content",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "status",
+                    "type": "string",
+                    "required": false,
+                    "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。"
+                  },
+                  {
+                    "name": "role",
+                    "type": "any",
+                    "required": true,
+                    "description": "角色。令牌和业务身份取 USER 或 APP_ADMIN，权限回调还可为 PLATFORM_ADMIN；消息和工具执行中是该侧角色。 在所属结构适用时为必填项；允许值：\"user\"、\"assistant\"。",
+                    "constraints": [
+                      "可选值: \"user\" / \"assistant\""
+                    ]
+                  },
+                  {
+                    "name": "messageId",
+                    "type": "string",
+                    "required": false,
+                    "description": "服务端分配的会话消息标识。编辑必须使用会话投影中的 message.messageId，不能由客户端编造。"
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": false,
+                    "description": "服务端持久化UTC毫秒时间；旧历史缺失时不推算",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "completedAt",
+                    "type": "integer",
+                    "required": false,
+                    "description": "服务端持久化UTC毫秒时间；旧历史缺失时不推算",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "updatedAt",
+                "type": "integer",
+                "required": false,
+                "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": false,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项；最多字符数128。",
+                "constraints": [
+                  "长度: 0..128"
+                ]
+              },
+              {
+                "name": "archivedAt",
+                "type": "integer | null",
+                "required": false,
+                "description": "会话或归档记录的归档时刻，整数时间。未归档为 null，不表示时间零点；缺失的旧历史不另行推算。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "nextBefore",
+                "type": "string | null",
+                "required": false,
+                "description": "读取更早消息使用的不透明游标；null表示最早页，不能自行计算。",
+                "constraints": [
+                  "正则: ^[a-f0-9]{16}:[1-9][0-9]{0,15}$"
+                ]
+              }
+            ],
+            "example": "{\n  \"messages\": [\n    {\n      \"errorCode\": \"string\",\n      \"runId\": \"string\",\n      \"content\": \"string\",\n      \"status\": \"string\",\n      \"role\": \"user\",\n      \"messageId\": \"string\",\n      \"createdAt\": 0,\n      \"completedAt\": 0\n    }\n  ],\n  \"updatedAt\": 0,\n  \"id\": \"string\",\n  \"createdAt\": 0,\n  \"title\": \"string\",\n  \"archivedAt\": 0,\n  \"nextBefore\": \"string\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "get-conversations": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationPage",
+            "nodes": [
+              {
+                "name": "items",
+                "type": "array<object>",
+                "required": true,
+                "refName": "ConversationSummary[]",
+                "description": "当前页或回调结果中的记录集合。元素随发布、模型调用、探测、配额用量、配额预留或知识回调而不同。 在所属结构适用时为必填项。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": "空字符串表示未命名会话。",
+                    "constraints": [
+                      "长度: 0..128"
+                    ]
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "updatedAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "messageCount",
+                    "type": "integer",
+                    "required": true,
+                    "description": "会话摘要所覆盖的消息条数。 在所属结构适用时为必填项；最小值0。",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  },
+                  {
+                    "name": "archivedAt",
+                    "type": "integer | null",
+                    "required": false,
+                    "description": "归档时刻；未归档为null",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "nextOffset",
+                "type": "integer | null",
+                "required": true,
+                "description": "发布、会话或运行活动分页的下一页偏移；null 表示没有下一页，不是偏移 0。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"items\": [\n    {\n      \"id\": \"string\",\n      \"title\": \"string\",\n      \"createdAt\": 0,\n      \"updatedAt\": 0,\n      \"messageCount\": 0,\n      \"archivedAt\": 0\n    }\n  ],\n  \"nextOffset\": 0\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "get-conversations-id": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Conversation",
+            "nodes": [
+              {
+                "name": "messages",
+                "type": "array<object>",
+                "required": true,
+                "description": "本页已保存消息，按时间正序排列，每页最多20条；完整历史通过nextBefore逐页读取。",
+                "constraints": [
+                  "项数: 0..20"
+                ],
+                "children": [
+                  {
+                    "name": "errorCode",
+                    "type": "string",
+                    "required": false,
+                    "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。"
+                  },
+                  {
+                    "name": "runId",
+                    "type": "string",
+                    "required": false,
+                    "description": "Agent 事件、工具执行、业务身份、权限回调、模型调用或远端模型请求所归属的运行标识，把记录关联到同一次运行。"
+                  },
+                  {
+                    "name": "content",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "status",
+                    "type": "string",
+                    "required": false,
+                    "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。"
+                  },
+                  {
+                    "name": "role",
+                    "type": "any",
+                    "required": true,
+                    "description": "角色。令牌和业务身份取 USER 或 APP_ADMIN，权限回调还可为 PLATFORM_ADMIN；消息和工具执行中是该侧角色。 在所属结构适用时为必填项；允许值：\"user\"、\"assistant\"。",
+                    "constraints": [
+                      "可选值: \"user\" / \"assistant\""
+                    ]
+                  },
+                  {
+                    "name": "messageId",
+                    "type": "string",
+                    "required": false,
+                    "description": "服务端分配的会话消息标识。编辑必须使用会话投影中的 message.messageId，不能由客户端编造。"
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": false,
+                    "description": "服务端持久化UTC毫秒时间；旧历史缺失时不推算",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "completedAt",
+                    "type": "integer",
+                    "required": false,
+                    "description": "服务端持久化UTC毫秒时间；旧历史缺失时不推算",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "updatedAt",
+                "type": "integer",
+                "required": false,
+                "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": false,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项；最多字符数128。",
+                "constraints": [
+                  "长度: 0..128"
+                ]
+              },
+              {
+                "name": "archivedAt",
+                "type": "integer | null",
+                "required": false,
+                "description": "会话或归档记录的归档时刻，整数时间。未归档为 null，不表示时间零点；缺失的旧历史不另行推算。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "nextBefore",
+                "type": "string | null",
+                "required": false,
+                "description": "读取更早消息使用的不透明游标；null表示最早页，不能自行计算。",
+                "constraints": [
+                  "正则: ^[a-f0-9]{16}:[1-9][0-9]{0,15}$"
+                ]
+              }
+            ],
+            "example": "{\n  \"messages\": [\n    {\n      \"errorCode\": \"string\",\n      \"runId\": \"string\",\n      \"content\": \"string\",\n      \"status\": \"string\",\n      \"role\": \"user\",\n      \"messageId\": \"string\",\n      \"createdAt\": 0,\n      \"completedAt\": 0\n    }\n  ],\n  \"updatedAt\": 0,\n  \"id\": \"string\",\n  \"createdAt\": 0,\n  \"title\": \"string\",\n  \"archivedAt\": 0,\n  \"nextBefore\": \"string\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "patch-conversations-id": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConversationRename",
+        "nodes": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "description": "会话的新标题。只改显示名称，不改变所有者和历史。",
+            "constraints": [
+              "长度: 1..128"
+            ]
+          }
+        ],
+        "example": "{\n  \"title\": \"string\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationRenamed",
+            "nodes": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"title\": \"string\",\n  \"id\": \"string\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "delete-conversations-id": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationDeleted",
+            "nodes": [
+              {
+                "name": "deleted",
+                "type": "boolean",
+                "required": true,
+                "description": "删除结果，语义随上下文变化：审计保留回执为删除数量，保留清扫为删除结果对象，告警规则、会话、知识文档和摄取任务删除为是否已删除。数量或真值都不表示其他资源已被清理。 在所属结构适用时为必填项；固定值：true。",
+                "constraints": [
+                  "固定值: true"
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"deleted\": true,\n  \"id\": \"string\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "get-runs-id": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Run",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": false,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": false,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"QUEUED\"、\"RUNNING\"、\"WAITING_CONFIRMATION\"、\"SUCCEEDED\"、\"FAILED\"、\"CANCELLED\"、\"TIMED_OUT\"。",
+                "constraints": [
+                  "可选值: \"QUEUED\" / \"RUNNING\" / \"WAITING_CONFIRMATION\" / \"SUCCEEDED\" / \"FAILED\" / \"CANCELLED\" / \"TIMED_OUT\""
+                ]
+              },
+              {
+                "name": "lastSequence",
+                "type": "integer",
+                "required": true,
+                "description": "该运行已记录事件的最后序号，用于表示事件进度。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "traceId",
+                "type": "string",
+                "required": true,
+                "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "messageId",
+                "type": "string",
+                "required": true,
+                "description": "服务端分配的会话消息标识。编辑必须使用会话投影中的 message.messageId，不能由客户端编造。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": false,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。"
+              },
+              {
+                "name": "deadline",
+                "type": "integer",
+                "required": false,
+                "description": "当前操作、预留或凭据的绝对截止时刻，使用Unix毫秒；到期后的处理遵循所属操作规则，不代表已经完成或取消。"
+              },
+              {
+                "name": "finishedAt",
+                "type": "integer",
+                "required": false,
+                "description": "结束时刻的整数时间戳。用于运行、工具执行、模型调用、模型探测、配额预留和观测片段；模型调用可为 null，null 表示尚未结束，不是 0。"
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": false,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。"
+              },
+              {
+                "name": "agent",
+                "type": "object",
+                "required": false,
+                "refName": "Ref",
+                "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。 具体结构见引用#/components/schemas/Ref。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "要检查兼容性的智能体标识。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "要检查兼容性的精确智能体版本。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "ownerId",
+                "type": "string",
+                "required": false,
+                "description": "运行记录的所有者标识，只表示归属，不是授权依据。"
+              },
+              {
+                "name": "archived",
+                "type": "boolean",
+                "required": false,
+                "description": "运行或会话归档状态是否已归档。只表示归档标记，不表示内容已被删除。"
+              },
+              {
+                "name": "usage",
+                "type": "object",
+                "required": false,
+                "description": "用量对象。运行上为用量结构；预算类事件引用 AgentBudgetUsage；模型调用与探测引用 ModelProviderUsage。模型事件上可为 null，表示没有用量，不能当成全零。费用未知也不等于 0。"
+              },
+              {
+                "name": "knowledgeAccessEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用知识权限代次；策略变更会使旧运行和会话的知识授权失效，历史读取仍需重新校验当前权限。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "modelLedger",
+                "type": "boolean",
+                "required": false,
+                "description": "该运行是否记录模型账本。它只表示记录开关，不表示账单已经结算。"
+              },
+              {
+                "name": "modelAccounting",
+                "type": "object",
+                "required": false,
+                "refName": "ModelAccountingSummary",
+                "description": "运行上的模型核算摘要，汇总该运行已知的模型用量和已配置金额。 具体结构见引用#/components/schemas/ModelAccountingSummary。",
+                "children": [
+                  {
+                    "name": "coverage",
+                    "type": "any",
+                    "required": true,
+                    "description": "COMPLETE 表示该 Run 启用账本；LEGACY 不补造历史调用。",
+                    "constraints": [
+                      "可选值: \"COMPLETE\" / \"LEGACY\""
+                    ]
+                  },
+                  {
+                    "name": "invocations",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算汇总中的调用次数，统计纳入核算的调用数量，不是费用金额或供应商账单。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "sent",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算摘要中计入已发送的调用次数，只统计越过发送边界的数量，不表示供应商确认收到或调用成功。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "notSent",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算中尚未发往供应商的请求数量；未发送不等于失败或完成。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "unknownCostInvocations",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算摘要中费用未知的调用次数。未知表示无法计价，不能把这些调用的费用当成 0。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "providerUsage",
+                    "type": "object",
+                    "required": true,
+                    "refName": "ModelProviderUsage",
+                    "description": "事件、对账、核算或配额预留中的供应商用量对象。对账要求完整整数用量，且 total_tokens 不得低于输入加输出；未知用量不是 0。 在所属结构适用时为必填项；具体结构见引用#/components/schemas/ModelProviderUsage。",
+                    "children": [
+                      {
+                        "name": "prompt_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "供应商或远端模型用量中的提示词 token 整数。可为 null 时表示未知，不能当成 0；对账用量要求完整整数。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      },
+                      {
+                        "name": "completion_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "模型供应商用量、对账用量或远端模型用量中的完成侧令牌数。供应商用量可为 null，表示未知，不是 0。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      },
+                      {
+                        "name": "total_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "供应商用量或对账、远程模型用量中的 token 合计。ModelProviderUsage 上可为 null，表示未知，不能当成 0；有整数时才是报告的合计。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "cost",
+                    "type": "object",
+                    "required": true,
+                    "description": "运行、模型核算、模型调用、探测检查上的费用对象，或评测用例结果中的费用数值。对象或数值均可为 null，表示费用未知，不是 0。 在所属结构适用时为必填项。",
+                    "children": [
+                      {
+                        "name": "source",
+                        "type": "string",
+                        "required": true,
+                        "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"configured-pricing\"。",
+                        "constraints": [
+                          "固定值: \"configured-pricing\""
+                        ]
+                      },
+                      {
+                        "name": "amounts",
+                        "type": "object",
+                        "required": true,
+                        "description": "按币种组织的金额对象，出现在运行费用、模型核算、调用费用、有效费用和探测费用中，不是单一合计数字。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "knownConfiguredAmounts",
+                    "type": "object",
+                    "required": true,
+                    "description": "按币种累计十进制金额，不自动换算。"
+                  },
+                  {
+                    "name": "providerBilledAmounts",
+                    "type": "object",
+                    "required": true,
+                    "description": "按币种累计十进制金额，不自动换算。"
+                  },
+                  {
+                    "name": "billedComplete",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "模型核算摘要是否已具备完整账单金额。为假表示账单尚未齐备，不是金额为零。 在所属结构适用时为必填项。"
+                  }
+                ]
+              },
+              {
+                "name": "inputRequestId",
+                "type": "string",
+                "required": false,
+                "description": "问卷回答所创建的运行关联的待回答请求标识；这类运行不是可普通编辑的用户主消息。"
+              },
+              {
+                "name": "pendingInput",
+                "type": "object",
+                "required": false,
+                "refName": "ConversationInput",
+                "description": "运行或会话历史上等待用户回答的会话输入，引用 ConversationInput；存在表示仍待回答，不是已完成。 具体结构见引用#/components/schemas/ConversationInput。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "sourceRunId",
+                    "type": "string",
+                    "required": true,
+                    "description": "会话输入所关联的来源运行标识，标明该输入从哪一次运行延续，不是新的授权凭证。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "sourceMessageId",
+                    "type": "string",
+                    "required": true,
+                    "description": "会话输入所引用的来源消息标识，标明该回答或输入对应哪条已有消息。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "component",
+                    "type": "string",
+                    "required": true,
+                    "description": "来源运行所声明的阻塞卡片 UI 能力标识。"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "interaction",
+                    "type": "any",
+                    "required": true,
+                    "description": "会话输入的交互类型，取值为 FORM 或 QUESTION，表示这次输入是表单还是提问，不表示用户已经提交答案。 在所属结构适用时为必填项；允许值：\"FORM\"、\"QUESTION\"。",
+                    "constraints": [
+                      "可选值: \"FORM\" / \"QUESTION\""
+                    ]
+                  },
+                  {
+                    "name": "props",
+                    "type": "object",
+                    "required": true,
+                    "description": "服务端已冻结并通过 ui.created 发布的权威属性；回答据此校验，展示文字也据此重建，不信任客户端提供的标签。"
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0。",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"appId\": \"string\",\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"status\": \"QUEUED\",\n  \"lastSequence\": 0,\n  \"traceId\": \"string\",\n  \"conversationId\": \"string\",\n  \"messageId\": \"string\",\n  \"createdAt\": 0,\n  \"deadline\": 0,\n  \"finishedAt\": 0,\n  \"errorCode\": \"string\",\n  \"agent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"ownerId\": \"string\",\n  \"archived\": true,\n  \"usage\": {},\n  \"knowledgeAccessEpoch\": 0,\n  \"securityEpoch\": 0,\n  \"modelLedger\": true,\n  \"modelAccounting\": {\n    \"coverage\": \"COMPLETE\",\n    \"invocations\": 0,\n    \"sent\": 0,\n    \"notSent\": 0,\n    \"unknownCostInvocations\": 0,\n    \"providerUsage\": {\n      \"prompt_tokens\": 0,\n      \"completion_tokens\": 0,\n      \"total_tokens\": 0\n    },\n    \"cost\": {\n      \"source\": \"configured-pricing\",\n      \"amounts\": {}\n    },\n    \"knownConfiguredAmounts\": {},\n    \"providerBilledAmounts\": {},\n    \"billedComplete\": true\n  },\n  \"inputRequestId\": \"string\",\n  \"pendingInput\": {\n    \"id\": \"string\",\n    \"conversationId\": \"string\",\n    \"sourceRunId\": \"string\",\n    \"sourceMessageId\": \"string\",\n    \"component\": \"string\",\n    \"version\": \"string\",\n    \"interaction\": \"FORM\",\n    \"props\": {},\n    \"createdAt\": 0\n  }\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "post-runs-id-cancel": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Run",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": false,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": false,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"QUEUED\"、\"RUNNING\"、\"WAITING_CONFIRMATION\"、\"SUCCEEDED\"、\"FAILED\"、\"CANCELLED\"、\"TIMED_OUT\"。",
+                "constraints": [
+                  "可选值: \"QUEUED\" / \"RUNNING\" / \"WAITING_CONFIRMATION\" / \"SUCCEEDED\" / \"FAILED\" / \"CANCELLED\" / \"TIMED_OUT\""
+                ]
+              },
+              {
+                "name": "lastSequence",
+                "type": "integer",
+                "required": true,
+                "description": "该运行已记录事件的最后序号，用于表示事件进度。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "traceId",
+                "type": "string",
+                "required": true,
+                "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "messageId",
+                "type": "string",
+                "required": true,
+                "description": "服务端分配的会话消息标识。编辑必须使用会话投影中的 message.messageId，不能由客户端编造。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": false,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。"
+              },
+              {
+                "name": "deadline",
+                "type": "integer",
+                "required": false,
+                "description": "当前操作、预留或凭据的绝对截止时刻，使用Unix毫秒；到期后的处理遵循所属操作规则，不代表已经完成或取消。"
+              },
+              {
+                "name": "finishedAt",
+                "type": "integer",
+                "required": false,
+                "description": "结束时刻的整数时间戳。用于运行、工具执行、模型调用、模型探测、配额预留和观测片段；模型调用可为 null，null 表示尚未结束，不是 0。"
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": false,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。"
+              },
+              {
+                "name": "agent",
+                "type": "object",
+                "required": false,
+                "refName": "Ref",
+                "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。 具体结构见引用#/components/schemas/Ref。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "要检查兼容性的智能体标识。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "要检查兼容性的精确智能体版本。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "ownerId",
+                "type": "string",
+                "required": false,
+                "description": "运行记录的所有者标识，只表示归属，不是授权依据。"
+              },
+              {
+                "name": "archived",
+                "type": "boolean",
+                "required": false,
+                "description": "运行或会话归档状态是否已归档。只表示归档标记，不表示内容已被删除。"
+              },
+              {
+                "name": "usage",
+                "type": "object",
+                "required": false,
+                "description": "用量对象。运行上为用量结构；预算类事件引用 AgentBudgetUsage；模型调用与探测引用 ModelProviderUsage。模型事件上可为 null，表示没有用量，不能当成全零。费用未知也不等于 0。"
+              },
+              {
+                "name": "knowledgeAccessEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用知识权限代次；策略变更会使旧运行和会话的知识授权失效，历史读取仍需重新校验当前权限。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "modelLedger",
+                "type": "boolean",
+                "required": false,
+                "description": "该运行是否记录模型账本。它只表示记录开关，不表示账单已经结算。"
+              },
+              {
+                "name": "modelAccounting",
+                "type": "object",
+                "required": false,
+                "refName": "ModelAccountingSummary",
+                "description": "运行上的模型核算摘要，汇总该运行已知的模型用量和已配置金额。 具体结构见引用#/components/schemas/ModelAccountingSummary。",
+                "children": [
+                  {
+                    "name": "coverage",
+                    "type": "any",
+                    "required": true,
+                    "description": "COMPLETE 表示该 Run 启用账本；LEGACY 不补造历史调用。",
+                    "constraints": [
+                      "可选值: \"COMPLETE\" / \"LEGACY\""
+                    ]
+                  },
+                  {
+                    "name": "invocations",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算汇总中的调用次数，统计纳入核算的调用数量，不是费用金额或供应商账单。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "sent",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算摘要中计入已发送的调用次数，只统计越过发送边界的数量，不表示供应商确认收到或调用成功。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "notSent",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算中尚未发往供应商的请求数量；未发送不等于失败或完成。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "unknownCostInvocations",
+                    "type": "integer",
+                    "required": true,
+                    "description": "模型核算摘要中费用未知的调用次数。未知表示无法计价，不能把这些调用的费用当成 0。 在所属结构适用时为必填项；最小值0；最大值1000000。",
+                    "constraints": [
+                      "范围: 0..1000000"
+                    ]
+                  },
+                  {
+                    "name": "providerUsage",
+                    "type": "object",
+                    "required": true,
+                    "refName": "ModelProviderUsage",
+                    "description": "事件、对账、核算或配额预留中的供应商用量对象。对账要求完整整数用量，且 total_tokens 不得低于输入加输出；未知用量不是 0。 在所属结构适用时为必填项；具体结构见引用#/components/schemas/ModelProviderUsage。",
+                    "children": [
+                      {
+                        "name": "prompt_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "供应商或远端模型用量中的提示词 token 整数。可为 null 时表示未知，不能当成 0；对账用量要求完整整数。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      },
+                      {
+                        "name": "completion_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "模型供应商用量、对账用量或远端模型用量中的完成侧令牌数。供应商用量可为 null，表示未知，不是 0。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      },
+                      {
+                        "name": "total_tokens",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "供应商用量或对账、远程模型用量中的 token 合计。ModelProviderUsage 上可为 null，表示未知，不能当成 0；有整数时才是报告的合计。 在所属结构适用时为必填项；最小值0；最大值1000000000。",
+                        "constraints": [
+                          "范围: 0..1000000000"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "cost",
+                    "type": "object",
+                    "required": true,
+                    "description": "运行、模型核算、模型调用、探测检查上的费用对象，或评测用例结果中的费用数值。对象或数值均可为 null，表示费用未知，不是 0。 在所属结构适用时为必填项。",
+                    "children": [
+                      {
+                        "name": "source",
+                        "type": "string",
+                        "required": true,
+                        "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"configured-pricing\"。",
+                        "constraints": [
+                          "固定值: \"configured-pricing\""
+                        ]
+                      },
+                      {
+                        "name": "amounts",
+                        "type": "object",
+                        "required": true,
+                        "description": "按币种组织的金额对象，出现在运行费用、模型核算、调用费用、有效费用和探测费用中，不是单一合计数字。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "knownConfiguredAmounts",
+                    "type": "object",
+                    "required": true,
+                    "description": "按币种累计十进制金额，不自动换算。"
+                  },
+                  {
+                    "name": "providerBilledAmounts",
+                    "type": "object",
+                    "required": true,
+                    "description": "按币种累计十进制金额，不自动换算。"
+                  },
+                  {
+                    "name": "billedComplete",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "模型核算摘要是否已具备完整账单金额。为假表示账单尚未齐备，不是金额为零。 在所属结构适用时为必填项。"
+                  }
+                ]
+              },
+              {
+                "name": "inputRequestId",
+                "type": "string",
+                "required": false,
+                "description": "问卷回答所创建的运行关联的待回答请求标识；这类运行不是可普通编辑的用户主消息。"
+              },
+              {
+                "name": "pendingInput",
+                "type": "object",
+                "required": false,
+                "refName": "ConversationInput",
+                "description": "运行或会话历史上等待用户回答的会话输入，引用 ConversationInput；存在表示仍待回答，不是已完成。 具体结构见引用#/components/schemas/ConversationInput。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "sourceRunId",
+                    "type": "string",
+                    "required": true,
+                    "description": "会话输入所关联的来源运行标识，标明该输入从哪一次运行延续，不是新的授权凭证。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "sourceMessageId",
+                    "type": "string",
+                    "required": true,
+                    "description": "会话输入所引用的来源消息标识，标明该回答或输入对应哪条已有消息。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "component",
+                    "type": "string",
+                    "required": true,
+                    "description": "来源运行所声明的阻塞卡片 UI 能力标识。"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "interaction",
+                    "type": "any",
+                    "required": true,
+                    "description": "会话输入的交互类型，取值为 FORM 或 QUESTION，表示这次输入是表单还是提问，不表示用户已经提交答案。 在所属结构适用时为必填项；允许值：\"FORM\"、\"QUESTION\"。",
+                    "constraints": [
+                      "可选值: \"FORM\" / \"QUESTION\""
+                    ]
+                  },
+                  {
+                    "name": "props",
+                    "type": "object",
+                    "required": true,
+                    "description": "服务端已冻结并通过 ui.created 发布的权威属性；回答据此校验，展示文字也据此重建，不信任客户端提供的标签。"
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0。",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"appId\": \"string\",\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"status\": \"QUEUED\",\n  \"lastSequence\": 0,\n  \"traceId\": \"string\",\n  \"conversationId\": \"string\",\n  \"messageId\": \"string\",\n  \"createdAt\": 0,\n  \"deadline\": 0,\n  \"finishedAt\": 0,\n  \"errorCode\": \"string\",\n  \"agent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"ownerId\": \"string\",\n  \"archived\": true,\n  \"usage\": {},\n  \"knowledgeAccessEpoch\": 0,\n  \"securityEpoch\": 0,\n  \"modelLedger\": true,\n  \"modelAccounting\": {\n    \"coverage\": \"COMPLETE\",\n    \"invocations\": 0,\n    \"sent\": 0,\n    \"notSent\": 0,\n    \"unknownCostInvocations\": 0,\n    \"providerUsage\": {\n      \"prompt_tokens\": 0,\n      \"completion_tokens\": 0,\n      \"total_tokens\": 0\n    },\n    \"cost\": {\n      \"source\": \"configured-pricing\",\n      \"amounts\": {}\n    },\n    \"knownConfiguredAmounts\": {},\n    \"providerBilledAmounts\": {},\n    \"billedComplete\": true\n  },\n  \"inputRequestId\": \"string\",\n  \"pendingInput\": {\n    \"id\": \"string\",\n    \"conversationId\": \"string\",\n    \"sourceRunId\": \"string\",\n    \"sourceMessageId\": \"string\",\n    \"component\": \"string\",\n    \"version\": \"string\",\n    \"interaction\": \"FORM\",\n    \"props\": {},\n    \"createdAt\": 0\n  }\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "post-runs-id-confirm": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConfirmationDecision",
+        "nodes": [
+          {
+            "name": "confirmationId",
+            "type": "string",
+            "required": true,
+            "description": "确认单、确认决策、确认响应或 Agent 事件中的确认标识，把一次待确认动作关联起来。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+            "constraints": [
+              "长度: 1..128"
+            ]
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "required": true,
+            "description": "确认结论，取值为 approve 或 reject。用于 Confirmation、ConfirmationDecision 与 ConfirmationResponse，表示本次确认被同意或拒绝，不表示后续执行已经完成。 在所属结构适用时为必填项；允许值：\"approve\"、\"reject\"。",
+            "constraints": [
+              "可选值: \"approve\" / \"reject\""
+            ]
+          }
+        ],
+        "example": "{\n  \"confirmationId\": \"string\",\n  \"decision\": \"approve\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConfirmationResponse",
+            "nodes": [
+              {
+                "name": "decision",
+                "type": "any",
+                "required": true,
+                "description": "确认结论，取值为 approve 或 reject。用于 Confirmation、ConfirmationDecision 与 ConfirmationResponse，表示本次确认被同意或拒绝，不表示后续执行已经完成。 在所属结构适用时为必填项；允许值：\"approve\"、\"reject\"。",
+                "constraints": [
+                  "可选值: \"approve\" / \"reject\""
+                ]
+              },
+              {
+                "name": "confirmationId",
+                "type": "string",
+                "required": true,
+                "description": "确认单、确认决策、确认响应或 Agent 事件中的确认标识，把一次待确认动作关联起来。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"decision\": \"approve\",\n  \"confirmationId\": \"string\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "get-runs-id-events": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "成功",
+        "schemas": [
+          {
+            "contentType": "text/event-stream",
+            "summaryType": "string",
+            "description": "AgentEvent 1.0 SSE，保留底座事件 ID、序号和终态"
+          }
+        ]
+      },
+      {
+        "status": "429",
+        "label": "限流/超额",
+        "tone": "warn",
+        "description": "",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "QUOTA_EXCEEDED",
+            "trigger": "当前控制器的事件订阅数达到 maxStreams，无法再取得许可。",
+            "handling": "关闭不再观看的订阅后再连接。断流不会取消 Run。"
+          }
+        ]
+      },
+      {
+        "status": "503",
+        "label": "服务不可用",
+        "tone": "error",
+        "description": "",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "UPSTREAM_UNAVAILABLE",
+            "trigger": "取得上游前控制器已关闭，或流执行器拒绝任务。",
+            "handling": "稍后重新订阅。不要据此重放创建运行的请求。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-runs-id-citations-citation-preview": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "引用原文与授权元数据",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "summaryType": "CitationPreview | ToolReferencePreview",
+            "branches": [
+              {
+                "label": "类型：CitationPreview",
+                "nodes": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                    "constraints": [
+                      "长度: 1..128"
+                    ]
+                  },
+                  {
+                    "name": "knowledgeId",
+                    "type": "string",
+                    "required": true,
+                    "description": "知识资源标识，用于检索事件、知识回调、引用预览、摄入作业和知识调试，指明所操作的知识对象。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                    "constraints": [
+                      "长度: 1..128"
+                    ]
+                  },
+                  {
+                    "name": "knowledgeVersion",
+                    "type": "string",
+                    "required": true,
+                    "description": "知识资源版本标识，把事件、引用预览、摄入文件与作业、向量构建绑定到具体版本。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                    "constraints": [
+                      "长度: 1..128"
+                    ]
+                  },
+                  {
+                    "name": "documentId",
+                    "type": "string",
+                    "required": true,
+                    "description": "知识文档标识。用于智能体事件、知识条目、引用预览、上传元数据、摄取任务和调试命中，用来指向一份文档，不是访问授权。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                    "constraints": [
+                      "长度: 1..128"
+                    ]
+                  },
+                  {
+                    "name": "chunkId",
+                    "type": "string",
+                    "required": true,
+                    "description": "Agent 事件、引用预览或知识评测命中中的文档分块标识。 在所属结构适用时为必填项；最少字符数1；最多字符数160。",
+                    "constraints": [
+                      "长度: 1..160"
+                    ]
+                  },
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项；最多字符数512。",
+                    "constraints": [
+                      "长度: 0..512"
+                    ]
+                  },
+                  {
+                    "name": "sourceRef",
+                    "type": "object",
+                    "required": true,
+                    "refName": "KnowledgeSource",
+                    "description": "检索命中、引用预览或调试命中上的知识来源引用，类型为 KnowledgeSource，指向可回溯的文档或片段来源。 在所属结构适用时为必填项；具体结构见引用#/components/schemas/KnowledgeSource。"
+                  },
+                  {
+                    "name": "content",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项；最少字符数1；最多字符数16384。",
+                    "constraints": [
+                      "长度: 1..16384"
+                    ]
+                  },
+                  {
+                    "name": "scope",
+                    "type": "string",
+                    "required": true,
+                    "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项；固定值：\"RETRIEVED_EXCERPT\"。",
+                    "constraints": [
+                      "固定值: \"RETRIEVED_EXCERPT\""
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "类型：ToolReferencePreview",
+                "nodes": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "绑定真实工具调用的引用标识；不是访问授权。",
+                    "constraints": [
+                      "正则: ^ref_[a-zA-Z0-9_-]{1,123}$"
+                    ]
+                  },
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": "实际业务数据来源的展示名称。",
+                    "constraints": [
+                      "长度: 0..512"
+                    ]
+                  },
+                  {
+                    "name": "scope",
+                    "type": "string",
+                    "required": true,
+                    "description": "当时工具查询结果的快照，区别于当前来源正文。",
+                    "constraints": [
+                      "固定值: \"TOOL_RESULT_SNAPSHOT\""
+                    ]
+                  },
+                  {
+                    "name": "capturedAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "工具物理结果记录时间，Unix 毫秒。",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  },
+                  {
+                    "name": "result",
+                    "type": "object",
+                    "required": true,
+                    "description": "通过原工具输出合同校验的实际结果；只在当前所有者及业务历史权限允许后返回。"
+                  },
+                  {
+                    "name": "outputSchema",
+                    "type": "object",
+                    "required": true,
+                    "description": "该轮固定工具输出合同；供应用展示适配，不授予权限。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"knowledgeId\": \"string\",\n  \"knowledgeVersion\": \"string\",\n  \"documentId\": \"string\",\n  \"chunkId\": \"string\",\n  \"title\": \"string\",\n  \"sourceRef\": {},\n  \"content\": \"string\",\n  \"scope\": \"RETRIEVED_EXCERPT\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "get-follow-ups-capabilities": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "查询 follow-up-input/1.0 支持模式，未声明的模式必须禁用",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "FollowUpCapabilities",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "modes",
+                "type": "array<string>",
+                "required": true,
+                "description": "追问能力所支持的模式列表。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "maxItems",
+                "type": "number",
+                "required": true,
+                "description": "追问能力允许返回的条目数量上限。 在所属结构适用时为必填项；固定值：32。",
+                "constraints": [
+                  "固定值: 32"
+                ]
+              }
+            ],
+            "example": "{\n  \"protocolVersion\": \"1.0\",\n  \"modes\": [\n    \"QUEUE\"\n  ],\n  \"maxItems\": 32\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "get-conversations-conversationid-follow-ups": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "读取本人跟进队列及有界终态回执，禁止缓存",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "FollowUpState",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "paused",
+                "type": "boolean",
+                "required": true,
+                "description": "后续输入状态是否处于暂停；为真表示后续推进暂被挂起，并不表示运行已结束。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "pauseReason",
+                "type": "string | null",
+                "required": true,
+                "description": "后续输入被暂停的原因文本；为 null 时表示未提供原因，不能当成空字符串或零。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "activeRunId",
+                "type": "string | null",
+                "required": true,
+                "description": "后续跟进状态里当前活动运行的标识。没有活动运行时为 null。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "items",
+                "type": "array<object>",
+                "required": true,
+                "refName": "FollowUpInput[]",
+                "description": "当前页或回调结果中的记录集合。元素随发布、模型调用、探测、配额用量、配额预留或知识回调而不同。 在所属结构适用时为必填项；最多项数160。",
+                "constraints": [
+                  "项数: 0..160"
+                ],
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "protocolVersion",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                    "constraints": [
+                      "固定值: \"1.0\""
+                    ]
+                  },
+                  {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "mode",
+                    "type": "string",
+                    "required": true,
+                    "description": "入口策略取 APPLICATION、RESTRICTED、INTERNAL_ONLY；知识定义取 INLINE、REMOTE、MANAGED，表示接入范围或知识托管方式。 在所属结构适用时为必填项；允许值：\"QUEUE\"、\"STEER\"。",
+                    "constraints": [
+                      "可选值: \"QUEUE\" / \"STEER\""
+                    ]
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项；最少字符数1；最多字符数16384。",
+                    "constraints": [
+                      "长度: 1..16384"
+                    ]
+                  },
+                  {
+                    "name": "context",
+                    "type": "object",
+                    "required": false,
+                    "description": "JSON 数据快照，UTF-8 编码最多 64 KiB、嵌套深度最多 32；不作为认证材料或授权依据。"
+                  },
+                  {
+                    "name": "runId",
+                    "type": "string | null",
+                    "required": true,
+                    "description": "Agent 事件、工具执行、业务身份、权限回调、模型调用或远端模型请求所归属的运行标识，把记录关联到同一次运行。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "status",
+                    "type": "string",
+                    "required": true,
+                    "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"ACCEPTED\"、\"APPLIED\"、\"REJECTED\"、\"CANCELLED\"。",
+                    "constraints": [
+                      "可选值: \"ACCEPTED\" / \"APPLIED\" / \"REJECTED\" / \"CANCELLED\""
+                    ]
+                  },
+                  {
+                    "name": "revision",
+                    "type": "integer",
+                    "required": true,
+                    "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "position",
+                    "type": "integer",
+                    "required": true,
+                    "description": "审计快照中的序号位置，或后续输入新增与编辑时的队列位置，整数，表示条目在序列中的次序。 在所属结构适用时为必填项；最小值0；最大值31。",
+                    "constraints": [
+                      "范围: 0..31"
+                    ]
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "updatedAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "appliedAfterSequence",
+                    "type": "integer | null",
+                    "required": true,
+                    "description": "后续跟进输入在指定序列号之后才适用。未限定时为 null，不表示从序列 0 开始。 在所属结构适用时为必填项；最小值0。",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  },
+                  {
+                    "name": "errorCode",
+                    "type": "string | null",
+                    "required": true,
+                    "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "agent",
+                    "type": "object",
+                    "required": false,
+                    "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。",
+                    "children": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "version",
+                        "type": "string",
+                        "required": true,
+                        "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "stoppedRunId",
+                "type": "string | null",
+                "required": false,
+                "description": "后续输入状态里被停止的运行标识。为 null 表示没有被停止的运行，不能写成空串。"
+              }
+            ],
+            "example": "{\n  \"protocolVersion\": \"1.0\",\n  \"conversationId\": \"string\",\n  \"revision\": 0,\n  \"paused\": true,\n  \"pauseReason\": \"string\",\n  \"activeRunId\": \"string\",\n  \"items\": [\n    {\n      \"id\": \"string\",\n      \"protocolVersion\": \"1.0\",\n      \"conversationId\": \"string\",\n      \"mode\": \"QUEUE\",\n      \"message\": \"string\",\n      \"context\": {},\n      \"runId\": \"string\",\n      \"status\": \"ACCEPTED\",\n      \"revision\": 0,\n      \"position\": 0,\n      \"createdAt\": 0,\n      \"updatedAt\": 0,\n      \"appliedAfterSequence\": 0,\n      \"errorCode\": \"string\",\n      \"agent\": {\n        \"id\": \"string\",\n        \"version\": \"string\"\n      }\n    }\n  ],\n  \"stoppedRunId\": \"string\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations-conversationid-follow-ups": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "FollowUpCreate",
+        "branches": [
+          {
+            "label": "分支：QUEUE",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "跟进输入合同版本，固定为 1.0。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "mode",
+                "type": "string",
+                "required": true,
+                "description": "跟进方式。QUEUE 表示排入尚未领取的队列，STEER 表示注入当前运行。不是入口策略，也不是知识托管方式。",
+                "constraints": [
+                  "固定值: \"QUEUE\""
+                ]
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "required": true,
+                "description": "要排队或注入的用户文本，长度 1 到 16384。这里是字符串，不是消息对象。",
+                "constraints": [
+                  "长度: 1..16384"
+                ]
+              },
+              {
+                "name": "context",
+                "type": "object",
+                "required": false,
+                "description": "随这次跟进保存的业务上下文，有大小和深度限制，不是认证材料。"
+              },
+              {
+                "name": "agentId",
+                "type": "string",
+                "required": false,
+                "description": "可选的智能体标识。若填写，必须同时给 agentVersion。"
+              },
+              {
+                "name": "agentVersion",
+                "type": "string",
+                "required": false,
+                "description": "与 agentId 成对的精确版本。"
+              },
+              {
+                "name": "uiCapabilities",
+                "type": "array<string>",
+                "required": false,
+                "description": "客户端声明的界面能力，最多 64 个不重复字符串。不扩大权限。",
+                "constraints": [
+                  "项数: 0..64"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "分支：STEER",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "跟进输入合同版本，固定为 1.0。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "mode",
+                "type": "string",
+                "required": true,
+                "description": "跟进方式。QUEUE 表示排入尚未领取的队列，STEER 表示注入当前运行。不是入口策略，也不是知识托管方式。",
+                "constraints": [
+                  "固定值: \"STEER\""
+                ]
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "required": true,
+                "description": "要排队或注入的用户文本，长度 1 到 16384。这里是字符串，不是消息对象。",
+                "constraints": [
+                  "长度: 1..16384"
+                ]
+              },
+              {
+                "name": "runId",
+                "type": "string",
+                "required": true,
+                "description": "STEER 要注入的当前运行标识。QUEUE 不使用该字段。"
+              },
+              {
+                "name": "context",
+                "type": "object",
+                "required": false,
+                "description": "随这次跟进保存的业务上下文，有大小和深度限制，不是认证材料。"
+              }
+            ]
+          }
+        ],
+        "example": "{\n  \"protocolVersion\": \"1.0\",\n  \"mode\": \"QUEUE\",\n  \"message\": \"string\",\n  \"context\": {},\n  \"agentId\": \"string\",\n  \"agentVersion\": \"string\",\n  \"uiCapabilities\": [\n    \"string\"\n  ]\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "202",
+        "label": "已受理",
+        "tone": "success",
+        "description": "受理队列或当前运行的跟进输入，受理不等于已应用",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "FollowUpInput",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "mode",
+                "type": "string",
+                "required": true,
+                "description": "入口策略取 APPLICATION、RESTRICTED、INTERNAL_ONLY；知识定义取 INLINE、REMOTE、MANAGED，表示接入范围或知识托管方式。 在所属结构适用时为必填项；允许值：\"QUEUE\"、\"STEER\"。",
+                "constraints": [
+                  "可选值: \"QUEUE\" / \"STEER\""
+                ]
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项；最少字符数1；最多字符数16384。",
+                "constraints": [
+                  "长度: 1..16384"
+                ]
+              },
+              {
+                "name": "context",
+                "type": "object",
+                "required": false,
+                "description": "JSON 数据快照，UTF-8 编码最多 64 KiB、嵌套深度最多 32；不作为认证材料或授权依据。"
+              },
+              {
+                "name": "runId",
+                "type": "string | null",
+                "required": true,
+                "description": "Agent 事件、工具执行、业务身份、权限回调、模型调用或远端模型请求所归属的运行标识，把记录关联到同一次运行。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"ACCEPTED\"、\"APPLIED\"、\"REJECTED\"、\"CANCELLED\"。",
+                "constraints": [
+                  "可选值: \"ACCEPTED\" / \"APPLIED\" / \"REJECTED\" / \"CANCELLED\""
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "position",
+                "type": "integer",
+                "required": true,
+                "description": "审计快照中的序号位置，或后续输入新增与编辑时的队列位置，整数，表示条目在序列中的次序。 在所属结构适用时为必填项；最小值0；最大值31。",
+                "constraints": [
+                  "范围: 0..31"
+                ]
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": true,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "updatedAt",
+                "type": "integer",
+                "required": true,
+                "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "appliedAfterSequence",
+                "type": "integer | null",
+                "required": true,
+                "description": "后续跟进输入在指定序列号之后才适用。未限定时为 null，不表示从序列 0 开始。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": true,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "agent",
+                "type": "object",
+                "required": false,
+                "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"protocolVersion\": \"1.0\",\n  \"conversationId\": \"string\",\n  \"mode\": \"QUEUE\",\n  \"message\": \"string\",\n  \"context\": {},\n  \"runId\": \"string\",\n  \"status\": \"ACCEPTED\",\n  \"revision\": 0,\n  \"position\": 0,\n  \"createdAt\": 0,\n  \"updatedAt\": 0,\n  \"appliedAfterSequence\": 0,\n  \"errorCode\": \"string\",\n  \"agent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "这些写操作要求调用方提供 Idempotency-Key；缺失、错误协议版本或未知字段在转发前拒绝。",
+            "handling": "带上同一业务意图的幂等键。失败后不要自动换键重放。"
+          }
+        ]
+      }
+    ]
+  },
+  "patch-conversations-conversationid-follow-ups-inputid": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "FollowUpEdit",
+        "nodes": [
+          {
+            "name": "protocolVersion",
+            "type": "string",
+            "required": true,
+            "description": "编辑排队输入的合同版本，固定为 1.0。",
+            "constraints": [
+              "固定值: \"1.0\""
+            ]
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "description": "客户端看到的排队输入修订。不一致则拒绝，避免覆盖已被领取或改过的项。",
+            "constraints": [
+              "范围: 0..9007199254740991"
+            ]
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "required": false,
+            "description": "要改成的文本。不传表示这次不改文本。",
+            "constraints": [
+              "长度: 1..16384"
+            ]
+          },
+          {
+            "name": "context",
+            "type": "object",
+            "required": false,
+            "description": "要改成的业务上下文。不传表示这次不改上下文。"
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "required": false,
+            "description": "尚未领取项在队列中的位置。业务网关拒绝大于 31 的值。",
+            "constraints": [
+              "范围: 0..31"
+            ]
+          }
+        ],
+        "example": "\"string\""
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "按修订编辑尚未被领取的队列输入",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "FollowUpInput",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "mode",
+                "type": "string",
+                "required": true,
+                "description": "入口策略取 APPLICATION、RESTRICTED、INTERNAL_ONLY；知识定义取 INLINE、REMOTE、MANAGED，表示接入范围或知识托管方式。 在所属结构适用时为必填项；允许值：\"QUEUE\"、\"STEER\"。",
+                "constraints": [
+                  "可选值: \"QUEUE\" / \"STEER\""
+                ]
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项；最少字符数1；最多字符数16384。",
+                "constraints": [
+                  "长度: 1..16384"
+                ]
+              },
+              {
+                "name": "context",
+                "type": "object",
+                "required": false,
+                "description": "JSON 数据快照，UTF-8 编码最多 64 KiB、嵌套深度最多 32；不作为认证材料或授权依据。"
+              },
+              {
+                "name": "runId",
+                "type": "string | null",
+                "required": true,
+                "description": "Agent 事件、工具执行、业务身份、权限回调、模型调用或远端模型请求所归属的运行标识，把记录关联到同一次运行。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"ACCEPTED\"、\"APPLIED\"、\"REJECTED\"、\"CANCELLED\"。",
+                "constraints": [
+                  "可选值: \"ACCEPTED\" / \"APPLIED\" / \"REJECTED\" / \"CANCELLED\""
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "position",
+                "type": "integer",
+                "required": true,
+                "description": "审计快照中的序号位置，或后续输入新增与编辑时的队列位置，整数，表示条目在序列中的次序。 在所属结构适用时为必填项；最小值0；最大值31。",
+                "constraints": [
+                  "范围: 0..31"
+                ]
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": true,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "updatedAt",
+                "type": "integer",
+                "required": true,
+                "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "appliedAfterSequence",
+                "type": "integer | null",
+                "required": true,
+                "description": "后续跟进输入在指定序列号之后才适用。未限定时为 null，不表示从序列 0 开始。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": true,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "agent",
+                "type": "object",
+                "required": false,
+                "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"protocolVersion\": \"1.0\",\n  \"conversationId\": \"string\",\n  \"mode\": \"QUEUE\",\n  \"message\": \"string\",\n  \"context\": {},\n  \"runId\": \"string\",\n  \"status\": \"ACCEPTED\",\n  \"revision\": 0,\n  \"position\": 0,\n  \"createdAt\": 0,\n  \"updatedAt\": 0,\n  \"appliedAfterSequence\": 0,\n  \"errorCode\": \"string\",\n  \"agent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "修订必须是有限非负整数；position 大于 31 时网关拒绝。未知字段不会转发。",
+            "handling": "只修改尚未领取的 QUEUE。冲突由平台返回，网关不改键重试。"
+          }
+        ]
+      }
+    ]
+  },
+  "delete-conversations-conversationid-follow-ups-inputid": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "取消尚未被领取的队列输入，不取消活动运行",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "FollowUpInput",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "mode",
+                "type": "string",
+                "required": true,
+                "description": "入口策略取 APPLICATION、RESTRICTED、INTERNAL_ONLY；知识定义取 INLINE、REMOTE、MANAGED，表示接入范围或知识托管方式。 在所属结构适用时为必填项；允许值：\"QUEUE\"、\"STEER\"。",
+                "constraints": [
+                  "可选值: \"QUEUE\" / \"STEER\""
+                ]
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项；最少字符数1；最多字符数16384。",
+                "constraints": [
+                  "长度: 1..16384"
+                ]
+              },
+              {
+                "name": "context",
+                "type": "object",
+                "required": false,
+                "description": "JSON 数据快照，UTF-8 编码最多 64 KiB、嵌套深度最多 32；不作为认证材料或授权依据。"
+              },
+              {
+                "name": "runId",
+                "type": "string | null",
+                "required": true,
+                "description": "Agent 事件、工具执行、业务身份、权限回调、模型调用或远端模型请求所归属的运行标识，把记录关联到同一次运行。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"ACCEPTED\"、\"APPLIED\"、\"REJECTED\"、\"CANCELLED\"。",
+                "constraints": [
+                  "可选值: \"ACCEPTED\" / \"APPLIED\" / \"REJECTED\" / \"CANCELLED\""
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "position",
+                "type": "integer",
+                "required": true,
+                "description": "审计快照中的序号位置，或后续输入新增与编辑时的队列位置，整数，表示条目在序列中的次序。 在所属结构适用时为必填项；最小值0；最大值31。",
+                "constraints": [
+                  "范围: 0..31"
+                ]
+              },
+              {
+                "name": "createdAt",
+                "type": "integer",
+                "required": true,
+                "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "updatedAt",
+                "type": "integer",
+                "required": true,
+                "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "appliedAfterSequence",
+                "type": "integer | null",
+                "required": true,
+                "description": "后续跟进输入在指定序列号之后才适用。未限定时为 null，不表示从序列 0 开始。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": true,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "agent",
+                "type": "object",
+                "required": false,
+                "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"protocolVersion\": \"1.0\",\n  \"conversationId\": \"string\",\n  \"mode\": \"QUEUE\",\n  \"message\": \"string\",\n  \"context\": {},\n  \"runId\": \"string\",\n  \"status\": \"ACCEPTED\",\n  \"revision\": 0,\n  \"position\": 0,\n  \"createdAt\": 0,\n  \"updatedAt\": 0,\n  \"appliedAfterSequence\": 0,\n  \"errorCode\": \"string\",\n  \"agent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "412",
+        "label": "版本冲突",
+        "tone": "warn",
+        "description": "修订或前置条件与服务端当前值不一致。用响应前重新读到的 revision 明确重试，不要自动覆盖。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "REVISION_MISMATCH",
+            "trigger": "If-Match 缺失，或不是 1 到 16 位数字（可带成对双引号）。网关在转发前抛出该码。",
+            "handling": "先读取跟进队列，用当前输入修订再取消。取消不会停止活动 Run。"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations-conversationid-follow-ups-control": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "FollowUpControl",
+        "nodes": [
+          {
+            "name": "protocolVersion",
+            "type": "string",
+            "required": true,
+            "description": "队列控制合同版本，固定为 1.0。",
+            "constraints": [
+              "固定值: \"1.0\""
+            ]
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "description": "队列的当前修订。控制必须原子地作用在这个修订上。",
+            "constraints": [
+              "范围: 0..9007199254740991"
+            ]
+          },
+          {
+            "name": "action",
+            "type": "string",
+            "required": true,
+            "description": "暂停、恢复，或先暂停再停止当前活动 Run。停止不会拆成两次写请求。",
+            "constraints": [
+              "可选值: \"PAUSE\" / \"RESUME\" / \"STOP\""
+            ]
+          }
+        ],
+        "example": "{\n  \"protocolVersion\": \"1.0\",\n  \"revision\": 0,\n  \"action\": \"PAUSE\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "原子暂停或恢复队列，或暂停队列后停止活动运行",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "FollowUpState",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              },
+              {
+                "name": "paused",
+                "type": "boolean",
+                "required": true,
+                "description": "后续输入状态是否处于暂停；为真表示后续推进暂被挂起，并不表示运行已结束。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "pauseReason",
+                "type": "string | null",
+                "required": true,
+                "description": "后续输入被暂停的原因文本；为 null 时表示未提供原因，不能当成空字符串或零。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "activeRunId",
+                "type": "string | null",
+                "required": true,
+                "description": "后续跟进状态里当前活动运行的标识。没有活动运行时为 null。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "items",
+                "type": "array<object>",
+                "required": true,
+                "refName": "FollowUpInput[]",
+                "description": "当前页或回调结果中的记录集合。元素随发布、模型调用、探测、配额用量、配额预留或知识回调而不同。 在所属结构适用时为必填项；最多项数160。",
+                "constraints": [
+                  "项数: 0..160"
+                ],
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "protocolVersion",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                    "constraints": [
+                      "固定值: \"1.0\""
+                    ]
+                  },
+                  {
+                    "name": "conversationId",
+                    "type": "string",
+                    "required": true,
+                    "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "mode",
+                    "type": "string",
+                    "required": true,
+                    "description": "入口策略取 APPLICATION、RESTRICTED、INTERNAL_ONLY；知识定义取 INLINE、REMOTE、MANAGED，表示接入范围或知识托管方式。 在所属结构适用时为必填项；允许值：\"QUEUE\"、\"STEER\"。",
+                    "constraints": [
+                      "可选值: \"QUEUE\" / \"STEER\""
+                    ]
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项；最少字符数1；最多字符数16384。",
+                    "constraints": [
+                      "长度: 1..16384"
+                    ]
+                  },
+                  {
+                    "name": "context",
+                    "type": "object",
+                    "required": false,
+                    "description": "JSON 数据快照，UTF-8 编码最多 64 KiB、嵌套深度最多 32；不作为认证材料或授权依据。"
+                  },
+                  {
+                    "name": "runId",
+                    "type": "string | null",
+                    "required": true,
+                    "description": "Agent 事件、工具执行、业务身份、权限回调、模型调用或远端模型请求所归属的运行标识，把记录关联到同一次运行。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "status",
+                    "type": "string",
+                    "required": true,
+                    "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"ACCEPTED\"、\"APPLIED\"、\"REJECTED\"、\"CANCELLED\"。",
+                    "constraints": [
+                      "可选值: \"ACCEPTED\" / \"APPLIED\" / \"REJECTED\" / \"CANCELLED\""
+                    ]
+                  },
+                  {
+                    "name": "revision",
+                    "type": "integer",
+                    "required": true,
+                    "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "position",
+                    "type": "integer",
+                    "required": true,
+                    "description": "审计快照中的序号位置，或后续输入新增与编辑时的队列位置，整数，表示条目在序列中的次序。 在所属结构适用时为必填项；最小值0；最大值31。",
+                    "constraints": [
+                      "范围: 0..31"
+                    ]
+                  },
+                  {
+                    "name": "createdAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "运行、工具执行、发布记录、模型调用、模型探测或配额预留的创建时刻，整数时间。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "updatedAt",
+                    "type": "integer",
+                    "required": true,
+                    "description": "文档访问、模型健康、配额配置、摄入任务、向量构建任务或告警规则的最近更新时刻，整数时间点。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                    "constraints": [
+                      "范围: 0..9007199254740991"
+                    ]
+                  },
+                  {
+                    "name": "appliedAfterSequence",
+                    "type": "integer | null",
+                    "required": true,
+                    "description": "后续跟进输入在指定序列号之后才适用。未限定时为 null，不表示从序列 0 开始。 在所属结构适用时为必填项；最小值0。",
+                    "constraints": [
+                      "范围: 0..∞"
+                    ]
+                  },
+                  {
+                    "name": "errorCode",
+                    "type": "string | null",
+                    "required": true,
+                    "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "agent",
+                    "type": "object",
+                    "required": false,
+                    "description": "运行上的 Agent 引用，或后续跟进输入中的 Agent 对象，指向本次执行所使用的 Agent。",
+                    "children": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "version",
+                        "type": "string",
+                        "required": true,
+                        "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "stoppedRunId",
+                "type": "string | null",
+                "required": false,
+                "description": "后续输入状态里被停止的运行标识。为 null 表示没有被停止的运行，不能写成空串。"
+              }
+            ],
+            "example": "{\n  \"protocolVersion\": \"1.0\",\n  \"conversationId\": \"string\",\n  \"revision\": 0,\n  \"paused\": true,\n  \"pauseReason\": \"string\",\n  \"activeRunId\": \"string\",\n  \"items\": [\n    {\n      \"id\": \"string\",\n      \"protocolVersion\": \"1.0\",\n      \"conversationId\": \"string\",\n      \"mode\": \"QUEUE\",\n      \"message\": \"string\",\n      \"context\": {},\n      \"runId\": \"string\",\n      \"status\": \"ACCEPTED\",\n      \"revision\": 0,\n      \"position\": 0,\n      \"createdAt\": 0,\n      \"updatedAt\": 0,\n      \"appliedAfterSequence\": 0,\n      \"errorCode\": \"string\",\n      \"agent\": {\n        \"id\": \"string\",\n        \"version\": \"string\"\n      }\n    }\n  ],\n  \"stoppedRunId\": \"string\"\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "get-conversations-id-summary": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationSummaryContent",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "content",
+                "type": "string | null",
+                "required": true,
+                "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项；最少字符数1；最多字符数6000。",
+                "constraints": [
+                  "长度: 1..6000"
+                ]
+              },
+              {
+                "name": "generatedAt",
+                "type": "integer | null",
+                "required": true,
+                "description": "生成时刻。运维状态表示这份状态何时生成；会话摘要可为 null，null 表示尚未生成，不是 0。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "sourceHash",
+                "type": "string | null",
+                "required": true,
+                "description": "会话摘要所依据原文的摘要值。可为字符串；为 null 表示没有原文摘要，不能当成空串或零。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[a-f0-9]{64}$"
+                ]
+              },
+              {
+                "name": "messageCount",
+                "type": "integer",
+                "required": true,
+                "description": "会话摘要所覆盖的消息条数。 在所属结构适用时为必填项；最小值0；最大值20。",
+                "constraints": [
+                  "范围: 0..20"
+                ]
+              },
+              {
+                "name": "scope",
+                "type": "string",
+                "required": true,
+                "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项；固定值：\"RECENT_WINDOW_WITH_DIGEST\"。",
+                "constraints": [
+                  "固定值: \"RECENT_WINDOW_WITH_DIGEST\""
+                ]
+              },
+              {
+                "name": "stale",
+                "type": "boolean",
+                "required": true,
+                "description": "会话摘要是否已过时。为真表示摘要所依据的内容已落后于当前会话，不能再当作最新摘要。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"content\": null,\n  \"generatedAt\": null,\n  \"sourceHash\": null,\n  \"messageCount\": 0,\n  \"stale\": false\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations-id-summary": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConversationSummaryGenerate",
+        "nodes": [
+          {
+            "name": "protocolVersion",
+            "type": "string",
+            "required": true,
+            "description": "摘要生成合同版本，只能是 1.0。受理成功不等于摘要已经写好。",
+            "constraints": [
+              "固定值: \"1.0\""
+            ]
+          }
+        ],
+        "example": "{\n  \"protocolVersion\": \"1.0\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "202",
+        "label": "已受理",
+        "tone": "success",
+        "description": "生成操作已受理；通过元数据操作查询接口读取是否完成。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationMetadataOperation",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "kind",
+                "type": "string",
+                "required": true,
+                "description": "对象类别。权限回调与发布资源使用 agents、tools、knowledge、ui-capabilities 等协议枚举；评估断言与托管定义表示该对象自身种类。 在所属结构适用时为必填项；允许值：\"SUMMARY\"、\"TITLE\"。",
+                "constraints": [
+                  "可选值: \"SUMMARY\" / \"TITLE\""
+                ]
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"QUEUED\"、\"RUNNING\"、\"WAITING_CONFIRMATION\"、\"SUCCEEDED\"、\"FAILED\"、\"CANCELLED\"、\"TIMED_OUT\"。",
+                "constraints": [
+                  "可选值: \"QUEUED\" / \"RUNNING\" / \"WAITING_CONFIRMATION\" / \"SUCCEEDED\" / \"FAILED\" / \"CANCELLED\" / \"TIMED_OUT\""
+                ]
+              },
+              {
+                "name": "result",
+                "type": "null | ConversationSummaryContent | ConversationGeneratedTitle",
+                "required": true,
+                "description": "结果载荷。助手事件、入库任务和向量构建各用对应结果对象；会话元数据中为摘要或标题，未成功时可为 null。 在所属结构适用时为必填项。",
+                "branches": [
+                  {
+                    "label": "类型：ConversationSummaryContent",
+                    "nodes": [
+                      {
+                        "name": "protocolVersion",
+                        "type": "string",
+                        "required": true,
+                        "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                        "constraints": [
+                          "固定值: \"1.0\""
+                        ]
+                      },
+                      {
+                        "name": "conversationId",
+                        "type": "string",
+                        "required": true,
+                        "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "content",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项；最少字符数1；最多字符数6000。",
+                        "constraints": [
+                          "长度: 1..6000"
+                        ]
+                      },
+                      {
+                        "name": "generatedAt",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "生成时刻。运维状态表示这份状态何时生成；会话摘要可为 null，null 表示尚未生成，不是 0。 在所属结构适用时为必填项；最小值0。",
+                        "constraints": [
+                          "范围: 0..∞"
+                        ]
+                      },
+                      {
+                        "name": "sourceHash",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "会话摘要所依据原文的摘要值。可为字符串；为 null 表示没有原文摘要，不能当成空串或零。 在所属结构适用时为必填项。",
+                        "constraints": [
+                          "正则: ^[a-f0-9]{64}$"
+                        ]
+                      },
+                      {
+                        "name": "messageCount",
+                        "type": "integer",
+                        "required": true,
+                        "description": "会话摘要所覆盖的消息条数。 在所属结构适用时为必填项；最小值0；最大值20。",
+                        "constraints": [
+                          "范围: 0..20"
+                        ]
+                      },
+                      {
+                        "name": "scope",
+                        "type": "string",
+                        "required": true,
+                        "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项；固定值：\"RECENT_WINDOW_WITH_DIGEST\"。",
+                        "constraints": [
+                          "固定值: \"RECENT_WINDOW_WITH_DIGEST\""
+                        ]
+                      },
+                      {
+                        "name": "stale",
+                        "type": "boolean",
+                        "required": true,
+                        "description": "会话摘要是否已过时。为真表示摘要所依据的内容已落后于当前会话，不能再当作最新摘要。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "类型：ConversationGeneratedTitle",
+                    "nodes": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "title",
+                        "type": "string",
+                        "required": true,
+                        "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                        "constraints": [
+                          "长度: 1..128"
+                        ]
+                      },
+                      {
+                        "name": "source",
+                        "type": "string",
+                        "required": true,
+                        "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"AI\"。",
+                        "constraints": [
+                          "固定值: \"AI\""
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": true,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[A-Z][A-Z0-9_]{0,63}$"
+                ]
+              }
+            ],
+            "example": "{\n  \"kind\": \"SUMMARY\",\n  \"status\": \"SUCCEEDED\",\n  \"errorCode\": null,\n  \"result\": {\n    \"protocolVersion\": \"1.0\",\n    \"conversationId\": \"string\",\n    \"content\": \"string\",\n    \"generatedAt\": 0,\n    \"sourceHash\": \"string\",\n    \"messageCount\": 0,\n    \"scope\": \"RECENT_WINDOW_WITH_DIGEST\",\n    \"stale\": true\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "这些写操作要求调用方提供 Idempotency-Key；缺失、错误协议版本或未知字段在转发前拒绝。",
+            "handling": "带上同一业务意图的幂等键。失败后不要自动换键重放。"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations-id-title-generate": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConversationTitleGenerate",
+        "nodes": [
+          {
+            "name": "protocolVersion",
+            "type": "string",
+            "required": true,
+            "description": "标题生成合同版本，只能是 1.0。",
+            "constraints": [
+              "固定值: \"1.0\""
+            ]
+          },
+          {
+            "name": "overwrite",
+            "type": "boolean",
+            "required": false,
+            "description": "是否覆盖已有标题。省略按 false，不覆盖已有标题。",
+            "constraints": [
+              "默认: false"
+            ]
+          }
+        ],
+        "example": "{\n  \"protocolVersion\": \"1.0\",\n  \"overwrite\": false\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "202",
+        "label": "已受理",
+        "tone": "success",
+        "description": "生成操作已受理；通过元数据操作查询接口读取是否完成。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationMetadataOperation",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "kind",
+                "type": "string",
+                "required": true,
+                "description": "对象类别。权限回调与发布资源使用 agents、tools、knowledge、ui-capabilities 等协议枚举；评估断言与托管定义表示该对象自身种类。 在所属结构适用时为必填项；允许值：\"SUMMARY\"、\"TITLE\"。",
+                "constraints": [
+                  "可选值: \"SUMMARY\" / \"TITLE\""
+                ]
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"QUEUED\"、\"RUNNING\"、\"WAITING_CONFIRMATION\"、\"SUCCEEDED\"、\"FAILED\"、\"CANCELLED\"、\"TIMED_OUT\"。",
+                "constraints": [
+                  "可选值: \"QUEUED\" / \"RUNNING\" / \"WAITING_CONFIRMATION\" / \"SUCCEEDED\" / \"FAILED\" / \"CANCELLED\" / \"TIMED_OUT\""
+                ]
+              },
+              {
+                "name": "result",
+                "type": "null | ConversationSummaryContent | ConversationGeneratedTitle",
+                "required": true,
+                "description": "结果载荷。助手事件、入库任务和向量构建各用对应结果对象；会话元数据中为摘要或标题，未成功时可为 null。 在所属结构适用时为必填项。",
+                "branches": [
+                  {
+                    "label": "类型：ConversationSummaryContent",
+                    "nodes": [
+                      {
+                        "name": "protocolVersion",
+                        "type": "string",
+                        "required": true,
+                        "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                        "constraints": [
+                          "固定值: \"1.0\""
+                        ]
+                      },
+                      {
+                        "name": "conversationId",
+                        "type": "string",
+                        "required": true,
+                        "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "content",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项；最少字符数1；最多字符数6000。",
+                        "constraints": [
+                          "长度: 1..6000"
+                        ]
+                      },
+                      {
+                        "name": "generatedAt",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "生成时刻。运维状态表示这份状态何时生成；会话摘要可为 null，null 表示尚未生成，不是 0。 在所属结构适用时为必填项；最小值0。",
+                        "constraints": [
+                          "范围: 0..∞"
+                        ]
+                      },
+                      {
+                        "name": "sourceHash",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "会话摘要所依据原文的摘要值。可为字符串；为 null 表示没有原文摘要，不能当成空串或零。 在所属结构适用时为必填项。",
+                        "constraints": [
+                          "正则: ^[a-f0-9]{64}$"
+                        ]
+                      },
+                      {
+                        "name": "messageCount",
+                        "type": "integer",
+                        "required": true,
+                        "description": "会话摘要所覆盖的消息条数。 在所属结构适用时为必填项；最小值0；最大值20。",
+                        "constraints": [
+                          "范围: 0..20"
+                        ]
+                      },
+                      {
+                        "name": "scope",
+                        "type": "string",
+                        "required": true,
+                        "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项；固定值：\"RECENT_WINDOW_WITH_DIGEST\"。",
+                        "constraints": [
+                          "固定值: \"RECENT_WINDOW_WITH_DIGEST\""
+                        ]
+                      },
+                      {
+                        "name": "stale",
+                        "type": "boolean",
+                        "required": true,
+                        "description": "会话摘要是否已过时。为真表示摘要所依据的内容已落后于当前会话，不能再当作最新摘要。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "类型：ConversationGeneratedTitle",
+                    "nodes": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "title",
+                        "type": "string",
+                        "required": true,
+                        "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                        "constraints": [
+                          "长度: 1..128"
+                        ]
+                      },
+                      {
+                        "name": "source",
+                        "type": "string",
+                        "required": true,
+                        "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"AI\"。",
+                        "constraints": [
+                          "固定值: \"AI\""
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": true,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[A-Z][A-Z0-9_]{0,63}$"
+                ]
+              }
+            ],
+            "example": "{\n  \"kind\": \"SUMMARY\",\n  \"status\": \"SUCCEEDED\",\n  \"errorCode\": null,\n  \"result\": {\n    \"protocolVersion\": \"1.0\",\n    \"conversationId\": \"string\",\n    \"content\": \"string\",\n    \"generatedAt\": 0,\n    \"sourceHash\": \"string\",\n    \"messageCount\": 0,\n    \"scope\": \"RECENT_WINDOW_WITH_DIGEST\",\n    \"stale\": true\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "这些写操作要求调用方提供 Idempotency-Key；缺失、错误协议版本或未知字段在转发前拒绝。",
+            "handling": "带上同一业务意图的幂等键。失败后不要自动换键重放。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-conversations-id-metadata-operations-operationid": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationMetadataOperation",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "kind",
+                "type": "string",
+                "required": true,
+                "description": "对象类别。权限回调与发布资源使用 agents、tools、knowledge、ui-capabilities 等协议枚举；评估断言与托管定义表示该对象自身种类。 在所属结构适用时为必填项；允许值：\"SUMMARY\"、\"TITLE\"。",
+                "constraints": [
+                  "可选值: \"SUMMARY\" / \"TITLE\""
+                ]
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"QUEUED\"、\"RUNNING\"、\"WAITING_CONFIRMATION\"、\"SUCCEEDED\"、\"FAILED\"、\"CANCELLED\"、\"TIMED_OUT\"。",
+                "constraints": [
+                  "可选值: \"QUEUED\" / \"RUNNING\" / \"WAITING_CONFIRMATION\" / \"SUCCEEDED\" / \"FAILED\" / \"CANCELLED\" / \"TIMED_OUT\""
+                ]
+              },
+              {
+                "name": "result",
+                "type": "null | ConversationSummaryContent | ConversationGeneratedTitle",
+                "required": true,
+                "description": "结果载荷。助手事件、入库任务和向量构建各用对应结果对象；会话元数据中为摘要或标题，未成功时可为 null。 在所属结构适用时为必填项。",
+                "branches": [
+                  {
+                    "label": "类型：ConversationSummaryContent",
+                    "nodes": [
+                      {
+                        "name": "protocolVersion",
+                        "type": "string",
+                        "required": true,
+                        "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                        "constraints": [
+                          "固定值: \"1.0\""
+                        ]
+                      },
+                      {
+                        "name": "conversationId",
+                        "type": "string",
+                        "required": true,
+                        "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "content",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项；最少字符数1；最多字符数6000。",
+                        "constraints": [
+                          "长度: 1..6000"
+                        ]
+                      },
+                      {
+                        "name": "generatedAt",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "生成时刻。运维状态表示这份状态何时生成；会话摘要可为 null，null 表示尚未生成，不是 0。 在所属结构适用时为必填项；最小值0。",
+                        "constraints": [
+                          "范围: 0..∞"
+                        ]
+                      },
+                      {
+                        "name": "sourceHash",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "会话摘要所依据原文的摘要值。可为字符串；为 null 表示没有原文摘要，不能当成空串或零。 在所属结构适用时为必填项。",
+                        "constraints": [
+                          "正则: ^[a-f0-9]{64}$"
+                        ]
+                      },
+                      {
+                        "name": "messageCount",
+                        "type": "integer",
+                        "required": true,
+                        "description": "会话摘要所覆盖的消息条数。 在所属结构适用时为必填项；最小值0；最大值20。",
+                        "constraints": [
+                          "范围: 0..20"
+                        ]
+                      },
+                      {
+                        "name": "scope",
+                        "type": "string",
+                        "required": true,
+                        "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项；固定值：\"RECENT_WINDOW_WITH_DIGEST\"。",
+                        "constraints": [
+                          "固定值: \"RECENT_WINDOW_WITH_DIGEST\""
+                        ]
+                      },
+                      {
+                        "name": "stale",
+                        "type": "boolean",
+                        "required": true,
+                        "description": "会话摘要是否已过时。为真表示摘要所依据的内容已落后于当前会话，不能再当作最新摘要。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "类型：ConversationGeneratedTitle",
+                    "nodes": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "title",
+                        "type": "string",
+                        "required": true,
+                        "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                        "constraints": [
+                          "长度: 1..128"
+                        ]
+                      },
+                      {
+                        "name": "source",
+                        "type": "string",
+                        "required": true,
+                        "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"AI\"。",
+                        "constraints": [
+                          "固定值: \"AI\""
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": true,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[A-Z][A-Z0-9_]{0,63}$"
+                ]
+              }
+            ],
+            "example": "{\n  \"kind\": \"SUMMARY\",\n  \"status\": \"SUCCEEDED\",\n  \"errorCode\": null,\n  \"result\": {\n    \"protocolVersion\": \"1.0\",\n    \"conversationId\": \"string\",\n    \"content\": \"string\",\n    \"generatedAt\": 0,\n    \"sourceHash\": \"string\",\n    \"messageCount\": 0,\n    \"scope\": \"RECENT_WINDOW_WITH_DIGEST\",\n    \"stale\": true\n  }\n}"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations-id-archive": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConversationArchivalRequest",
+        "nodes": [
+          {
+            "name": "protocolVersion",
+            "type": "string",
+            "required": true,
+            "description": "归档或恢复合同版本，只能是 1.0。平台不使用正文里的其它业务字段。",
+            "constraints": [
+              "固定值: \"1.0\""
+            ]
+          }
+        ],
+        "example": "{\n  \"protocolVersion\": \"1.0\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "状态已持久保存",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationArchival",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "archived",
+                "type": "boolean",
+                "required": true,
+                "description": "运行或会话归档状态是否已归档。只表示归档标记，不表示内容已被删除。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "archivedAt",
+                "type": "integer | null",
+                "required": true,
+                "description": "会话或归档记录的归档时刻，整数时间。未归档为 null，不表示时间零点；缺失的旧历史不另行推算。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              }
+            ],
+            "example": "{\n  \"archived\": true,\n  \"archivedAt\": 0\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "正文只能包含 protocolVersion，且必须是 1.0。",
+            "handling": "不要附带身份或模型参数。"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations-id-restore": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConversationArchivalRequest",
+        "nodes": [
+          {
+            "name": "protocolVersion",
+            "type": "string",
+            "required": true,
+            "description": "归档或恢复合同版本，只能是 1.0。平台不使用正文里的其它业务字段。",
+            "constraints": [
+              "固定值: \"1.0\""
+            ]
+          }
+        ],
+        "example": "{\n  \"protocolVersion\": \"1.0\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "状态已持久保存",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationArchival",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "archived",
+                "type": "boolean",
+                "required": true,
+                "description": "运行或会话归档状态是否已归档。只表示归档标记，不表示内容已被删除。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "archivedAt",
+                "type": "integer | null",
+                "required": true,
+                "description": "会话或归档记录的归档时刻，整数时间。未归档为 null，不表示时间零点；缺失的旧历史不另行推算。 在所属结构适用时为必填项；最小值0；最大值9007199254740991。",
+                "constraints": [
+                  "范围: 0..9007199254740991"
+                ]
+              }
+            ],
+            "example": "{\n  \"archived\": true,\n  \"archivedAt\": 0\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "正文只能包含 protocolVersion，且必须是 1.0。",
+            "handling": "不要附带身份或模型参数。"
+          }
+        ]
+      }
+    ]
+  },
+  "post-conversations-id-suggestions": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConversationSuggestionsGenerate",
+        "description": "复用平台下一步意图合同；字段限制与权限规则不在业务代理中扩展。"
+      }
+    ],
+    "responses": [
+      {
+        "status": "202",
+        "label": "已受理",
+        "tone": "success",
+        "description": "生成操作已受理；通过元数据操作查询接口读取是否完成。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConversationMetadataOperation",
+            "nodes": [
+              {
+                "name": "protocolVersion",
+                "type": "string",
+                "required": true,
+                "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                "constraints": [
+                  "固定值: \"1.0\""
+                ]
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "conversationId",
+                "type": "string",
+                "required": true,
+                "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "kind",
+                "type": "string",
+                "required": true,
+                "description": "对象类别。权限回调与发布资源使用 agents、tools、knowledge、ui-capabilities 等协议枚举；评估断言与托管定义表示该对象自身种类。 在所属结构适用时为必填项；允许值：\"SUMMARY\"、\"TITLE\"。",
+                "constraints": [
+                  "可选值: \"SUMMARY\" / \"TITLE\""
+                ]
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"QUEUED\"、\"RUNNING\"、\"WAITING_CONFIRMATION\"、\"SUCCEEDED\"、\"FAILED\"、\"CANCELLED\"、\"TIMED_OUT\"。",
+                "constraints": [
+                  "可选值: \"QUEUED\" / \"RUNNING\" / \"WAITING_CONFIRMATION\" / \"SUCCEEDED\" / \"FAILED\" / \"CANCELLED\" / \"TIMED_OUT\""
+                ]
+              },
+              {
+                "name": "result",
+                "type": "null | ConversationSummaryContent | ConversationGeneratedTitle",
+                "required": true,
+                "description": "结果载荷。助手事件、入库任务和向量构建各用对应结果对象；会话元数据中为摘要或标题，未成功时可为 null。 在所属结构适用时为必填项。",
+                "branches": [
+                  {
+                    "label": "类型：ConversationSummaryContent",
+                    "nodes": [
+                      {
+                        "name": "protocolVersion",
+                        "type": "string",
+                        "required": true,
+                        "description": "聊天请求、Agent 事件、业务身份、权限回调或远端模型消息所声明的协议版本，标识报文遵循的合同版本。 在所属结构适用时为必填项；固定值：\"1.0\"。",
+                        "constraints": [
+                          "固定值: \"1.0\""
+                        ]
+                      },
+                      {
+                        "name": "conversationId",
+                        "type": "string",
+                        "required": true,
+                        "description": "对话请求、运行、Agent 事件、后续跟进或会话摘要内容中的会话标识。对话请求可为 null，表示尚未指定会话。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "content",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "对话消息、远端模型消息、知识条目或引用预览中的正文。远端消息在部分分支可为 null，表示没有正文。 在所属结构适用时为必填项；最少字符数1；最多字符数6000。",
+                        "constraints": [
+                          "长度: 1..6000"
+                        ]
+                      },
+                      {
+                        "name": "generatedAt",
+                        "type": "integer | null",
+                        "required": true,
+                        "description": "生成时刻。运维状态表示这份状态何时生成；会话摘要可为 null，null 表示尚未生成，不是 0。 在所属结构适用时为必填项；最小值0。",
+                        "constraints": [
+                          "范围: 0..∞"
+                        ]
+                      },
+                      {
+                        "name": "sourceHash",
+                        "type": "string | null",
+                        "required": true,
+                        "description": "会话摘要所依据原文的摘要值。可为字符串；为 null 表示没有原文摘要，不能当成空串或零。 在所属结构适用时为必填项。",
+                        "constraints": [
+                          "正则: ^[a-f0-9]{64}$"
+                        ]
+                      },
+                      {
+                        "name": "messageCount",
+                        "type": "integer",
+                        "required": true,
+                        "description": "会话摘要所覆盖的消息条数。 在所属结构适用时为必填项；最小值0；最大值20。",
+                        "constraints": [
+                          "范围: 0..20"
+                        ]
+                      },
+                      {
+                        "name": "scope",
+                        "type": "string",
+                        "required": true,
+                        "description": "模型或 Provider 的作用域标识。出现在绑定定义、模型事件、兼容性检查和模型调用上，用来区分模型或供应商所属范围，不是租户身份。 在所属结构适用时为必填项；固定值：\"RECENT_WINDOW_WITH_DIGEST\"。",
+                        "constraints": [
+                          "固定值: \"RECENT_WINDOW_WITH_DIGEST\""
+                        ]
+                      },
+                      {
+                        "name": "stale",
+                        "type": "boolean",
+                        "required": true,
+                        "description": "会话摘要是否已过时。为真表示摘要所依据的内容已落后于当前会话，不能再当作最新摘要。 在所属结构适用时为必填项。"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "类型：ConversationGeneratedTitle",
+                    "nodes": [
+                      {
+                        "name": "id",
+                        "type": "string",
+                        "required": true,
+                        "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+                      },
+                      {
+                        "name": "title",
+                        "type": "string",
+                        "required": true,
+                        "description": "知识文档、检索命中、知识条目或托管文档的标题文本，用于展示和识别，不是文档唯一标识。 在所属结构适用时为必填项；最少字符数1；最多字符数128。",
+                        "constraints": [
+                          "长度: 1..128"
+                        ]
+                      },
+                      {
+                        "name": "source",
+                        "type": "string",
+                        "required": true,
+                        "description": "来源标识。知识文档项为文档来源；检索事件为命中来源；可信上下文结果为上下文来源；费用上的 source 说明费用配置来源，不是供应商账单。 在所属结构适用时为必填项；固定值：\"AI\"。",
+                        "constraints": [
+                          "固定值: \"AI\""
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "errorCode",
+                "type": "string | null",
+                "required": true,
+                "description": "机器错误码。运行、事件、工具执行和模型调用没有错误码时可为 null，null 不是整数 0。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[A-Z][A-Z0-9_]{0,63}$"
+                ]
+              }
+            ],
+            "example": "{\n  \"kind\": \"SUMMARY\",\n  \"status\": \"SUCCEEDED\",\n  \"errorCode\": null,\n  \"result\": {\n    \"protocolVersion\": \"1.0\",\n    \"conversationId\": \"string\",\n    \"content\": \"string\",\n    \"generatedAt\": 0,\n    \"sourceHash\": \"string\",\n    \"messageCount\": 0,\n    \"scope\": \"RECENT_WINDOW_WITH_DIGEST\",\n    \"stale\": true\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\"\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "这些写操作要求调用方提供 Idempotency-Key；缺失、错误协议版本或未知字段在转发前拒绝。",
+            "handling": "带上同一业务意图的幂等键。失败后不要自动换键重放。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-runs-runid-artifacts-artifactid-content": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "已授权的PDF文件，不缓存。",
+        "schemas": [
+          {
+            "contentType": "application/pdf",
+            "summaryType": "string",
+            "description": "已保存的PDF原始字节，最多8MiB。"
+          }
+        ]
+      }
+    ]
+  }
+}

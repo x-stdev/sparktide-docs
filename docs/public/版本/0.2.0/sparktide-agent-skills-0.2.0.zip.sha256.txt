@@ -1,1 +1,1 @@
-6ddb1fd49e344345a5edac81c8bc4b5b4c6b070861b2350771e9bc3a2f0fc104  sparktide-agent-skills-0.2.0.zip
+507aea7646da6dfbe7635d9352970f26ab98aa79de60cd63822eae95c5a79a8c  sparktide-agent-skills-0.2.0.zip

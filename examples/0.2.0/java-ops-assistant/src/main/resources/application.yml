@@ -4,7 +4,7 @@ server:
 sparktide:
   application: ${SPARKTIDE_APP_ID:ops-assistant}
   platform:
-    url: ${SPARKTIDE_PLATFORM_URL:http://127.0.0.1:18092}
+    url: ${SPARKTIDE_PLATFORM_URL:http://127.0.0.1:9296}
     credential: ${SPARKTIDE_TOKEN:}
   callbacks:
     url: ${SPARKTIDE_PUBLIC_BASE_URL:http://127.0.0.1:8089}

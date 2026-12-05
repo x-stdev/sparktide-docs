@@ -1,1 +1,1 @@
-563274b6e03c6a377462dff7b79dfe8b3e397d1b22c0571389680daee3e28587  sparktide-models-skill-0.2.0.zip
+59f18e9734d6e7927ea5246b4acc31c9f3cca14caaeabd81f118627dc3e2a776  sparktide-models-skill-0.2.0.zip

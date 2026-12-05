@@ -4,12 +4,12 @@ description: 使用启澜 SparkTide 0.2.0 前端核心 SDK、基础或大屏组�
 metadata:
   product: SparkTide
   product-version: "0.2.0"
-  status: development
+  status: released
 ---
 
 # 启澜前端接入
 
-本 Skill 对应 **0.2.0 开发版本**。先读项目已有框架、版本、登录方式和组件库，保持用户选择的技术栈。不要为展示聊天面板迁移框架。
+本 Skill 对应 **0.2.0 正式版本**。先读项目已有框架、版本、登录方式和组件库，保持用户选择的技术栈。不要为展示聊天面板迁移框架。
 
 ## 选择包与入口
 
@@ -23,7 +23,7 @@ metadata:
 | 大屏聊天界面 | `@sparktide/ui-dashboard` 的相应框架子路径 |
 | 通用业务展示组件 | 可选 `@sparktide/ai-components` |
 
-四个包均为 `0.2.0`，组件要求同版本核心。包目前未公开发行，取得维护者提供的 tarball 后再安装，不把公网 npm 安装当作可用。核心声明 Node `>=22 <23`；React peer 为 `>=18 <20`，Vue 为 `^2.6.0 || ^3.5.0`。不要把平台 Node 24 的要求机械套给消费 SDK 的前端工程，也不要修改其他项目的全局运行时。
+四个包均为 `0.2.0` 且已公开发布至 npm registry，组件要求同版本核心，直接通过 `npm` / `pnpm` / `yarn` 安装即可。核心声明 Node `>=22 <23`；React peer 为 `>=18 <20`，Vue 为 `^2.6.0 || ^3.5.0`。不要把平台 Node 24 的要求机械套给消费 SDK 的前端工程，也不要修改其他项目的全局运行时。
 
 先读[前端接入](references/前端接入.md)里的框架完整组合，准确参数查[前端核心](references/前端核心.md)。组合视觉或卡片时读[自定义界面](references/自定义界面.md)，不要凭组件名字猜 props。
 

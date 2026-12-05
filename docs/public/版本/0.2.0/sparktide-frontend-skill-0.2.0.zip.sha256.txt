@@ -1,1 +1,1 @@
-460243d36fb561c0f19c9f4bc0406d485d088de542dcc569674150804c3fbbec  sparktide-frontend-skill-0.2.0.zip
+fc048eaf1b1ff8e9efa4fc44d4e540dbe8be3a9cc2d23cd7728be32088561176  sparktide-frontend-skill-0.2.0.zip

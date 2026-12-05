@@ -1,41 +1,38 @@
 ---
 title: HTTP 接入
 productVersion: "0.2.0"
-updated: "2026-10-31"
-source:
-  - sparktide-backend-sdk/shared-spring/src/main/kotlin/dev/sparktide/sdk/spring/SparkTideChatController.kt
-  - sparktide-backend-sdk/shared-spring/src/main/kotlin/dev/sparktide/sdk/spring/SdkHttpErrors.kt
-  - sparktide-backend-sdk/shared-spring/src/main/kotlin/dev/sparktide/sdk/spring/ChatSecurityFilter.kt
-  - sparktide-frontend-sdk/src/client.ts
-  - sparktide-frontend-sdk/src/ai-client.ts
-  - sparktide-frontend-sdk/src/follow-ups.ts
-  - sparktide-platform/contracts/business-chat.openapi.json
-  - sparktide-platform/packages/governance/src/conversations/execution-follow-ups.ts
+updated: "2026-12-04"
 ---
 
 # HTTP 接入
 
-业务页面和自建客户端调用业务后台的聊天前缀，默认 `/api/ai`。这条路由由后端 SDK 的 `SparkTideChatController` 提供，合同标记为响应头 `X-SparkTide-Contract: business-chat/v1`。平台根地址和应用凭据只配置在业务后台。浏览器不直接调用平台管理接口。
+如果你的客户端无法使用官方前端 SDK（例如小程序、原生 App、桌面端或第三方系统），可以直接通过 HTTP + SSE 调用你业务后端暴露出来的 `/api/ai` 接口（具体前缀由后端 `sparktide.http.path` 决定）。
 
-已使用前端 SDK 时不需要手写这些请求，行为以 [前端接入](./前端接入.md) 为准。本章给不能依赖该包的 HTTP 客户端。路径相对 `sparktide.http.path`。平台侧的字段说明在 `sparktide-platform/contracts/business-chat.openapi.json`，事件结构在 `sparktide-platform/contracts/agent-event.schema.json`。下面的路径、状态码和错误外壳以控制器和 `SdkHttpErrors` 为准。
+> 如果你是 Web 前端（React / Vue / JS），建议直接使用 [前端接入](./前端接入.md)，SDK 已经封装好流式解析、断线续传、幂等键与状态恢复，不需要手写 HTTP 请求。
 
-## 请求如何认证
+---
 
-沿用调用业务系统其他 API 的方式：Cookie 加现有 CSRF，或 `Authorization: Bearer`，或业务自定义头。查询串里不要放 token。跨源时 Origin 必须落在 `sparktide.chat.security.allowed-origins`，或与业务站点同源。
+## 1. 安全边界与认证方式
 
-写操作的幂等：
+- **只调业务后端，不直连平台**：所有聊天请求都发往你自己的业务后端 `/api/ai`（响应头带 `X-SparkTide-Contract: business-chat/v1`）。平台地址和应用密钥始终保存在业务后端，绝不能暴露给客户端。
+- **复用现有登录态**：直接沿用你业务系统原本的鉴权方式——Cookie（配合现有 CSRF 校验）、`Authorization: Bearer <token>` 或自定义请求头（如 Shiro 的 `token`）。
+- **禁止 URL 传令牌**：不要把 Token 拼在查询参数里，网关检测到会直接返回 `401`。
+- **跨域限制**：跨域调用时，请求头 `Origin` 必须配置在后端 `sparktide.chat.security.allowed-origins` 白名单内。
+- **缓存控制**：所有成功 JSON 响应均带 `Cache-Control: no-store`。
 
-| 操作 | `Idempotency-Key` |
+### 写操作的防重与并发控制
+
+| 操作类型 | 防重 / 并发控制方式 |
 | --- | --- |
-| `POST /chat` | 可以省略，省略时服务端为这一次生成，不会自动重发 |
-| 跟进提交、摘要、标题、后续意图 | 必须由调用方提供。结果未知时用同一键和同一请求再读，不换键重发 |
-| 跟进编辑、删除、控制 | 使用修订号：编辑在正文，删除用 `If-Match`，控制放在 JSON 的 `revision` |
+| 发送消息（`POST /chat`） | 可选传 `Idempotency-Key`；省略时服务端按单次请求生成 |
+| 提交追问、生成摘要、生成标题、生成推荐问题 | **必须**由客户端传 `Idempotency-Key`；结果未确认时用同一键复查，切勿换键重发 |
+| 编辑/删除/控制排队中的追问 | 通过版本号防并发覆盖：编辑放请求体 `revision`，删除放 `If-Match` 请求头，控制放 JSON `revision` |
 
-成功的 JSON 响应带 `Cache-Control: no-store`。
+---
 
-## 发送一条消息
+## 2. 发起对话与接收流式回答
 
-`POST /api/ai/chat`，正文只允许这些字段：`protocolVersion`、`appId`、`message`、`conversationId`、`agentId`、`agentVersion`、`context`、`client`。
+### 第一步：提交问题（`POST /api/ai/chat`）
 
 ```http
 POST /api/ai/chat HTTP/1.1
@@ -52,84 +49,110 @@ Idempotency-Key: 3f1c0b1e-6a4a-4e0a-9c2e-0b5a9a1d7e11
 }
 ```
 
-约束：
+请求体仅接受以下字段：
 
-- `message.role` 必须是 `user`。`content` 由前端 SDK 限制为 1 到 16384 个字符；自建客户端保持同一范围。
-- 写了 `protocolVersion` 时必须是 `1.0`。
-- 写了 `appId` 时必须等于后台的 `sparktide.application`，否则 403 `PERMISSION_DENIED`。可以省略，由后台固定应用范围。
-- `agentId` 与 `agentVersion` 成对出现，版本是已发布的精确版本。名称解析用下一节的入口，失败时不要改叫默认智能体。
-- `context` 是 JSON 对象。前端 SDK 限制深度 32、编码后 64KiB。不要放令牌。
-- `client` 里目前只认 `uiCapabilities`，元素是字符串。
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `message` | 是 | `role` 必须为 `user`，`content` 长度建议控制在 `1 ~ 16384` 字符 |
+| `conversationId` | 否 | 续聊时传入已有会话 ID；新会话省略 |
+| `agentId` / `agentVersion` | 否 | 需成对传入（精确版本号）。只知道助手名时先调 `GET /agent-entries/{id}` 解析，省略则走默认助手 |
+| `context` | 否 | 传给助手的业务页面上下文（JSON 对象，最大 64KiB、深度不超过 32）；不可用于传递身份令牌 |
+| `client` | 否 | 声明客户端支持的卡片列表，如 `{"uiCapabilities": ["equipment.status@1.0.0"]}` |
+| `protocolVersion` | 否 | 显式传入时必须为 `"1.0"` |
+| `appId` | 否 | 建议省略（由后端自动固定）；若传入则必须与后端 `sparktide.application` 一致，否则返回 `403` |
 
-提交成功返回运行对象。之后用 `GET /api/ai/runs/{id}/events` 订阅 SSE，`Accept: text/event-stream`。恢复时带已经确认的 `Last-Event-ID`。另一条 `GET /api/ai/runs/{id}/stream` 是原生流读取。两条都占用聊天流配额，默认最多 32 路，单路时限默认 650000 毫秒。配额用尽返回 429 `QUOTA_EXCEEDED`。事件帧过大或上游中断时连接结束，已提交的运行不会因此重放。
+### 第二步：订阅实时流式事件（SSE）
 
-取消是单独的 `POST /api/ai/runs/{id}/cancel`。关闭 SSE 只停止本地读取。
+提交成功后响应中会返回本次对话任务 `id`（`runId`）。接着连接 SSE 流读取实时输出：
 
-## 路由
+- **订阅流**：`GET /api/ai/runs/{id}/events`（请求头带 `Accept: text/event-stream`），也可使用 `GET /api/ai/runs/{id}/stream` 读取原生流。
+- **断线续传**：重连时在请求头带上最近一条已确认事件的 `Last-Event-ID`，服务端会从断点补发事件。
+- **并发配额**：单服务默认最多同时保持 32 路活跃流连接（单路超时 650 秒），超限时返回 `429 QUOTA_EXCEEDED`。
+- **停止任务**：关闭 SSE 连接只会断开客户端收听，**不会**取消后台任务。要真正停止，必须显式调用 `POST /api/ai/runs/{id}/cancel`。
+
+完整事件格式见 [事件协议](../参考资料/事件协议.md)。
+
+---
+
+## 3. 全部业务接口速查
+
+以下路径均相对于 `sparktide.http.path`（默认 `/api/ai`）：
+
+### 对话与会话管理
 
 | 方法与路径 | 作用 |
 | --- | --- |
-| `POST /chat` | 提交用户消息 |
-| `GET /agent-entries/{id}` | 解析已发布智能体的精确版本，不回退默认入口 |
-| `POST /conversations` | 创建会话。正文可含 `title`，省略时为空字符串，成功 201 |
-| `GET /conversations?limit&offset&archived` | 列出会话。控制器默认 `limit=20`、`offset=0`。`archived` 只能是单个 `true` 或 `false` |
-| `GET /conversations/{id}?limit&before` | 读取会话和一页消息。省略 `limit` 时控制器使用 20。用响应里的 `nextBefore` 取更早一页 |
-| `PATCH /conversations/{id}` | 正文 `{"title"}` 改名 |
-| `POST /conversations/{id}/archive` 与 `/restore` | 归档或恢复，保留历史 |
-| `DELETE /conversations/{id}` | 删除。活动会话由服务端拒绝，本调用不取消任务 |
-| `POST /conversations/{id}/edits` | 原位编辑并重新生成，保留旧快照 |
-| `GET /runs/{id}` | 读取当前身份可见的既有任务 |
-| `POST /runs/{id}/cancel` | 请求取消 |
-| `POST /runs/{id}/confirm` | 正文 `confirmationId`、`decision`。不自动重试 |
-| `GET /runs/{id}/citations/{citation}/preview` | 重新授权后读取引用或业务查询快照 |
-| `GET /runs/{runId}/artifacts/{artifactId}/content` | 下载平台托管文件，响应为 PDF 附件，不代理任意 URL |
-| `GET /runs/{id}/events` 与 `/runs/{id}/stream` | SSE 与原生流 |
-| `GET /streaming/capabilities` | 读取当前部署声明的流式能力 |
-| `GET /follow-ups/capabilities` | 跟进合同。当前平台实现返回 `modes: ["QUEUE","STEER"]` 与 `maxItems: 32` |
-| `GET /conversations/{id}/follow-ups` | 跟进回执投影，最大读取 4MiB |
-| `POST /conversations/{id}/follow-ups` | 提交跟进，成功 202。必须带幂等键 |
-| `PATCH /conversations/{id}/follow-ups/{inputId}` | 编辑未认领的 `QUEUE`，正文含当前 `revision` |
-| `DELETE /conversations/{id}/follow-ups/{inputId}` | `If-Match` 为条目修订 |
-| `POST /conversations/{id}/follow-ups/control` | 正文 `protocolVersion`、`revision`、`action`。`action` 为 `PAUSE`、`RESUME`、`STOP` |
-| `GET /conversations/{id}/summary` | 读取已保存摘要，不调用模型 |
-| `POST /conversations/{id}/summary` | 受理摘要生成，202，必须带幂等键。SDK 控制器不在这一跳里轮询 |
-| `POST /conversations/{id}/suggestions` | 受理后续意图，不执行这些意图 |
-| `POST /conversations/{id}/title/generate` | 受理标题生成。覆盖手工标题时才在正文带 `overwrite: true` |
-| `GET /conversations/{id}/metadata-operations/{operationId}` | 读取已受理的摘要、标题或意图操作，不再次调用模型 |
-| `POST /conversations/{id}/inputs/{inputId}/answer` | 提交待回答表单，202 |
-| `POST /conversations/{id}/inputs/{inputId}/cancel` | 取消待回答输入 |
+| `POST /chat` | 提交用户消息并启动一次对话任务 |
+| `GET /agent-entries/{id}` | 按助手名称查询已发布的精确版本号（找不到直接报错，不会悄悄回退默认助手） |
+| `POST /conversations` | 新建会话（请求体可传 `title`，成功返回 `201`） |
+| `GET /conversations?limit&offset&archived` | 分页查询历史会话（默认 `limit=20, offset=0`，`archived` 为 `true` 或 `false`） |
+| `GET /conversations/{id}?limit&before` | 获取会话详情与一页消息（默认 20 条，用返回的 `nextBefore` 向前翻页） |
+| `PATCH /conversations/{id}` | 修改会话标题（请求体 `{"title": "..."}`） |
+| `POST /conversations/{id}/archive` | 归档会话（保留历史记录） |
+| `POST /conversations/{id}/restore` | 恢复已归档的会话 |
+| `DELETE /conversations/{id}` | 删除会话（有正在运行的任务时会被拒绝，不会连带取消任务） |
+| `POST /conversations/{id}/edits` | 修改历史提问并重新生成回答（保留旧快照） |
 
-跟进、摘要、标题、后续意图、归档、恢复和取消待回答输入的正文都要带 `protocolVersion: "1.0"`。摘要生成只接受这个字段；后续意图还可以带 `count`，省略时控制器按 3 转发；标题生成还可以带布尔 `overwrite`，省略为 false。归档、恢复和取消待回答输入的正文只有协议版本。取消待回答输入不使用幂等键。`QUEUE` 禁止带 `runId`；`STEER` 必须带目标 `runId`，并且不能改 `agentId` 或 `uiCapabilities`。消息长度 1 到 16384。受理后的状态是 `ACCEPTED`、`APPLIED`、`REJECTED` 或 `CANCELLED`。`ACCEPTED` 只表示进入队列或等待安全点。
+### 任务控制、审批、引用与文件
 
-会话历史的单页消息在前端解析器中超过 20 条会视为非法响应。自建客户端按 `nextBefore` 翻页，编辑分支后从第一页重新读。
+| 方法与路径 | 作用 |
+| --- | --- |
+| `GET /runs/{id}` | 查询指定对话任务的当前状态与结果 |
+| `POST /runs/{id}/cancel` | 请求停止正在运行的对话任务 |
+| `POST /runs/{id}/confirm` | 提交高危工具审批结果（请求体含 `confirmationId` 与 `decision`，切勿自动重试） |
+| `GET /runs/{id}/citations/{citation}/preview` | 校验当前用户权限后，预览回答引用的文档片段或业务快照 |
+| `GET /runs/{runId}/artifacts/{artifactId}/content` | 下载平台托管生成的 PDF 文件附件 |
+| `GET /runs/{id}/events` / `GET /runs/{id}/stream` | 订阅 SSE 或原生流式事件 |
+| `GET /streaming/capabilities` | 查询当前服务端开放的流式能力 |
 
-## 错误外壳
+### 进行中追问、摘要与表单交互
 
-控制器上的 `PlatformException` 保留 400 到 599 的状态码和机器码，正文固定为：
+| 方法与路径 | 作用 |
+| --- | --- |
+| `GET /follow-ups/capabilities` | 查询服务端支持的追问模式（当前返回 `["QUEUE", "STEER"]` 与 `maxItems: 32`） |
+| `GET /conversations/{id}/follow-ups` | 查询当前会话的排队追问状态（最大读取 4MiB） |
+| `POST /conversations/{id}/follow-ups` | 提交排队追问（`QUEUE`）或即时引导（`STEER`），成功返回 `202`，需带 `Idempotency-Key` |
+| `PATCH /conversations/{id}/follow-ups/{inputId}` | 编辑尚未执行的排队追问（请求体需带当前 `revision`） |
+| `DELETE /conversations/{id}/follow-ups/{inputId}` | 撤回尚未执行的排队追问（请求头需带 `If-Match` 修订号） |
+| `POST /conversations/{id}/follow-ups/control` | 控制追问队列：`PAUSE`（暂停）、`RESUME`（恢复）、`STOP`（停止） |
+| `GET /conversations/{id}/summary` | 读取已保存的会话摘要（不调用大模型） |
+| `POST /conversations/{id}/summary` | 异步触发生成会话摘要（返回 `202`，需带 `Idempotency-Key`） |
+| `POST /conversations/{id}/suggestions` | 异步生成下一步提问建议（可选传 `count`，默认 3） |
+| `POST /conversations/{id}/title/generate` | 异步生成会话标题（传 `overwrite: true` 才会覆盖手工改过的标题） |
+| `GET /conversations/{id}/metadata-operations/{operationId}` | 查询摘要、标题或推荐问题的异步生成结果 |
+| `POST /conversations/{id}/inputs/{inputId}/answer` | 提交交互式表单或问卷的回答（返回 `202`） |
+| `POST /conversations/{id}/inputs/{inputId}/cancel` | 取消待回答的表单或问卷 |
+
+> **请求体约定**：追问、摘要、标题、推荐问题、归档、恢复与取消待回答输入的请求体都需要带上 `"protocolVersion": "1.0"`。提交 `QUEUE` 追问时不能传 `runId`；提交 `STEER` 即时引导时必须传目标 `runId`，且不能更改 `agentId` 或 `uiCapabilities`。
+
+完整字段定义见 [HTTP 接口参考](../参考资料/HTTP接口/README.md)。
+
+---
+
+## 4. 统一错误格式与常见错误码
+
+业务后端网关会屏蔽底层堆栈与敏感细节，对外统一返回如下错误结构：
 
 ```json
-{"error": {"code": "UNAUTHENTICATED", "message": "SDK request could not be completed"}}
+{
+  "error": {
+    "code": "UNAUTHENTICATED",
+    "message": "SDK request could not be completed"
+  }
+}
 ```
 
-消息不包含上游正文、堆栈或凭据。状态码不在该范围时对外为 502，机器码仍是原码。非法 JSON 或参数是 400 `INVALID_REQUEST`。未分类异常是 503 `UPSTREAM_UNAVAILABLE`。Shiro 或 Spring Security 的认证失败映射为 401 `UNAUTHENTICATED`，授权失败映射为 403 `PERMISSION_DENIED`。
-
-入口过滤器在请求尚未进入已认证 MVC 时，可能只返回 `{"error":{"code":"..."}}`。常见机器码：
-
-| 状态 | 机器码 | 何时出现 |
+| HTTP 状态码 | 错误码（`error.code`） | 常见原因 |
 | --- | --- | --- |
-| 401 | `UNAUTHENTICATED` | 没有可映射的登录，或查询串携带凭据 |
-| 403 | `PERMISSION_DENIED` | 应用超出后台固定范围，或原框架拒绝功能权限 |
-| 403 | `ORIGIN_REJECTED` | Origin 不在允许列表，也不是本站 |
-| 403 | `CSRF_REQUIRED` | Cookie 写请求的 CSRF token 不一致；没有 Spring Security CSRF 时，又缺少同源 Origin 或 `X-Requested-With` |
-| 400 | `INVALID_REQUEST` | 字段、类型或协议版本不被接受 |
-| 412 | `REVISION_MISMATCH` | 跟进修订号缺失或不是合法整数 |
-| 429 | `QUOTA_EXCEEDED` | 并发事件订阅达到 `sparktide.chat` 的 `maxStreams` |
-| 503 | `UPSTREAM_UNAVAILABLE` | 控制器已关闭、流执行器不可用，或未分类内部错误 |
+| `400` | `INVALID_REQUEST` | JSON 格式错误、字段缺失、参数超范围或 `protocolVersion` 非法 |
+| `401` | `UNAUTHENTICATED` | 用户未登录、登录态失效，或把令牌拼在了 URL 查询参数里 |
+| `403` | `PERMISSION_DENIED` | 传入了不匹配的 `appId`，或原权限框架拒绝了当前用户的操作 |
+| `403` | `ORIGIN_REJECTED` | 跨域请求的 `Origin` 不在后端允许白名单内 |
+| `403` | `CSRF_REQUIRED` | Cookie 写请求缺少有效的 CSRF 校验头或同源校验头 |
+| `412` | `REVISION_MISMATCH` | 并发修改排队追问时 `revision` / `If-Match` 过期或格式非法 |
+| `429` | `QUOTA_EXCEEDED` | 活跃流式连接数达到上限，或触发了应用配额限制 |
+| `503` | `UPSTREAM_UNAVAILABLE` | 后端网关已关闭、流线程池不可用或下游服务暂时不可达 |
 
-前端 SDK 把合法的机器码放进 `SparkTideError.code`，并保留 `status`。本地失败使用状态 0，例如 `CLIENT_RESET`、`CLIENT_DISPOSED`、`CLIENT_AUTH_INVALID`。`retryable` 即使为真，SDK 也不自动重发写请求。自建客户端同样只在调用方明确要求时，用原幂等键恢复同一次意图。
+> **重试提醒**：即使响应中包含 `retryable: true`，也**不要**对发消息、提交审批、调用写操作工具等写请求做静默自动重试；必须先查询原任务状态，确认未执行后再由用户决定是否重试。
 
-## 与平台 HTTP 的边界
-
-`PlatformClient` 使用后台持有的应用凭据访问平台，适合注册、发布和运维，不嵌入页面。业务聊天的用户身份通过上一节的登录转发。页面如果需要平台上的会话或运行，走 `/api/ai` 下的对应路径，由后台换成用户委托后再请求平台。
-
-直接拼接平台管理 URL、或把 `sparktide.platform.credential` 发到浏览器，都不在本接入路径里。运维接口见 [部署运维](../部署运维/README.md)。
+更多错误码与排障方式见 [公共错误码](../参考资料/公共错误码.md) 与 [错误与常见问题](../参考资料/错误与常见问题.md)。
