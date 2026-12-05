@@ -427,19 +427,22 @@ async function main() {
   }
 
   await mkdir(publicRoot, { recursive: true })
-  await mkdir(mcpDataDir, { recursive: true })
+
 
   await writeFile(path.join(publicRoot, 'llms.txt'), llmsLines.join('\n') + '\n', 'utf8')
   await writeFile(path.join(publicRoot, 'llms-full.txt'), fullParts.join('\n') + '\n', 'utf8')
 
   const indexJsonText = JSON.stringify(mcpIndex)
   await writeFile(path.join(publicRoot, 'mcp-index.json'), indexJsonText, 'utf8')
-  await writeFile(path.join(mcpDataDir, 'mcp-index.json'), indexJsonText, 'utf8')
+  if (process.argv.includes('--bundle-mcp')) {
+    await mkdir(mcpDataDir, { recursive: true })
+    await writeFile(path.join(mcpDataDir, 'mcp-index.json'), indexJsonText, 'utf8')
+  }
 
   console.log(`AI 产物生成完成（版本 ${currentVersion}）：`)
   console.log(`- docs/public/llms.txt (${llmsLines.length} 行)`)
   console.log(`- docs/public/llms-full.txt (${(fullParts.join('\n').length / 1024).toFixed(1)} KB)`)
-  console.log(`- docs/public/mcp-index.json & packages/sparktide-docs-mcp/data/mcp-index.json (${(indexJsonText.length / 1024).toFixed(1)} KB)`)
+  console.log(`- docs/public/mcp-index.json (${(indexJsonText.length / 1024).toFixed(1)} KB)`)
   console.log(`- 收录：${docs.length} 篇文档，${endpoints.length} 个 HTTP 接口，${events.length} 种事件，${errors.length} 个错误码`)
 }
 

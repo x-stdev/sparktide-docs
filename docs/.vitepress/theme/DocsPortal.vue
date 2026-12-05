@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { withBase, useData } from 'vitepress'
+import versions from '../versions.json'
 defineProps<{ section: 'start' | 'journey' | 'stack' | 'capabilities' | 'reference' }>()
 const { frontmatter } = useData()
-const url = (path: string) => withBase('/' + (frontmatter.value.productVersion || '0.2.0') + path + '.html')
+const url = (path: string) => withBase('/' + (frontmatter.value.productVersion || versions.current) + path + '.html')
 const icons = {
   compass: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm4 5-2.5 5.5L8 16l2.5-5.5L16 8Z',
   connect: 'M8 7H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3m8-10h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3M7 12h10m-3-3 3 3-3 3',

@@ -33,6 +33,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Generate API reference from bundled contract
         run: npm run docs:api
+      - name: Package versioned examples
+        run: npm run docs:examples
       - name: Package versioned Agent Skills
         run: npm run docs:skills
       - name: Generate AI artifacts (llms.txt and MCP index)

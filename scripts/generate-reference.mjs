@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { explainStatus, operationAnchor, operationErrors, publicErrorMarkdown, unavailable } from './reference-errors.mjs'
@@ -93,6 +94,16 @@ const warning = '\n::: warning 接口开放范围说明\n本页基于当前版�
 
 const pointerName = ref => ref.split('/').pop().replaceAll('~1', '/').replaceAll('~0', '~')
 
+const externalDocs = new Map()
+function loadExternalDoc(relPath) {
+  const clean = relPath.replace(/^\.\//, '')
+  if (!externalDocs.has(clean)) {
+    const filePath = path.resolve('docs/public', '版本', version, clean)
+    externalDocs.set(clean, JSON.parse(readFileSync(filePath, 'utf8')))
+  }
+  return externalDocs.get(clean)
+}
+
 function resolveRef(value, document) {
   if (!value?.$ref) return { schema: value || {}, refName: undefined, doc: document }
   if (value.$ref.startsWith('#/')) {
@@ -103,6 +114,16 @@ function resolveRef(value, document) {
     const name = pointerName(value.$ref)
     const target = contract.components?.schemas?.[name] || {}
     return { schema: target, refName: name, doc: contract }
+  }
+  if (value.$ref.startsWith('./') && value.$ref.includes('.json')) {
+    const [relFile, fragment] = value.$ref.split('#')
+    const extDoc = loadExternalDoc(relFile)
+    if (fragment && fragment.startsWith('/')) {
+      const target = fragment.slice(1).split('/').reduce((item, key) => item?.[key.replaceAll('~1', '/').replaceAll('~0', '~')], extDoc)
+      return { schema: target || {}, refName: pointerName('#' + fragment), doc: extDoc }
+    }
+    const baseName = path.basename(relFile, '.json')
+    return { schema: extDoc, refName: extDoc.title || baseName, doc: extDoc }
   }
   throw new Error('不支持的外部引用：' + value.$ref)
 }
@@ -665,7 +686,7 @@ await writeFile(
 )
 written.push(readme)
 
-if (version === '0.2.0') {
+{
   const errorPage = path.resolve('docs', version, '参考资料/公共错误码.md')
   await writeFile(errorPage, meta('公共错误码') + publicErrorMarkdown() + domainErrorMarkdown())
   written.push(errorPage)
@@ -685,7 +706,7 @@ for (const file of written) {
 console.log(`已生成 ${version}：${count} 个平台操作、${businessCount} 个业务网关操作、${Object.keys(contract.components.schemas).length} 个平台数据结构`)
 
 function domainErrorMarkdown() {
-  let text = '\n## 领域错误码索引 {#领域错误码索引}\n\n以下按业务领域说明 0.2.0 中的错误码。状态列表示错误对象定义的 HTTP 状态，部分执行期错误也会直接记录在任务或流式事件中。对结果未确认的写操作请先核对原记录，不要自动重试。\n'
+  let text = `\n## 领域错误码索引 {#领域错误码索引}\n\n以下按业务领域说明 ${version} 中的错误码。状态列表示错误对象定义的 HTTP 状态，部分执行期错误也会直接记录在任务或流式事件中。对结果未确认的写操作请先核对原记录，不要自动重试。\n`
   const categories = [...new Set(Object.values(domainErrors).map(item => item.category))]
   for (const category of categories) {
     text += `\n### ${esc(category)}\n\n| error.code | 状态 | 含义与触发条件 | 处理方式 |\n| --- | --- | --- | --- |\n`
