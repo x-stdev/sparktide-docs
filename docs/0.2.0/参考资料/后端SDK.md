@@ -1,7 +1,7 @@
 ---
 title: 后端 SDK
 productVersion: "0.2.0"
-updated: "2026-12-04"
+updated: "2026-12-07"
 ---
 
 # 后端 SDK
@@ -184,7 +184,7 @@ class EquipmentTools {
 | `sparktide.http.path` | `/api/ai` | 暴露给业务前端的聊天接口路径前缀 |
 | `sparktide.deployment.mode` | `PRODUCTION` | `DEVELOPMENT`（启动自动同步声明）或 `PRODUCTION`（启动仅校验已发布版本，不私自发布） |
 | `sparktide.deployment.version` | `1.0.0` | 代码声明版本号；修改助手/工具定义发版时递增 |
-| `sparktide.callbacks.url` | 无 | 启澜平台回调你业务服务的根地址（含工具或知识回调时必填） |
+| `sparktide.callbacks.url` | 无 | 启澜平台回调你业务服务的根地址；SDK 在它后面拼出权限、上下文与各能力的回调路径，含工具、知识、权限或上下文回调时必填 |
 | `sparktide.callbacks.credential` | 无 | 回调鉴权密钥 |
 | `sparktide.callbacks.secret-reference` | 无 | 平台侧登记的回调密钥引用名 |
 | `sparktide.callbacks.ledger-directory` | 无 | 回调防重放本地账本目录（含写操作工具时必填） |
@@ -196,6 +196,8 @@ class EquipmentTools {
 | `sparktide.chat.security.allowed-origins` | 空 | 跨域前端白名单（填写完整 Origin，不支持通配符） |
 | `sparktide.authentication.headers` | 7 个常用头 | 需要转发给下游回调的认证头白名单（默认含 `Authorization`、`Cookie`、`token` 等） |
 | `sparktide.authentication.ttl-seconds` | `600` | 短期回调认证凭据有效期秒数（范围 `1 ~ 3600`） |
+
+> **`sparktide.callbacks.url` 与 `SPARKTIDE_PUBLIC_BASE_URL`**：示例配置里的 `${SPARKTIDE_PUBLIC_BASE_URL:...}` 只是给你的 `callbacks.url` 取的环境变量占位名，**不是平台环境变量**，平台不读取它。这个值会拼出 `/permission`、`/context` 和各能力回调的路径，必须是平台所在网络可达的地址（跨机或容器部署不能写 `127.0.0.1`）。需要回调却缺失时启动失败，原文是 `Callback URL required`；注解式 Agent 另见 `Public callback base URL is required for annotated agents`。配置与排查细节见 [后端接入 · 回调根地址](../开发接入/后端接入.md#callback-base-url)。
 
 ---
 

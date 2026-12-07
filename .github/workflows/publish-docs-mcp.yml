@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Generate fresh MCP offline index
-        run: npm run docs:ai
+        run: npm run docs:ai -- --bundle-mcp
       - name: Publish @sparktide/docs-mcp
         working-directory: packages/sparktide-docs-mcp
         env:

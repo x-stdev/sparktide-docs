@@ -23,7 +23,7 @@ const waiting = computed(() => elapsed.value >= 350 && elapsed.value < 950)
 const answering = computed(() => elapsed.value >= 950)
 const demoBody = ref<HTMLElement>()
 const responseParts = {
-  knowledge: ['Docker 单镜像部署需要准备以下三项：', 'Docker（linux/amd64）', '拉取 ghcr.io/x-stdev/sparktide-platform:0.2.0 单镜像。', '持久化数据卷', '内置 PostgreSQL 17（也可外接独立 PG 17）。', '单个启澜实例', '同一数据库只运行一个主实例，默认端口 9296。', '需要文档解析时直接换用 :0.2.0-parser 镜像。Redis 不是当前必需服务。'],
+  knowledge: ['Docker 单镜像部署需要准备以下三项：', 'Docker（linux/amd64）', `拉取 ghcr.io/x-stdev/sparktide-platform:${versions.current} 单镜像。`, '持久化数据卷', '内置 PostgreSQL 17（也可外接独立 PG 17）。', '单个启澜实例', '同一数据库只运行一个主实例，默认端口 9296。', `需要文档解析时直接换用 :${versions.current}-parser 镜像。Redis 不是当前必需服务。`],
   query: ['已找到 3 项未完成的接入事项，其中 1 项为高优先级。以下是查询结果：'],
   approval: ['已整理这次变更。请核对任务与截止时间，确认后再执行。']
 }
