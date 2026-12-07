@@ -1,6 +1,6 @@
 # 启澜文档网站
 
-当前维护 **0.2.1** 文档。网站按「快速开始、开发接入、能力指南、控制台操作、部署运维、参考资料」组织；平台、SDK 和配套组件统一使用产品版本，公共协议号、业务资源号和第三方版本独立维护。
+当前维护 **0.2.2** 文档。网站按「快速开始、开发接入、能力指南、控制台操作、部署运维、参考资料」组织；平台、SDK 和配套组件统一使用产品版本，公共协议号、业务资源号和第三方版本独立维护。
 
 ## 目录与维护职责
 
@@ -8,15 +8,15 @@
 | --- | --- | --- |
 | `docs/README.md` | 全站入口 | 维护当前文档入口 |
 | `docs/版本/README.md` | 版本目录 | 说明可阅读版本与发行状态 |
-| `docs/0.2.1/` | 当前版本六个栏目 | 按平台与 SDK 实际实现维护 |
-| `docs/public/版本/0.2.1/` | 对应版本机器合同 | 与平台 `contracts/` 字节一致 |
+| `docs/0.2.2/` | 当前版本六个栏目 | 按平台与 SDK 实际实现维护 |
+| `docs/public/版本/0.2.2/` | 对应版本机器合同 | 与平台 `contracts/` 字节一致 |
 | `docs/.vitepress/versions.json` | 版本注册与组件映射 | 新增版本时登记 |
-| `skills/0.2.1/` | 开发 Agent Skills 与版本参考映射 | 修改 SKILL.md，引用页从本套文档生成 |
-| `examples/0.2.1/` | 面向使用者的独立示例应用 | 仅引用 SDK 制品，不包含平台或 SDK 实现 |
+| `skills/0.2.2/` | 开发 Agent Skills 与版本参考映射 | 修改 SKILL.md，引用页从本套文档生成 |
+| `examples/0.2.2/` | 面向使用者的独立示例应用 | 仅引用 SDK 制品，不包含平台或 SDK 实现 |
 | `归档/旧站/` | 本次整理前的旧文档、下载和样例 | 只保存，不进入构建和搜索 |
 | `.work/` | 本地核对、构建、验收记录 | 不提交，不作为公开文档 |
 
-维护人：启澜维护者。更新日期：2026-12-05。每个领域有 README，介绍阅读顺序与边界。源证据写在页面 frontmatter；教程讲操作，能力指南讲用法，参考页讲字段，控制台手册讲实际页面。
+维护人：启澜维护者。更新日期：2026-12-07。每个领域有 README，介绍阅读顺序与边界。源证据写在页面 frontmatter；教程讲操作，能力指南讲用法，参考页讲字段，控制台手册讲实际页面。
 
 ## 本地验证与预览
 
@@ -40,7 +40,7 @@ mise exec node@24.22.1 npm@10.9.4 -- npm run docs:preview -- --host 127.0.0.1 --
 
 ## 同步机器合同
 
-权威来源为平台仓库 `contracts/` 中的 `openapi.json`、`business-chat.openapi.json`、`agent-event.schema.json`、`knowledge-callback.schema.json`、`remote-model.schema.json`。复制到当前版本的静态目录，再执行 `npm run docs:api`；也可 `npm run docs:api -- 0.2.1` 指定已登记版本。
+权威来源为平台仓库 `contracts/` 中的 `openapi.json`、`business-chat.openapi.json`、`agent-event.schema.json`、`knowledge-callback.schema.json`、`remote-model.schema.json`。复制到当前版本的静态目录，再执行 `npm run docs:api`；也可 `npm run docs:api -- 0.2.2` 指定已登记版本。
 
 HTTP接口目录由生成脚本维护，不手改生成页。中文字段说明维护在 `scripts/reference-fields.mjs`；入口错误说明维护在 `scripts/reference-errors.mjs`；领域错误说明和状态快照分别维护在 `scripts/reference-domain-errors.json` 与 `scripts/reference-domain-statuses.json`，应对照对应版本实现更新。机器合同包含预留操作，能力边界必须核对服务装配，并在生成页标明未开放接口；不能把合同完整性当运行可用性。
 
@@ -64,7 +64,7 @@ Java / Kotlin 业务代码使用同一个 `code-group`，标签固定为 `Java`�
 4. 更新站点首页的当前版本说明，生成新版本参考，运行两种 base 的构建与检查。
 5. 审核实际能力、获取方式、版本差异与搜索结果，再由用户决定是否发布。
 
-本站同时构建 0.2.1 与 0.2.0。导航和本地搜索按访问的版本分区，首页使用 current。历史目录与对应下载保留原发布内容，旧站归档单独保存。
+本站同时构建 0.2.2、0.2.1 与 0.2.0。导航和本地搜索按访问的版本分区，首页使用 current。历史目录与对应下载保留原发布内容，旧站归档单独保存。
 
 ## 发布边界
 

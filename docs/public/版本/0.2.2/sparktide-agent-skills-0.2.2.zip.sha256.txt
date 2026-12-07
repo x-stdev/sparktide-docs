@@ -1,0 +1,1 @@
+42b0052b98910908f0dd8b31cfd077d439576619b2e240ef1569697d196ddc8b  sparktide-agent-skills-0.2.2.zip

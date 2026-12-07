@@ -1,10 +1,10 @@
 {
   "name": "@sparktide/docs-mcp",
-  "version": "0.2.0",
-  "description": "SparkTide (启澜) 0.2.0 官方文档 MCP Server (stdio) 与开发者 CLI，内置离线索引，零第三方依赖。",
+  "version": "0.2.2",
+  "description": "SparkTide (启澜) 0.2.2 官方文档 MCP Server (stdio) 与开发者 CLI，内置离线索引，零第三方依赖。",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://x-stdev.github.io/sparktide-docs/",
+  "homepage": "https://sparktide.stdev.fun/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/x-stdev/sparktide-docs.git",

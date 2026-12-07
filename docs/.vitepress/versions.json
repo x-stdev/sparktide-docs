@@ -1,6 +1,17 @@
 {
-  "current": "0.2.1",
+  "current": "0.2.2",
   "versions": [
+    {
+      "id": "0.2.2",
+      "label": "0.2.2",
+      "updated": "2026-12-07",
+      "status": "released",
+      "components": {
+        "platform": "0.2.2",
+        "backendSdkDefault": "0.2.2",
+        "frontendSdk": "0.2.2"
+      }
+    },
     {
       "id": "0.2.1",
       "label": "0.2.1",
