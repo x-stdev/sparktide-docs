@@ -1,9 +1,9 @@
 # @sparktide/docs-mcp
 
-启澜（SparkTide）**0.2.0** 官方文档 **MCP Server（stdio）** 与 **开发者 CLI**。
+启澜（SparkTide）**0.2.2** 官方文档 **MCP Server（stdio）** 与 **开发者 CLI**。
 
 - **零第三方运行时依赖**：基于 Node.js 18+ 原生模块实现，`npx` 秒级启动。
-- **开箱离线可用**：内置 0.2.0 完整结构化索引（60 篇文档、181 个 HTTP 接口、20 种 SSE 事件、272 个公共错误码），国内网络及企业内网环境均可稳定运行。
+- **开箱离线可用**：内置 0.2.2 完整结构化索引，可查询文档、HTTP 接口、SSE 事件与公共错误码，国内网络及企业内网环境均可稳定运行。
 - **一包两用**：无参数启动即进入 MCP stdio 模式；传入子命令即作为命令行检索与项目诊断工具。
 
 ## 1. 作为 MCP Server 接入 AI 编程助手
@@ -46,7 +46,7 @@ args = ["-y", "@sparktide/docs-mcp"]
 | `search_docs` | 全文检索文档、HTTP 接口、事件与错误码 |
 | `get_doc` | 按路径或标题读取指定文档的完整纯文本 Markdown |
 | `get_api_endpoint` | 查询 HTTP 接口详情（路径、参数、展开后的请求体与响应字段树） |
-| `get_event_schema` | 查询 20 种 SSE 事件的 `data` 字段结构与示例 JSON |
+| `get_event_schema` | 查询 SSE 事件的 `data` 字段结构与示例 JSON |
 | `lookup_error_code` | 查询公共错误码的 HTTP 状态、分类、含义与处置红线 |
 
 ## 2. 作为 CLI 使用（适合终端查文档与 Agent 自检）
@@ -61,7 +61,7 @@ npx @sparktide/docs-mcp doc 后端接入
 # 查询 HTTP 接口
 npx @sparktide/docs-mcp api "/runs/{id}/confirm"
 
-# 查询 SSE 事件结构（不传参数则列出全部 20 种事件）
+# 查询 SSE 事件结构（不传参数则列出全部事件）
 npx @sparktide/docs-mcp event tool.completed
 
 # 查询错误码

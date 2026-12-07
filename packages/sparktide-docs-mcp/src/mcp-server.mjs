@@ -13,13 +13,13 @@ import {
 
 const SERVER_INFO = {
   name: '@sparktide/docs-mcp',
-  version: '0.2.0'
+  version: '0.2.2'
 }
 
 const TOOLS = [
   {
     name: 'search_docs',
-    description: '在启澜（SparkTide 0.2.0）官方文档、HTTP 接口、SSE 事件和公共错误码中按关键词检索，返回排序后的摘要与路径。',
+    description: '在启澜（SparkTide 0.2.2）官方文档、HTTP 接口、SSE 事件和公共错误码中按关键词检索，返回排序后的摘要与路径。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -36,7 +36,7 @@ const TOOLS = [
   },
   {
     name: 'get_doc',
-    description: '按文档路径或中文标题读取启澜 0.2.0 指定页面的完整纯文本 Markdown（已展开接口与事件字段树）。',
+    description: '按文档路径或中文标题读取启澜 0.2.2 指定页面的完整纯文本 Markdown（已展开接口与事件字段树）。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -47,7 +47,7 @@ const TOOLS = [
   },
   {
     name: 'get_api_endpoint',
-    description: '查询启澜 0.2.0 的 HTTP 接口详情（路径、方法、请求参数、展开后的请求体和响应字段树及示例 JSON）。',
+    description: '查询启澜 0.2.2 的 HTTP 接口详情（路径、方法、请求参数、展开后的请求体和响应字段树及示例 JSON）。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -59,7 +59,7 @@ const TOOLS = [
   },
   {
     name: 'get_event_schema',
-    description: '查询启澜 0.2.0 的 SSE 事件协议字段结构与示例 JSON；不传 eventType 时返回全部 20 种事件列表。',
+    description: '查询启澜 0.2.2 的 SSE 事件协议字段结构与示例 JSON；不传 eventType 时返回全部事件列表。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -69,7 +69,7 @@ const TOOLS = [
   },
   {
     name: 'lookup_error_code',
-    description: '按错误码、HTTP 状态码或关键词查询启澜 0.2.0 公共错误码的含义与处置红线。',
+    description: '按错误码、HTTP 状态码或关键词查询启澜 0.2.2 公共错误码的含义与处置红线。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -126,7 +126,7 @@ async function handleToolCall(name, args = {}) {
     case 'get_event_schema': {
       if (!args.eventType?.trim()) {
         const list = index.events.map(e => `- \`${e.event}\`：${(e.nodes || []).map(n => n.name).join(', ')}`).join('\n')
-        return textResult(`启澜 0.2.0 全部 ${index.events.length} 种 SSE 事件：\n\n${list}`)
+        return textResult(`启澜 0.2.2 全部 ${index.events.length} 种 SSE 事件：\n\n${list}`)
       }
       const ev = findEvent(index, args.eventType)
       if (!ev) {

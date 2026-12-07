@@ -1,0 +1,3765 @@
+{
+  "__commonErrors": [
+    {
+      "status": "400",
+      "label": "参数错误",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "401",
+      "label": "未认证",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "403",
+      "label": "无权限",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "404",
+      "label": "不存在",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "409",
+      "label": "状态冲突",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "412",
+      "label": "版本冲突",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "413",
+      "label": "正文过大",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "415",
+      "label": "类型不支持",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "429",
+      "label": "限流/超额",
+      "tone": "warn",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    },
+    {
+      "status": "503",
+      "label": "服务不可用",
+      "tone": "error",
+      "description": "",
+      "schemas": [
+        {
+          "contentType": "application/json",
+          "summaryType": "object",
+          "nodes": [
+            {
+              "name": "error",
+              "type": "object",
+              "required": true,
+              "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+              "children": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "traceId",
+                  "type": "string",
+                  "required": true,
+                  "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "retryable",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                },
+                {
+                  "name": "details",
+                  "type": "object",
+                  "required": true,
+                  "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                }
+              ]
+            }
+          ],
+          "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "post-v1-apps": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "CreateApplication",
+        "nodes": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "平台管理员创建应用时指定的应用标识，之后出现在路径 {app}。它不是访问权限。"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "应用的显示名称，可以省略。省略不等于没有应用标识。"
+          }
+        ],
+        "example": "{\n  \"id\": \"string\",\n  \"name\": \"string\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Application",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": true,
+                "description": "应用、工具函数或知识评估的名称：应用用于识别，工具调用中是函数名，评估中是该次评估的名称。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"DRAFT\"、\"ACTIVE\"、\"SUSPENDED\"、\"ARCHIVED\"。",
+                "constraints": [
+                  "可选值: \"DRAFT\" / \"ACTIVE\" / \"SUSPENDED\" / \"ARCHIVED\""
+                ]
+              },
+              {
+                "name": "defaultAgent",
+                "type": "Ref | null",
+                "required": true,
+                "description": "应用及其发布请求、计划和记录上的默认智能体引用。它声明缺省入口指向哪个智能体，不构成调用授权。 在所属结构适用时为必填项。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "statusReason",
+                "type": "string",
+                "required": false,
+                "description": "应用当前 status 的原因说明，解释为何处于该状态，不是状态枚举本身。 最多字符数512。",
+                "constraints": [
+                  "长度: 0..512"
+                ]
+              },
+              {
+                "name": "permissionProvider",
+                "type": "object",
+                "required": false,
+                "refName": "BusinessProvider",
+                "description": "应用配置的业务权限 Provider 引用，指向 BusinessProvider；业务权限由其决策，应用标识本身不是授权依据。 具体结构见引用#/components/schemas/BusinessProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "contextProvider",
+                "type": "object",
+                "required": false,
+                "refName": "ContextProvider",
+                "description": "应用或更新应用请求中的上下文提供方引用，标明上下文由哪个提供方给出。 具体结构见引用#/components/schemas/ContextProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  },
+                  {
+                    "name": "schema",
+                    "type": "BusinessContextSchema",
+                    "required": false,
+                    "description": "上下文 Provider 上声明的业务上下文结构，引用 BusinessContextSchema，说明该来源可提供哪些上下文字段，本身不是身份或授权。 具体结构见引用#/components/schemas/BusinessContextSchema。"
+                  }
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "evaluationGate",
+                "type": "object",
+                "required": false,
+                "refName": "EvaluationGate",
+                "description": "评测门禁。应用和更新应用请求中是 EvaluationGate 配置，发布计划中是 EvaluationGateReport；它表达门禁设置或报告，不表示发布已经通过。 具体结构见引用#/components/schemas/EvaluationGate。",
+                "children": [
+                  {
+                    "name": "enabled",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "datasetId",
+                    "type": "string",
+                    "required": true,
+                    "description": "评测运行启动、评测运行、评测门禁或门禁报告所使用的数据集标识。 在所属结构适用时为必填项；最多字符数64。",
+                    "constraints": [
+                      "长度: 0..64"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"name\": \"string\",\n  \"revision\": 0,\n  \"status\": \"DRAFT\",\n  \"defaultAgent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"statusReason\": \"string\",\n  \"permissionProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000\n  },\n  \"contextProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000,\n    \"schema\": {}\n  },\n  \"securityEpoch\": 0,\n  \"evaluationGate\": {\n    \"enabled\": true,\n    \"datasetId\": \"string\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "403",
+        "label": "无权限",
+        "tone": "warn",
+        "description": "身份已经识别，但角色、应用范围或资源所有权不允许。不要改 appId 或 context 绕过。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PERMISSION_DENIED",
+            "trigger": "server.ts 要求 principal.role 为 PLATFORM_ADMIN，否则拒绝创建应用。",
+            "handling": "使用平台管理员凭据。应用管理员不能调用该入口。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-apps": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "summaryType": "array<Application>",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": true,
+                "description": "应用、工具函数或知识评估的名称：应用用于识别，工具调用中是函数名，评估中是该次评估的名称。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"DRAFT\"、\"ACTIVE\"、\"SUSPENDED\"、\"ARCHIVED\"。",
+                "constraints": [
+                  "可选值: \"DRAFT\" / \"ACTIVE\" / \"SUSPENDED\" / \"ARCHIVED\""
+                ]
+              },
+              {
+                "name": "defaultAgent",
+                "type": "Ref | null",
+                "required": true,
+                "description": "应用及其发布请求、计划和记录上的默认智能体引用。它声明缺省入口指向哪个智能体，不构成调用授权。 在所属结构适用时为必填项。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "statusReason",
+                "type": "string",
+                "required": false,
+                "description": "应用当前 status 的原因说明，解释为何处于该状态，不是状态枚举本身。 最多字符数512。",
+                "constraints": [
+                  "长度: 0..512"
+                ]
+              },
+              {
+                "name": "permissionProvider",
+                "type": "object",
+                "required": false,
+                "refName": "BusinessProvider",
+                "description": "应用配置的业务权限 Provider 引用，指向 BusinessProvider；业务权限由其决策，应用标识本身不是授权依据。 具体结构见引用#/components/schemas/BusinessProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "contextProvider",
+                "type": "object",
+                "required": false,
+                "refName": "ContextProvider",
+                "description": "应用或更新应用请求中的上下文提供方引用，标明上下文由哪个提供方给出。 具体结构见引用#/components/schemas/ContextProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  },
+                  {
+                    "name": "schema",
+                    "type": "BusinessContextSchema",
+                    "required": false,
+                    "description": "上下文 Provider 上声明的业务上下文结构，引用 BusinessContextSchema，说明该来源可提供哪些上下文字段，本身不是身份或授权。 具体结构见引用#/components/schemas/BusinessContextSchema。"
+                  }
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "evaluationGate",
+                "type": "object",
+                "required": false,
+                "refName": "EvaluationGate",
+                "description": "评测门禁。应用和更新应用请求中是 EvaluationGate 配置，发布计划中是 EvaluationGateReport；它表达门禁设置或报告，不表示发布已经通过。 具体结构见引用#/components/schemas/EvaluationGate。",
+                "children": [
+                  {
+                    "name": "enabled",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "datasetId",
+                    "type": "string",
+                    "required": true,
+                    "description": "评测运行启动、评测运行、评测门禁或门禁报告所使用的数据集标识。 在所属结构适用时为必填项；最多字符数64。",
+                    "constraints": [
+                      "长度: 0..64"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "[\n  {\n    \"id\": \"string\",\n    \"name\": \"string\",\n    \"revision\": 0,\n    \"status\": \"DRAFT\",\n    \"defaultAgent\": {\n      \"id\": \"string\",\n      \"version\": \"string\"\n    },\n    \"statusReason\": \"string\",\n    \"permissionProvider\": {\n      \"endpoint\": \"string\",\n      \"secretRef\": \"string\",\n      \"timeoutMs\": 2000\n    },\n    \"contextProvider\": {\n      \"endpoint\": \"string\",\n      \"secretRef\": \"string\",\n      \"timeoutMs\": 2000,\n      \"schema\": {}\n    },\n    \"securityEpoch\": 0,\n    \"evaluationGate\": {\n      \"enabled\": true,\n      \"datasetId\": \"string\"\n    }\n  }\n]"
+          }
+        ]
+      },
+      {
+        "status": "401",
+        "label": "未认证",
+        "tone": "warn",
+        "description": "没有可用身份。平台入口对缺少 Bearer、非法令牌、过期或已吊销凭据使用 UNAUTHENTICATED。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "UNAUTHENTICATED",
+            "trigger": "这些读取发生在认证之后，没有额外的适配层错误码。缺少或无效 Bearer 仍由 access.ts 返回该码。",
+            "handling": "见公共错误码的入口表。刷新登录凭据后重试读取。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-apps-app": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Application",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": true,
+                "description": "应用、工具函数或知识评估的名称：应用用于识别，工具调用中是函数名，评估中是该次评估的名称。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"DRAFT\"、\"ACTIVE\"、\"SUSPENDED\"、\"ARCHIVED\"。",
+                "constraints": [
+                  "可选值: \"DRAFT\" / \"ACTIVE\" / \"SUSPENDED\" / \"ARCHIVED\""
+                ]
+              },
+              {
+                "name": "defaultAgent",
+                "type": "Ref | null",
+                "required": true,
+                "description": "应用及其发布请求、计划和记录上的默认智能体引用。它声明缺省入口指向哪个智能体，不构成调用授权。 在所属结构适用时为必填项。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "statusReason",
+                "type": "string",
+                "required": false,
+                "description": "应用当前 status 的原因说明，解释为何处于该状态，不是状态枚举本身。 最多字符数512。",
+                "constraints": [
+                  "长度: 0..512"
+                ]
+              },
+              {
+                "name": "permissionProvider",
+                "type": "object",
+                "required": false,
+                "refName": "BusinessProvider",
+                "description": "应用配置的业务权限 Provider 引用，指向 BusinessProvider；业务权限由其决策，应用标识本身不是授权依据。 具体结构见引用#/components/schemas/BusinessProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "contextProvider",
+                "type": "object",
+                "required": false,
+                "refName": "ContextProvider",
+                "description": "应用或更新应用请求中的上下文提供方引用，标明上下文由哪个提供方给出。 具体结构见引用#/components/schemas/ContextProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  },
+                  {
+                    "name": "schema",
+                    "type": "BusinessContextSchema",
+                    "required": false,
+                    "description": "上下文 Provider 上声明的业务上下文结构，引用 BusinessContextSchema，说明该来源可提供哪些上下文字段，本身不是身份或授权。 具体结构见引用#/components/schemas/BusinessContextSchema。"
+                  }
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "evaluationGate",
+                "type": "object",
+                "required": false,
+                "refName": "EvaluationGate",
+                "description": "评测门禁。应用和更新应用请求中是 EvaluationGate 配置，发布计划中是 EvaluationGateReport；它表达门禁设置或报告，不表示发布已经通过。 具体结构见引用#/components/schemas/EvaluationGate。",
+                "children": [
+                  {
+                    "name": "enabled",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "datasetId",
+                    "type": "string",
+                    "required": true,
+                    "description": "评测运行启动、评测运行、评测门禁或门禁报告所使用的数据集标识。 在所属结构适用时为必填项；最多字符数64。",
+                    "constraints": [
+                      "长度: 0..64"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"name\": \"string\",\n  \"revision\": 0,\n  \"status\": \"DRAFT\",\n  \"defaultAgent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"statusReason\": \"string\",\n  \"permissionProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000\n  },\n  \"contextProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000,\n    \"schema\": {}\n  },\n  \"securityEpoch\": 0,\n  \"evaluationGate\": {\n    \"enabled\": true,\n    \"datasetId\": \"string\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "401",
+        "label": "未认证",
+        "tone": "warn",
+        "description": "没有可用身份。平台入口对缺少 Bearer、非法令牌、过期或已吊销凭据使用 UNAUTHENTICATED。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "UNAUTHENTICATED",
+            "trigger": "这些读取发生在认证之后，没有额外的适配层错误码。缺少或无效 Bearer 仍由 access.ts 返回该码。",
+            "handling": "见公共错误码的入口表。刷新登录凭据后重试读取。"
+          }
+        ]
+      }
+    ]
+  },
+  "put-v1-apps-app": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "summaryType": "object",
+        "nodes": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "要改成的应用显示名称，长度 1 到 128。至少要改一个字段。",
+            "constraints": [
+              "长度: 1..128"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "description": "应用运行状态：DRAFT、ACTIVE、SUSPENDED 或 ARCHIVED。改变状态不会发布注册表版本。",
+            "constraints": [
+              "可选值: \"DRAFT\" / \"ACTIVE\" / \"SUSPENDED\" / \"ARCHIVED\""
+            ]
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": false,
+            "description": "这次修改应用的原因，最长 512。",
+            "constraints": [
+              "长度: 0..512"
+            ]
+          },
+          {
+            "name": "permissionProvider",
+            "type": "object",
+            "required": false,
+            "refName": "BusinessProvider",
+            "description": "应用使用的业务权限提供方。权限由其决策，应用标识本身不是授权。",
+            "children": [
+              {
+                "name": "endpoint",
+                "type": "string",
+                "required": false,
+                "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                "constraints": [
+                  "格式: uri"
+                ]
+              },
+              {
+                "name": "secretRef",
+                "type": "string",
+                "required": false,
+                "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                "constraints": [
+                  "长度: 1..∞"
+                ]
+              },
+              {
+                "name": "timeoutMs",
+                "type": "integer",
+                "required": false,
+                "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                "constraints": [
+                  "默认: 2000",
+                  "范围: 100..10000"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "contextProvider",
+            "type": "object",
+            "required": false,
+            "refName": "ContextProvider",
+            "description": "应用使用的上下文提供方。",
+            "children": [
+              {
+                "name": "endpoint",
+                "type": "string",
+                "required": false,
+                "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                "constraints": [
+                  "格式: uri"
+                ]
+              },
+              {
+                "name": "secretRef",
+                "type": "string",
+                "required": false,
+                "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                "constraints": [
+                  "长度: 1..∞"
+                ]
+              },
+              {
+                "name": "timeoutMs",
+                "type": "integer",
+                "required": false,
+                "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                "constraints": [
+                  "默认: 2000",
+                  "范围: 100..10000"
+                ]
+              },
+              {
+                "name": "schema",
+                "type": "BusinessContextSchema",
+                "required": false,
+                "description": "上下文 Provider 上声明的业务上下文结构，引用 BusinessContextSchema，说明该来源可提供哪些上下文字段，本身不是身份或授权。 具体结构见引用#/components/schemas/BusinessContextSchema。"
+              }
+            ]
+          },
+          {
+            "name": "evaluationGate",
+            "type": "object",
+            "required": false,
+            "refName": "EvaluationGate",
+            "description": "发布是否必须先通过评测门禁。",
+            "children": [
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "required": true,
+                "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "datasetId",
+                "type": "string",
+                "required": true,
+                "description": "评测运行启动、评测运行、评测门禁或门禁报告所使用的数据集标识。 在所属结构适用时为必填项；最多字符数64。",
+                "constraints": [
+                  "长度: 0..64"
+                ]
+              }
+            ]
+          }
+        ],
+        "example": "{\n  \"name\": \"string\",\n  \"status\": \"DRAFT\",\n  \"reason\": \"string\",\n  \"permissionProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000\n  },\n  \"contextProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000,\n    \"schema\": {}\n  },\n  \"evaluationGate\": {\n    \"enabled\": true,\n    \"datasetId\": \"string\"\n  }\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "更新后的应用，归档不物理删除数据",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Application",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": true,
+                "description": "应用、工具函数或知识评估的名称：应用用于识别，工具调用中是函数名，评估中是该次评估的名称。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"DRAFT\"、\"ACTIVE\"、\"SUSPENDED\"、\"ARCHIVED\"。",
+                "constraints": [
+                  "可选值: \"DRAFT\" / \"ACTIVE\" / \"SUSPENDED\" / \"ARCHIVED\""
+                ]
+              },
+              {
+                "name": "defaultAgent",
+                "type": "Ref | null",
+                "required": true,
+                "description": "应用及其发布请求、计划和记录上的默认智能体引用。它声明缺省入口指向哪个智能体，不构成调用授权。 在所属结构适用时为必填项。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "statusReason",
+                "type": "string",
+                "required": false,
+                "description": "应用当前 status 的原因说明，解释为何处于该状态，不是状态枚举本身。 最多字符数512。",
+                "constraints": [
+                  "长度: 0..512"
+                ]
+              },
+              {
+                "name": "permissionProvider",
+                "type": "object",
+                "required": false,
+                "refName": "BusinessProvider",
+                "description": "应用配置的业务权限 Provider 引用，指向 BusinessProvider；业务权限由其决策，应用标识本身不是授权依据。 具体结构见引用#/components/schemas/BusinessProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "contextProvider",
+                "type": "object",
+                "required": false,
+                "refName": "ContextProvider",
+                "description": "应用或更新应用请求中的上下文提供方引用，标明上下文由哪个提供方给出。 具体结构见引用#/components/schemas/ContextProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  },
+                  {
+                    "name": "schema",
+                    "type": "BusinessContextSchema",
+                    "required": false,
+                    "description": "上下文 Provider 上声明的业务上下文结构，引用 BusinessContextSchema，说明该来源可提供哪些上下文字段，本身不是身份或授权。 具体结构见引用#/components/schemas/BusinessContextSchema。"
+                  }
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "evaluationGate",
+                "type": "object",
+                "required": false,
+                "refName": "EvaluationGate",
+                "description": "评测门禁。应用和更新应用请求中是 EvaluationGate 配置，发布计划中是 EvaluationGateReport；它表达门禁设置或报告，不表示发布已经通过。 具体结构见引用#/components/schemas/EvaluationGate。",
+                "children": [
+                  {
+                    "name": "enabled",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "datasetId",
+                    "type": "string",
+                    "required": true,
+                    "description": "评测运行启动、评测运行、评测门禁或门禁报告所使用的数据集标识。 在所属结构适用时为必填项；最多字符数64。",
+                    "constraints": [
+                      "长度: 0..64"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"name\": \"string\",\n  \"revision\": 0,\n  \"status\": \"DRAFT\",\n  \"defaultAgent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"statusReason\": \"string\",\n  \"permissionProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000\n  },\n  \"contextProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000,\n    \"schema\": {}\n  },\n  \"securityEpoch\": 0,\n  \"evaluationGate\": {\n    \"enabled\": true,\n    \"datasetId\": \"string\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "412",
+        "label": "版本冲突",
+        "tone": "warn",
+        "description": "修订冲突",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "REVISION_MISMATCH",
+            "trigger": "registry.ts 更新应用时要求 If-Match 指向当前应用 revision，缺失或格式不符都使用该码。",
+            "handling": "先读取应用，再带修订提交名称或状态。"
+          }
+        ]
+      }
+    ]
+  },
+  "post-v1-apps-app-tokens": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "CreateToken",
+        "nodes": [
+          {
+            "name": "subjectId",
+            "type": "string",
+            "required": true,
+            "description": "新凭证所代表的业务主体。长度 1 到 128。",
+            "constraints": [
+              "长度: 1..128"
+            ]
+          },
+          {
+            "name": "tenantId",
+            "type": "string",
+            "required": false,
+            "description": "新凭证绑定的租户标识，最长 128。省略或 null 按空租户标识处理；空值不是所有租户的通配授权。需要按租户隔离时填写业务映射后的租户标识。",
+            "constraints": [
+              "长度: 0..128"
+            ]
+          },
+          {
+            "name": "role",
+            "type": "any",
+            "required": false,
+            "description": "新凭证的角色，只能是 USER 或 APP_ADMIN。省略时合同声明的缺省是 USER。",
+            "constraints": [
+              "可选值: \"USER\" / \"APP_ADMIN\"",
+              "默认: \"USER\""
+            ]
+          },
+          {
+            "name": "ttlSeconds",
+            "type": "integer",
+            "required": false,
+            "description": "凭证计划存活的秒数，范围 60 到 2592000。省略时合同声明的缺省是 86400 秒。",
+            "constraints": [
+              "范围: 60..2592000"
+            ]
+          }
+        ],
+        "example": "{\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"role\": \"USER\",\n  \"ttlSeconds\": 60\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Token",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": true,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": true,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": true,
+                "description": "角色。令牌和业务身份取 USER 或 APP_ADMIN，权限回调还可为 PLATFORM_ADMIN；消息和工具执行中是该侧角色。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "expiresAt",
+                "type": "integer | null",
+                "required": true,
+                "description": "绝对失效时间戳（Unix 毫秒）。长期有效的 APP_ADMIN 后端密钥返回 null；USER 凭证始终返回时间戳。吊销状态由 revoked 给出。",
+                "constraints": [
+                  "格式: int64"
+                ]
+              },
+              {
+                "name": "revoked",
+                "type": "boolean",
+                "required": true,
+                "description": "凭证已吊销时为 true。列表中的临时用户凭证也反映签发它的后端密钥是否已吊销。"
+              },
+              {
+                "name": "token",
+                "type": "string",
+                "required": false,
+                "description": "令牌明文仅在签发接口 POST tokens 成功时返回一次；后续查询只返回元数据，不得记录日志或转发给非预期接收者。"
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"appId\": \"string\",\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"role\": \"string\",\n  \"expiresAt\": 0,\n  \"revoked\": true,\n  \"token\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "403",
+        "label": "无权限",
+        "tone": "warn",
+        "description": "身份已经识别，但角色、应用范围或资源所有权不允许。不要改 appId 或 context 绕过。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PERMISSION_DENIED",
+            "trigger": "签发、列出和吊销应用凭证都要求 PLATFORM_ADMIN。",
+            "handling": "不要用应用管理员令牌管理系统凭证。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-apps-app-tokens": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "summaryType": "array<Token>",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": true,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": true,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": true,
+                "description": "角色。令牌和业务身份取 USER 或 APP_ADMIN，权限回调还可为 PLATFORM_ADMIN；消息和工具执行中是该侧角色。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "expiresAt",
+                "type": "integer | null",
+                "required": true,
+                "description": "绝对失效时间戳（Unix 毫秒）。长期有效的 APP_ADMIN 后端密钥返回 null；USER 凭证始终返回时间戳。吊销状态由 revoked 给出。",
+                "constraints": [
+                  "格式: int64"
+                ]
+              },
+              {
+                "name": "revoked",
+                "type": "boolean",
+                "required": true,
+                "description": "凭证已吊销时为 true。列表中的临时用户凭证也反映签发它的后端密钥是否已吊销。"
+              },
+              {
+                "name": "token",
+                "type": "string",
+                "required": false,
+                "description": "令牌明文仅在签发接口 POST tokens 成功时返回一次；后续查询只返回元数据，不得记录日志或转发给非预期接收者。"
+              }
+            ],
+            "example": "[\n  {\n    \"id\": \"string\",\n    \"appId\": \"string\",\n    \"subjectId\": \"string\",\n    \"tenantId\": \"string\",\n    \"role\": \"string\",\n    \"expiresAt\": 0,\n    \"revoked\": true,\n    \"token\": \"string\"\n  }\n]"
+          }
+        ]
+      },
+      {
+        "status": "403",
+        "label": "无权限",
+        "tone": "warn",
+        "description": "身份已经识别，但角色、应用范围或资源所有权不允许。不要改 appId 或 context 绕过。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PERMISSION_DENIED",
+            "trigger": "签发、列出和吊销应用凭证都要求 PLATFORM_ADMIN。",
+            "handling": "不要用应用管理员令牌管理系统凭证。"
+          }
+        ]
+      }
+    ]
+  },
+  "delete-v1-apps-app-tokens-tokenid": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Token",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": true,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": true,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": true,
+                "description": "角色。令牌和业务身份取 USER 或 APP_ADMIN，权限回调还可为 PLATFORM_ADMIN；消息和工具执行中是该侧角色。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "expiresAt",
+                "type": "integer | null",
+                "required": true,
+                "description": "绝对失效时间戳（Unix 毫秒）。长期有效的 APP_ADMIN 后端密钥返回 null；USER 凭证始终返回时间戳。吊销状态由 revoked 给出。",
+                "constraints": [
+                  "格式: int64"
+                ]
+              },
+              {
+                "name": "revoked",
+                "type": "boolean",
+                "required": true,
+                "description": "凭证已吊销时为 true。列表中的临时用户凭证也反映签发它的后端密钥是否已吊销。"
+              },
+              {
+                "name": "token",
+                "type": "string",
+                "required": false,
+                "description": "令牌明文仅在签发接口 POST tokens 成功时返回一次；后续查询只返回元数据，不得记录日志或转发给非预期接收者。"
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"appId\": \"string\",\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"role\": \"string\",\n  \"expiresAt\": 0,\n  \"revoked\": true,\n  \"token\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "403",
+        "label": "无权限",
+        "tone": "warn",
+        "description": "身份已经识别，但角色、应用范围或资源所有权不允许。不要改 appId 或 context 绕过。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PERMISSION_DENIED",
+            "trigger": "签发、列出和吊销应用凭证都要求 PLATFORM_ADMIN。",
+            "handling": "不要用应用管理员令牌管理系统凭证。"
+          }
+        ]
+      }
+    ]
+  },
+  "put-v1-apps-app-default-agent": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "DefaultAgent",
+        "nodes": [
+          {
+            "name": "agentId",
+            "type": "string",
+            "required": true,
+            "description": "要激活为应用默认入口的智能体标识，必须已经是不可变的已发布版本。"
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": true,
+            "description": "与 agentId 成对的精确版本。不能只写智能体标识。"
+          }
+        ],
+        "example": "{\n  \"agentId\": \"string\",\n  \"version\": \"string\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Application",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": true,
+                "description": "应用、工具函数或知识评估的名称：应用用于识别，工具调用中是函数名，评估中是该次评估的名称。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "status",
+                "type": "any",
+                "required": true,
+                "description": "当前资源或操作所处的状态，用于判断后续可执行动作；允许值及终态含义由所属结构定义。 在所属结构适用时为必填项；允许值：\"DRAFT\"、\"ACTIVE\"、\"SUSPENDED\"、\"ARCHIVED\"。",
+                "constraints": [
+                  "可选值: \"DRAFT\" / \"ACTIVE\" / \"SUSPENDED\" / \"ARCHIVED\""
+                ]
+              },
+              {
+                "name": "defaultAgent",
+                "type": "Ref | null",
+                "required": true,
+                "description": "应用及其发布请求、计划和记录上的默认智能体引用。它声明缺省入口指向哪个智能体，不构成调用授权。 在所属结构适用时为必填项。",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^[a-z][a-z0-9-]{0,63}$"
+                    ]
+                  },
+                  {
+                    "name": "version",
+                    "type": "string",
+                    "required": true,
+                    "description": "资源版本字符串。用于引用、默认助手、注册、注册表，以及工具或知识相关事件，标明所绑定的具体版本。 在所属结构适用时为必填项。",
+                    "constraints": [
+                      "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "statusReason",
+                "type": "string",
+                "required": false,
+                "description": "应用当前 status 的原因说明，解释为何处于该状态，不是状态枚举本身。 最多字符数512。",
+                "constraints": [
+                  "长度: 0..512"
+                ]
+              },
+              {
+                "name": "permissionProvider",
+                "type": "object",
+                "required": false,
+                "refName": "BusinessProvider",
+                "description": "应用配置的业务权限 Provider 引用，指向 BusinessProvider；业务权限由其决策，应用标识本身不是授权依据。 具体结构见引用#/components/schemas/BusinessProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "contextProvider",
+                "type": "object",
+                "required": false,
+                "refName": "ContextProvider",
+                "description": "应用或更新应用请求中的上下文提供方引用，标明上下文由哪个提供方给出。 具体结构见引用#/components/schemas/ContextProvider。",
+                "children": [
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "required": false,
+                    "description": "外部或业务接入地址。用于工具、知识、供应商、业务供应商、上下文供应商和嵌入配置；上下文供应商地址不构成可信身份。",
+                    "constraints": [
+                      "格式: uri"
+                    ]
+                  },
+                  {
+                    "name": "secretRef",
+                    "type": "string",
+                    "required": false,
+                    "description": "工具、知识、模型 Provider、业务 Provider、上下文 Provider 或向量配置上的机密引用名，指向已托管凭据，不是机密本身。 最少字符数1。",
+                    "constraints": [
+                      "长度: 1..∞"
+                    ]
+                  },
+                  {
+                    "name": "timeoutMs",
+                    "type": "integer",
+                    "required": false,
+                    "description": "业务 Provider 或上下文 Provider 调用的超时毫秒数。到达该时长表示等待结束，不表示对端已成功响应。 最小值100；最大值10000；声明的缺省值见default，服务端是否补齐遵循操作规则。",
+                    "constraints": [
+                      "默认: 2000",
+                      "范围: 100..10000"
+                    ]
+                  },
+                  {
+                    "name": "schema",
+                    "type": "BusinessContextSchema",
+                    "required": false,
+                    "description": "上下文 Provider 上声明的业务上下文结构，引用 BusinessContextSchema，说明该来源可提供哪些上下文字段，本身不是身份或授权。 具体结构见引用#/components/schemas/BusinessContextSchema。"
+                  }
+                ]
+              },
+              {
+                "name": "securityEpoch",
+                "type": "integer",
+                "required": false,
+                "description": "应用、运行或知识索引快照上的安全纪元整数。纪元变化表示安全边界已更新，用于判断旧运行或旧索引是否仍处同一安全世代。 最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "evaluationGate",
+                "type": "object",
+                "required": false,
+                "refName": "EvaluationGate",
+                "description": "评测门禁。应用和更新应用请求中是 EvaluationGate 配置，发布计划中是 EvaluationGateReport；它表达门禁设置或报告，不表示发布已经通过。 具体结构见引用#/components/schemas/EvaluationGate。",
+                "children": [
+                  {
+                    "name": "enabled",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "datasetId",
+                    "type": "string",
+                    "required": true,
+                    "description": "评测运行启动、评测运行、评测门禁或门禁报告所使用的数据集标识。 在所属结构适用时为必填项；最多字符数64。",
+                    "constraints": [
+                      "长度: 0..64"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"name\": \"string\",\n  \"revision\": 0,\n  \"status\": \"DRAFT\",\n  \"defaultAgent\": {\n    \"id\": \"string\",\n    \"version\": \"string\"\n  },\n  \"statusReason\": \"string\",\n  \"permissionProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000\n  },\n  \"contextProvider\": {\n    \"endpoint\": \"string\",\n    \"secretRef\": \"string\",\n    \"timeoutMs\": 2000,\n    \"schema\": {}\n  },\n  \"securityEpoch\": 0,\n  \"evaluationGate\": {\n    \"enabled\": true,\n    \"datasetId\": \"string\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "server.ts 拒绝无法解码的应用或注册表路径、未知注册表字段，以及发布列表上不合法的分页。",
+            "handling": "只提交该操作声明的字段。全局模型路径还要求平台管理员。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-me": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "summaryType": "object",
+            "nodes": [
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": true,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": true,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": true,
+                "description": "角色。令牌和业务身份取 USER 或 APP_ADMIN，权限回调还可为 PLATFORM_ADMIN；消息和工具执行中是该侧角色。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"appId\": \"string\",\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"role\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "401",
+        "label": "未认证",
+        "tone": "warn",
+        "description": "",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "UNAUTHENTICATED",
+            "trigger": "这些读取发生在认证之后，没有额外的适配层错误码。缺少或无效 Bearer 仍由 access.ts 返回该码。",
+            "handling": "见公共错误码的入口表。刷新登录凭据后重试读取。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-apps-app-agent-entries-agentid": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "可用入口",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Ref",
+            "nodes": [
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "要检查兼容性的智能体标识。",
+                "constraints": [
+                  "正则: ^[a-z][a-z0-9-]{0,63}$"
+                ]
+              },
+              {
+                "name": "version",
+                "type": "string",
+                "required": true,
+                "description": "要检查兼容性的精确智能体版本。",
+                "constraints": [
+                  "正则: ^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                ]
+              }
+            ],
+            "example": "{\n  \"id\": \"string\",\n  \"version\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "智能体入口路径无法解码时，server.ts 返回该码。",
+            "handling": "使用合同允许的入口标识。解析结果不回退到默认智能体。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-apps-app-identity-delegation": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "IdentityDelegationPolicy",
+            "nodes": [
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "required": true,
+                "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "issuers",
+                "type": "array<string>",
+                "required": true,
+                "description": "身份委托策略允许的签发方列表，约束哪些签发方可以发出委托；列表本身不是调用方身份。 在所属结构适用时为必填项；最多项数1000。",
+                "constraints": [
+                  "项数: 0..1000"
+                ]
+              },
+              {
+                "name": "tenants",
+                "type": "array<string>",
+                "required": true,
+                "description": "助手进入策略、文档访问、身份委托策略及其请求中的租户标识列表，声明策略覆盖的租户范围。 在所属结构适用时为必填项；最多项数1000。",
+                "constraints": [
+                  "项数: 0..1000"
+                ]
+              },
+              {
+                "name": "maxTtlSeconds",
+                "type": "integer",
+                "required": true,
+                "description": "身份委托策略允许的最长存活时间，单位为秒。 在所属结构适用时为必填项；最小值60；最大值900。",
+                "constraints": [
+                  "范围: 60..900"
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              }
+            ],
+            "example": "{\n  \"appId\": \"string\",\n  \"enabled\": true,\n  \"issuers\": [\n    \"string\"\n  ],\n  \"tenants\": [\n    \"string\"\n  ],\n  \"maxTtlSeconds\": 60,\n  \"revision\": 0\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "该操作的适配层会拒绝无法解码的路径、反斜杠或未知查询。业务校验失败的具体代码见公共错误码。",
+            "handling": "按合同修正请求。根据 error.code 查询公共错误码；无法识别的代码保留 traceId 后交由维护者排查。"
+          }
+        ]
+      }
+    ]
+  },
+  "put-v1-apps-app-identity-delegation": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "IdentityDelegationPolicyRequest",
+        "nodes": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "required": true,
+            "description": "是否允许应用后端用委托策略换取短时用户身份。"
+          },
+          {
+            "name": "issuers",
+            "type": "array<string>",
+            "required": true,
+            "description": "允许签发委托的应用后端主体列表。启用时不能为空。",
+            "constraints": [
+              "项数: 0..1000"
+            ]
+          },
+          {
+            "name": "tenants",
+            "type": "array<string>",
+            "required": true,
+            "description": "允许被换票的租户列表。启用时不能为空。",
+            "constraints": [
+              "项数: 0..1000"
+            ]
+          },
+          {
+            "name": "maxTtlSeconds",
+            "type": "integer",
+            "required": true,
+            "description": "换出的用户身份最长存活秒数。实现要求 60 到 900。",
+            "constraints": [
+              "范围: 60..900"
+            ]
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": true,
+            "description": "本次变更原因，必须是非空文本。原因会进入审计，不出现在令牌里。",
+            "constraints": [
+              "长度: 1..1024"
+            ]
+          }
+        ],
+        "example": "{\n  \"enabled\": true,\n  \"issuers\": [\n    \"string\"\n  ],\n  \"tenants\": [\n    \"string\"\n  ],\n  \"maxTtlSeconds\": 60,\n  \"reason\": \"string\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "IdentityDelegationPolicy",
+            "nodes": [
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "required": true,
+                "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "issuers",
+                "type": "array<string>",
+                "required": true,
+                "description": "身份委托策略允许的签发方列表，约束哪些签发方可以发出委托；列表本身不是调用方身份。 在所属结构适用时为必填项；最多项数1000。",
+                "constraints": [
+                  "项数: 0..1000"
+                ]
+              },
+              {
+                "name": "tenants",
+                "type": "array<string>",
+                "required": true,
+                "description": "助手进入策略、文档访问、身份委托策略及其请求中的租户标识列表，声明策略覆盖的租户范围。 在所属结构适用时为必填项；最多项数1000。",
+                "constraints": [
+                  "项数: 0..1000"
+                ]
+              },
+              {
+                "name": "maxTtlSeconds",
+                "type": "integer",
+                "required": true,
+                "description": "身份委托策略允许的最长存活时间，单位为秒。 在所属结构适用时为必填项；最小值60；最大值900。",
+                "constraints": [
+                  "范围: 60..900"
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              }
+            ],
+            "example": "{\n  \"appId\": \"string\",\n  \"enabled\": true,\n  \"issuers\": [\n    \"string\"\n  ],\n  \"tenants\": [\n    \"string\"\n  ],\n  \"maxTtlSeconds\": 60,\n  \"revision\": 0\n}"
+          }
+        ]
+      },
+      {
+        "status": "403",
+        "label": "无权限",
+        "tone": "warn",
+        "description": "身份已经识别，但角色、应用范围或资源所有权不允许。不要改 appId 或 context 绕过。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PERMISSION_DENIED",
+            "trigger": "配置委托策略要求 PLATFORM_ADMIN。",
+            "handling": "应用管理员只能读取策略，不能改签发方和租户范围。"
+          }
+        ]
+      },
+      {
+        "status": "412",
+        "label": "版本冲突",
+        "tone": "warn",
+        "description": "修订或前置条件与服务端当前值不一致。用响应前重新读到的 revision 明确重试，不要自动覆盖。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "REVISION_MISMATCH",
+            "trigger": "If-Match 与当前策略 revision 不一致。",
+            "handling": "重新读取后再提交。成功更新会使已发出的委托令牌失效。"
+          }
+        ]
+      },
+      {
+        "status": "428",
+        "label": "缺少条件头",
+        "tone": "warn",
+        "description": "条件写缺少必需的 If-Match。补上当前修订后再提交。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PRECONDITION_REQUIRED",
+            "trigger": "access.ts configureDelegation 在缺少 If-Match 时抛出该码。",
+            "handling": "先 GET 策略，带上当前 revision。"
+          }
+        ]
+      }
+    ]
+  },
+  "post-v1-apps-app-identity-delegations": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "IdentityDelegationRequest",
+        "nodes": [
+          {
+            "name": "subjectId",
+            "type": "string",
+            "required": true,
+            "description": "要换取的短时用户身份所代表的主体。",
+            "constraints": [
+              "长度: 1..128"
+            ]
+          },
+          {
+            "name": "tenantId",
+            "type": "string",
+            "required": true,
+            "description": "该用户身份的租户，必须落在已启用策略的租户范围内。",
+            "constraints": [
+              "长度: 0..128"
+            ]
+          },
+          {
+            "name": "ttlSeconds",
+            "type": "integer",
+            "required": false,
+            "description": "希望签发的秒数，不能超过策略里的 maxTtlSeconds。",
+            "constraints": [
+              "默认: 900",
+              "范围: 60..900"
+            ]
+          }
+        ],
+        "example": "{\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"ttlSeconds\": 900\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "请求成功；响应数据结构见对应内容类型。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "DelegatedCredential",
+            "nodes": [
+              {
+                "name": "token",
+                "type": "string",
+                "required": true,
+                "description": "仅供业务后端使用的短期凭据；不得转发给浏览器或写入日志。"
+              },
+              {
+                "name": "expiresAt",
+                "type": "integer",
+                "required": true,
+                "description": "绝对失效时间戳。用于令牌、需确认事件、模型健康探测、委托凭据和应用或平台租约；到期表示不再有效，不是事项完成。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "格式: int64"
+                ]
+              },
+              {
+                "name": "subjectId",
+                "type": "string",
+                "required": true,
+                "description": "业务主体标识，出现在令牌、运行、工具执行、业务身份和权限回调上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "tenantId",
+                "type": "string",
+                "required": true,
+                "description": "租户标识，出现在令牌、知识定义、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": true,
+                "description": "角色。令牌和业务身份取 USER 或 APP_ADMIN，权限回调还可为 PLATFORM_ADMIN；消息和工具执行中是该侧角色。 在所属结构适用时为必填项；允许值：\"USER\"。",
+                "constraints": [
+                  "可选值: \"USER\""
+                ]
+              },
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"token\": \"string\",\n  \"expiresAt\": 0,\n  \"subjectId\": \"string\",\n  \"tenantId\": \"string\",\n  \"role\": \"USER\",\n  \"appId\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "403",
+        "label": "无权限",
+        "tone": "warn",
+        "description": "身份已经识别，但角色、应用范围或资源所有权不允许。不要改 appId 或 context 绕过。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PERMISSION_DENIED",
+            "trigger": "换取短时用户身份要求调用方角色为 APP_ADMIN，且通过 manager 校验。",
+            "handling": "使用可撤销的应用后端凭据，不要用用户令牌换票。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-apps-app-credentials-credentialid": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "元数据",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ManagedCredential",
+            "nodes": [
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[a-z][a-z0-9-]{0,63}$"
+                ]
+              },
+              {
+                "name": "origin",
+                "type": "string",
+                "required": true,
+                "description": "托管凭据的精确来源。写入时必须是运维已允许的 origin，既有绑定不可修改；它不是调用方身份。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "格式: uri"
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值1。",
+                "constraints": [
+                  "格式: int64",
+                  "范围: 1..∞"
+                ]
+              },
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "required": true,
+                "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "keyId",
+                "type": "string",
+                "required": true,
+                "description": "托管凭据对应的密钥标识，用于定位密钥材料，不承载凭据明文。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"appId\": \"string\",\n  \"id\": \"string\",\n  \"origin\": \"string\",\n  \"revision\": 1,\n  \"enabled\": true,\n  \"keyId\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "503",
+        "label": "服务不可用",
+        "tone": "error",
+        "description": "校验、授权、修订或凭据存储错误",
+        "errors": [
+          {
+            "code": "CREDENTIAL_STORE_DISABLED",
+            "trigger": "未装配托管凭据存储时，读取元数据同样返回该码。",
+            "handling": "不要把 503 理解成凭据不存在。"
+          }
+        ]
+      }
+    ]
+  },
+  "put-v1-apps-app-credentials-credentialid": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ManagedCredentialWrite",
+        "nodes": [
+          {
+            "name": "origin",
+            "type": "string",
+            "required": true,
+            "description": "凭据允许出站的来源。读取接口只返回元数据，不返回密钥。",
+            "constraints": [
+              "格式: uri"
+            ]
+          },
+          {
+            "name": "secret",
+            "type": "string",
+            "required": true,
+            "description": "要加密保存的密钥材料。响应和后续读取都不会把它回显。",
+            "constraints": [
+              "长度: 1..8192",
+              "正则: ^[!-~]+$"
+            ]
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": true,
+            "description": "创建或轮换原因。",
+            "constraints": [
+              "长度: 1..512"
+            ]
+          }
+        ],
+        "example": "{\n  \"origin\": \"string\",\n  \"secret\": \"string\",\n  \"reason\": \"string\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "元数据",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ManagedCredential",
+            "nodes": [
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[a-z][a-z0-9-]{0,63}$"
+                ]
+              },
+              {
+                "name": "origin",
+                "type": "string",
+                "required": true,
+                "description": "托管凭据的精确来源。写入时必须是运维已允许的 origin，既有绑定不可修改；它不是调用方身份。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "格式: uri"
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值1。",
+                "constraints": [
+                  "格式: int64",
+                  "范围: 1..∞"
+                ]
+              },
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "required": true,
+                "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "keyId",
+                "type": "string",
+                "required": true,
+                "description": "托管凭据对应的密钥标识，用于定位密钥材料，不承载凭据明文。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"appId\": \"string\",\n  \"id\": \"string\",\n  \"origin\": \"string\",\n  \"revision\": 1,\n  \"enabled\": true,\n  \"keyId\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "412",
+        "label": "版本冲突",
+        "tone": "warn",
+        "description": "校验、授权、修订或凭据存储错误",
+        "errors": [
+          {
+            "code": "REVISION_MISMATCH",
+            "trigger": "If-Match 与已存储凭据的 revision 不一致。",
+            "handling": "重新读取元数据后再写。不要在冲突时自动覆盖密钥。"
+          }
+        ]
+      },
+      {
+        "status": "428",
+        "label": "缺少条件头",
+        "tone": "warn",
+        "description": "校验、授权、修订或凭据存储错误",
+        "errors": [
+          {
+            "code": "PRECONDITION_REQUIRED",
+            "trigger": "managed-credentials.ts 的 revision() 在缺少 If-Match 时抛出。",
+            "handling": "创建或轮换、撤销都必须带当前修订；新凭据的当前修订按实现视为 0。"
+          }
+        ]
+      },
+      {
+        "status": "503",
+        "label": "服务不可用",
+        "tone": "error",
+        "description": "校验、授权、修订或凭据存储错误",
+        "errors": [
+          {
+            "code": "CREDENTIAL_STORE_DISABLED",
+            "trigger": "进程没有装配托管凭据存储时，server.ts 在经理校验之后返回该码。",
+            "handling": "先配置凭据存储。这不是凭据内容错误。"
+          }
+        ]
+      }
+    ]
+  },
+  "delete-v1-apps-app-credentials-credentialid": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ManagedCredentialRevoke",
+        "nodes": [
+          {
+            "name": "reason",
+            "type": "string",
+            "required": true,
+            "description": "撤销原因。撤销会清除密文。",
+            "constraints": [
+              "长度: 1..512"
+            ]
+          }
+        ],
+        "example": "{\n  \"reason\": \"string\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "元数据",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ManagedCredential",
+            "nodes": [
+              {
+                "name": "appId",
+                "type": "string",
+                "required": true,
+                "description": "所属应用的标识，出现在令牌、注册、对话、运行、工具执行和业务身份上。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "required": true,
+                "description": "对象在当前协议作用域内的标识，用于引用、查找与关联记录；标识本身不赋予访问权限。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "正则: ^[a-z][a-z0-9-]{0,63}$"
+                ]
+              },
+              {
+                "name": "origin",
+                "type": "string",
+                "required": true,
+                "description": "托管凭据的精确来源。写入时必须是运维已允许的 origin，既有绑定不可修改；它不是调用方身份。 在所属结构适用时为必填项。",
+                "constraints": [
+                  "格式: uri"
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值1。",
+                "constraints": [
+                  "格式: int64",
+                  "范围: 1..∞"
+                ]
+              },
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "required": true,
+                "description": "是否启用的布尔值，用于文档访问、配额策略、告警规则、评测门禁和保留类别。 在所属结构适用时为必填项。"
+              },
+              {
+                "name": "keyId",
+                "type": "string",
+                "required": true,
+                "description": "托管凭据对应的密钥标识，用于定位密钥材料，不承载凭据明文。 在所属结构适用时为必填项。"
+              }
+            ],
+            "example": "{\n  \"appId\": \"string\",\n  \"id\": \"string\",\n  \"origin\": \"string\",\n  \"revision\": 1,\n  \"enabled\": true,\n  \"keyId\": \"string\"\n}"
+          }
+        ]
+      },
+      {
+        "status": "412",
+        "label": "版本冲突",
+        "tone": "warn",
+        "description": "校验、授权、修订或凭据存储错误",
+        "errors": [
+          {
+            "code": "REVISION_MISMATCH",
+            "trigger": "If-Match 与已存储凭据的 revision 不一致。",
+            "handling": "重新读取元数据后再写。不要在冲突时自动覆盖密钥。"
+          }
+        ]
+      },
+      {
+        "status": "428",
+        "label": "缺少条件头",
+        "tone": "warn",
+        "description": "校验、授权、修订或凭据存储错误",
+        "errors": [
+          {
+            "code": "PRECONDITION_REQUIRED",
+            "trigger": "managed-credentials.ts 的 revision() 在缺少 If-Match 时抛出。",
+            "handling": "创建或轮换、撤销都必须带当前修订；新凭据的当前修订按实现视为 0。"
+          }
+        ]
+      },
+      {
+        "status": "503",
+        "label": "服务不可用",
+        "tone": "error",
+        "description": "校验、授权、修订或凭据存储错误",
+        "errors": [
+          {
+            "code": "CREDENTIAL_STORE_DISABLED",
+            "trigger": "进程没有装配托管凭据存储时，server.ts 在经理校验之后返回该码。",
+            "handling": "先配置凭据存储。这不是凭据内容错误。"
+          }
+        ]
+      }
+    ]
+  },
+  "get-v1-me-profile": {
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "当前身份的展示资料",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConsoleProfile",
+            "nodes": [
+              {
+                "name": "displayName",
+                "type": "string",
+                "required": true,
+                "description": "控制台显示名称；尚未设置时为空字符串。",
+                "constraints": [
+                  "长度: 0..64"
+                ]
+              },
+              {
+                "name": "avatarColor",
+                "type": "string",
+                "required": true,
+                "description": "控制台资料及更新中的头像颜色，取值为 blue、teal、violet、amber、slate 之一。 在所属结构适用时为必填项；允许值：\"blue\"、\"teal\"、\"violet\"、\"amber\"、\"slate\"。",
+                "constraints": [
+                  "可选值: \"blue\" / \"teal\" / \"violet\" / \"amber\" / \"slate\""
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "updatedAt",
+                "type": "integer",
+                "required": true,
+                "description": "最后修改时间，Unix 毫秒；未设置时为 0。",
+                "constraints": [
+                  "格式: int64"
+                ]
+              }
+            ],
+            "example": "{\n  \"displayName\": \"string\",\n  \"avatarColor\": \"blue\",\n  \"revision\": 0,\n  \"updatedAt\": 0\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "",
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "个人资料入口不接受查询字段，路径不能包含反斜杠。",
+            "handling": "只提交显示名和头像颜色。这不是平台身份。"
+          }
+        ]
+      }
+    ]
+  },
+  "put-v1-me-profile": {
+    "requestBodies": [
+      {
+        "contentType": "application/json",
+        "required": true,
+        "schemaName": "ConsoleProfileUpdate",
+        "nodes": [
+          {
+            "name": "displayName",
+            "type": "string",
+            "required": true,
+            "description": "控制台里显示的名称。它不改变登录主体。",
+            "constraints": [
+              "长度: 1..64"
+            ]
+          },
+          {
+            "name": "avatarColor",
+            "type": "string",
+            "required": true,
+            "description": "控制台头像使用的颜色。它不是权限标记。",
+            "constraints": [
+              "可选值: \"blue\" / \"teal\" / \"violet\" / \"amber\" / \"slate\""
+            ]
+          }
+        ],
+        "example": "{\n  \"displayName\": \"string\",\n  \"avatarColor\": \"blue\"\n}"
+      }
+    ],
+    "responses": [
+      {
+        "status": "200",
+        "label": "成功",
+        "tone": "success",
+        "description": "当前身份的展示资料",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "ConsoleProfile",
+            "nodes": [
+              {
+                "name": "displayName",
+                "type": "string",
+                "required": true,
+                "description": "控制台显示名称；尚未设置时为空字符串。",
+                "constraints": [
+                  "长度: 0..64"
+                ]
+              },
+              {
+                "name": "avatarColor",
+                "type": "string",
+                "required": true,
+                "description": "控制台资料及更新中的头像颜色，取值为 blue、teal、violet、amber、slate 之一。 在所属结构适用时为必填项；允许值：\"blue\"、\"teal\"、\"violet\"、\"amber\"、\"slate\"。",
+                "constraints": [
+                  "可选值: \"blue\" / \"teal\" / \"violet\" / \"amber\" / \"slate\""
+                ]
+              },
+              {
+                "name": "revision",
+                "type": "integer",
+                "required": true,
+                "description": "应用、注册表、工具执行、文档访问或发布资源的修订号。整数用于乐观对照；可信上下文结果中的 revision 为字符串版本标识。 在所属结构适用时为必填项；最小值0。",
+                "constraints": [
+                  "范围: 0..∞"
+                ]
+              },
+              {
+                "name": "updatedAt",
+                "type": "integer",
+                "required": true,
+                "description": "最后修改时间，Unix 毫秒；未设置时为 0。",
+                "constraints": [
+                  "格式: int64"
+                ]
+              }
+            ],
+            "example": "{\n  \"displayName\": \"string\",\n  \"avatarColor\": \"blue\",\n  \"revision\": 0,\n  \"updatedAt\": 0\n}"
+          }
+        ]
+      },
+      {
+        "status": "400",
+        "label": "参数错误",
+        "tone": "warn",
+        "description": "路径、查询、请求头或正文没有通过该操作的校验。按 error.code 修正后再发新请求，不要原样重放写操作。",
+        "schemas": [
+          {
+            "contentType": "application/json",
+            "schemaName": "Error",
+            "nodes": [
+              {
+                "name": "error",
+                "type": "object",
+                "required": true,
+                "description": "失败时返回的错误对象，具体错误码含义见公共错误码。",
+                "children": [
+                  {
+                    "name": "code",
+                    "type": "string",
+                    "required": true,
+                    "description": "错误、Agent 事件、发布错误、兼容性错误或警告中的错误码。远端模型错误取 MODEL_UNAVAILABLE、MODEL_TIMED_OUT、MODEL_RATE_LIMITED、MODEL_AUTH_FAILED、MODEL_REQUEST_REJECTED、MODEL_FEATURE_UNSUPPORTED、MODEL_PROTOCOL_ERROR。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "message",
+                    "type": "string",
+                    "required": true,
+                    "description": "聊天请求中的消息对象，或错误、事件、发布计划与兼容性报告中的说明文字，语义随所在对象而定。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "traceId",
+                    "type": "string",
+                    "required": true,
+                    "description": "运行、错误、Agent 事件、业务身份、权限回调或远程模型请求上的轨迹标识，用于把同一次处理串起来。它是关联号，可丢的观测轨迹不能代替可靠运行记录。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "retryable",
+                    "type": "boolean",
+                    "required": true,
+                    "description": "错误对象或 Agent 错误事件是否标记为可再尝试；只表达该错误的可再试属性，不表示平台会自动重试。 在所属结构适用时为必填项。"
+                  },
+                  {
+                    "name": "details",
+                    "type": "object",
+                    "required": true,
+                    "description": "错误对象 error 内的附加结构，承载协议给出的补充错误信息；没有该对象不表示错误不存在。 在所属结构适用时为必填项。"
+                  }
+                ]
+              }
+            ],
+            "example": "{\n  \"error\": {\n    \"code\": \"string\",\n    \"message\": \"string\",\n    \"traceId\": \"string\",\n    \"retryable\": true,\n    \"details\": {}\n  }\n}"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INVALID_REQUEST",
+            "trigger": "个人资料入口不接受查询字段，路径不能包含反斜杠。",
+            "handling": "只提交显示名和头像颜色。这不是平台身份。"
+          }
+        ]
+      }
+    ]
+  }
+}

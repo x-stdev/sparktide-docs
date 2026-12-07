@@ -173,7 +173,7 @@ function extractSummary(cleanMd) {
     if (trimmed.startsWith('#') || trimmed.startsWith('>') || trimmed.startsWith('|') || trimmed.startsWith('```') || trimmed.startsWith('[') || trimmed.startsWith('<') || trimmed.startsWith('---')) {
       continue
     }
-    return trimmed.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 140)
+    return trimmed.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').slice(0, 140).trimEnd()
   }
   return ''
 }
@@ -342,7 +342,7 @@ async function main() {
     }
   }
 
-  // 解析 20 种事件协议
+  // 解析事件协议（数量随合同变化，不能写死）
   const eventJson = apiDataMap.get('事件协议') ?? {}
   const events = Object.entries(eventJson).map(([event, schema]) => ({
     event,
@@ -378,7 +378,7 @@ async function main() {
     '',
     '## AI 消费入口',
     '',
-    '- [全量纯文本文档 (llms-full.txt)](/llms-full.txt)：包含当前版本全部文档、展开后的 HTTP 接口字段树与 20 种 SSE 事件协议。',
+    `- [全量纯文本文档 (llms-full.txt)](/llms-full.txt)：包含当前版本全部文档、展开后的 HTTP 接口字段树与 ${events.length} 种 SSE 事件协议。`,
     '- [结构化索引 (mcp-index.json)](/mcp-index.json)：供 MCP Server、CLI 及自动化工具消费的 JSON 索引。',
     `- [Agent 集成与 MCP / CLI 指南](/${currentVersion}/开发接入/Agent技能.html)：查看 \`npx -y @sparktide/docs-mcp\`、CLI 诊断命令及离线 Agent Skills 下载。`,
     ''

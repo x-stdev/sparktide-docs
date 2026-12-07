@@ -13,7 +13,7 @@ import {
 import { formatDoctorReport, runDoctor } from '../src/doctor.mjs'
 import { startMcpStdioServer } from '../src/mcp-server.mjs'
 
-const VERSION = '0.2.0'
+const VERSION = '0.2.2'
 
 function printHelp() {
   console.log(`SparkTide (启澜) 官方文档 MCP Server & CLI (v${VERSION})
@@ -28,7 +28,7 @@ function printHelp() {
                                                  全文检索（范围：all | doc | endpoint | event | error）
   doc <路径或标题>                               打印指定文档的完整纯文本 Markdown
   api [路径或关键词] [--limit N] [--json]        查询 HTTP 接口详情（不传参数列出前 N 个接口）
-  event [事件名] [--json]                        查询 SSE 事件结构（不传参数列出全部 20 种事件）
+  event [事件名] [--json]                        查询 SSE 事件结构（不传参数列出全部事件）
   error [错误码或关键词] [--limit N] [--json]    查询公共错误码含义与处置建议
   doctor [--dir <路径>] [--platform-url <地址>] [--json]
                                                  诊断当前项目的启澜 SDK 依赖、配置与平台 9296 连通性

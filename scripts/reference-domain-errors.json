@@ -19,6 +19,16 @@
     "meaning": "业务授权拒绝了这次决定，平台要求查看已授权的审计决策。",
     "handling": "按审计中的拒绝原因核对业务权限。不要改应用标识绕过业务授权。"
   },
+  "BUSINESS_PERMISSION_NOT_CONFIGURED": {
+    "category": "通用与身份",
+    "meaning": "这次判断需要回调业务系统，但应用没有配置权限回调，平台没有判据，按失败关闭拒绝。",
+    "handling": "请应用管理员在「应用与授权」里配置权限回调后再调用。不要改应用标识或放宽权限来绕过。"
+  },
+  "BUSINESS_PERMISSION_UNAVAILABLE": {
+    "category": "通用与身份",
+    "meaning": "业务权限回调当前不可用：超时、返回 5xx 或响应不合法，平台没有拿到有效判据。",
+    "handling": "核对回调服务后再试。不要把它当成业务拒绝，也不要重放结果不明的写操作。"
+  },
   "CONTEXT_PROVIDER_UNAVAILABLE": {
     "category": "通用与身份",
     "meaning": "受信业务上下文无法核验，应用配置的上下文提供方不可用。",

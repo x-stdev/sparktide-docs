@@ -1,9 +1,9 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "SparkTide (启澜)",
-  "description": "面向现有业务系统的 AI 智能体接入平台与 Java/Kotlin/TypeScript SDK（当前正式版本 0.2.1）。",
+  "description": "面向现有业务系统的 AI 智能体接入平台与 Java/Kotlin/TypeScript SDK（当前正式版本 0.2.2）。",
   "folders": [
-    "docs/0.2.1"
+    "docs/0.2.2"
   ],
   "excludeFolders": [
     "docs/.vitepress",
@@ -19,10 +19,10 @@
     "package-lock.json"
   ],
   "rules": [
-    "后端 SDK 0.2.1 的 Maven Central 坐标 groupId 为 fun.stdev.sparktide（Java 包名保持 dev.sparktide.sdk.*），不要写成 dev.sparktide 作为 Maven groupId。",
+    "后端 SDK 0.2.2 的 Maven Central 坐标 groupId 为 fun.stdev.sparktide（Java 包名保持 dev.sparktide.sdk.*），不要写成 dev.sparktide 作为 Maven groupId。",
     "Java 17 / Spring Boot 3.5.7 或 4.0.8（宿主提供 Spring MVC） 使用 sdk-spring-boot-starter（传递 sdk-java）；Java 8 / Spring Boot 2.6.6 使用 sdk-spring-boot2-starter（传递 sdk-java8）；两套核心不可混用。",
-    "前端 SDK 四个包均已发布至 npm 公共仓库：@sparktide/frontend-sdk、@sparktide/ui-basic、@sparktide/ui-dashboard、@sparktide/ai-components（版本均为 0.2.1），浏览器只访问业务后端 /api/ai，平台密钥严禁暴露到前端。",
-    "启澜底座单容器镜像为 ghcr.io/x-stdev/sparktide-platform:0.2.1（及 :0.2.1-parser），默认端口为 9296。",
+    "前端 SDK 四个包均已发布至 npm 公共仓库：@sparktide/frontend-sdk、@sparktide/ui-basic、@sparktide/ui-dashboard、@sparktide/ai-components（版本均为 0.2.2），浏览器只访问业务后端 /api/ai，平台密钥严禁暴露到前端。",
+    "启澜底座单容器镜像为 ghcr.io/x-stdev/sparktide-platform:0.2.2（及 :0.2.2-parser），默认端口为 9296。0.2.2 把执行库格式从 23 升到 24，升级前须只读核对 st_node_execution_meta 并显式执行初始化迁移。",
     "遇到 COMMIT_OUTCOME_UNKNOWN、TOOL_OUTCOME_UNKNOWN、EMBEDDING_OUTCOME_UNKNOWN 时禁止自动重放或更换幂等键，必须先核对原记录状态。"
   ]
 }
