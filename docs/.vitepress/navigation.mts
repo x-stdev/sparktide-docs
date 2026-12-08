@@ -9,7 +9,7 @@ const order: Record<string, string[]> = {
   能力指南: ['README', '模型', '智能体', '业务工具', '知识问答', '会话交互', '界面与文件成果', '版本与发布'],
   控制台操作: ['README', '应用与授权', '模型与凭据', '能力资源', '知识与文档', '运行与审批', '用量与诊断'],
   部署运维: ['README', '部署准备', 'Docker部署', '环境变量', '网络与认证', '升级与恢复', '监控与排障'],
-  SDK依赖: ['README', '核心与SpringBoot', '模型与适配器', '文档与GraphQL扩展', '前端核心', '基础界面', '大屏界面', '通用展示组件'],
+  SDK依赖: ['README', '核心与SpringBoot', '模型与适配器', '文档与GraphQL扩展', '前端核心', '基础界面', '通用展示组件'],
   参考资料: ['README', '后端SDK', '前端SDK', 'HTTP接口', '公共错误码', '事件协议', '错误与常见问题', '版本与兼容性', '更新日志', '能力与限制']
 }
 // 导航只从当前版本目录读取，新增版本不改写旧版链接。
@@ -17,6 +17,7 @@ function items(relative: string, section: string): any[] {
   const dir = fileURLToPath(new URL(`../${relative}/`, import.meta.url))
   const names = readdirSync(dir, { withFileTypes: true })
     .filter(entry => (entry.isDirectory() || entry.name.endsWith('.md')) && !(section === '参考资料' && entry.name === 'SDK依赖'))
+    .filter(entry => !(entry.name === '大屏界面.md' && relative.startsWith(`${versions.current}/`)))
     .sort((a, b) => {
       const rank = (name: string) => {
         const index = (order[section] || ['README']).indexOf(name.replace(/\.md$/, ''))
@@ -30,7 +31,7 @@ function items(relative: string, section: string): any[] {
     const title = /^# (.+)$/m.exec(content)?.[1] || entry.name.replace('.md', '')
     const link = `/${relative}/${entry.name.replace(/\.md$/, '')}`
     if (section === '参考资料' && ['后端SDK.md', '前端SDK.md'].includes(entry.name)) {
-      const frontend = new Set(['前端核心', '基础界面', '大屏界面', '通用展示组件'])
+      const frontend = new Set(['前端核心', '基础界面', '通用展示组件'])
       const isFrontend = entry.name === '前端SDK.md'
       const dependencies = items(`${relative}/SDK依赖`, 'SDK依赖').filter(item => {
         const name = item.link.split('/').pop()

@@ -11,6 +11,9 @@ import SystemFlowDiagram from './SystemFlowDiagram.vue'
 import ApiEndpoint from './ApiEndpoint.vue'
 import ApiSchemaTree from './ApiSchemaTree.vue'
 import ApiResponses from './ApiResponses.vue'
+import ChatPreview from './preview/ChatPreview.vue'
+import CommonComponentsPreview from './preview/CommonComponentsPreview.vue'
+import './preview/preview.css'
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
@@ -20,6 +23,8 @@ export default {
     app.component('ApiEndpoint', ApiEndpoint)
     app.component('ApiSchemaTree', ApiSchemaTree)
     app.component('ApiResponses', ApiResponses)
+    app.component('SdkChatPreview', ChatPreview)
+    app.component('SdkCommonComponentsPreview', CommonComponentsPreview)
   },
   Layout: defineComponent({ setup() {
     useSyncedCodeGroups()

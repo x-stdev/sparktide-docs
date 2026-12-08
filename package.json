@@ -16,5 +16,11 @@
   },
   "devDependencies": {
     "vitepress": "1.6.4"
+  },
+  "dependencies": {
+    "@sparktide/ai-components": "0.2.2",
+    "@sparktide/frontend-sdk": "0.2.2",
+    "@sparktide/ui-basic": "0.2.2",
+    "@sparktide/ui-dashboard": "0.2.2"
   }
 }
