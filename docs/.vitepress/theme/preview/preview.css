@@ -1,0 +1,219 @@
+/* Frontend SDK component previews. Keeps the docs theme and the SDK skins isolated. */
+.sdk-preview {
+  margin: 26px 0 32px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+}
+
+.sdk-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.sdk-preview-tag {
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sdk-preview-note {
+  color: var(--vp-c-text-3);
+}
+
+.sdk-preview-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sdk-preview-bar select {
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font: inherit;
+}
+
+.sdk-preview-range input {
+  width: 104px;
+  accent-color: var(--vp-c-brand-1);
+}
+
+.sdk-preview-range span {
+  min-width: 44px;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sdk-preview-clear {
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sdk-preview-clear:hover {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-text-3);
+}
+
+.sdk-preview-stage {
+  padding: 18px;
+  overflow: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sdk-preview-stage.is-basic {
+  background: #eef3f8;
+}
+
+.sdk-preview-stage.is-dashboard {
+  background: #071321;
+}
+
+.sdk-preview-loading,
+.sdk-preview-error {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
+
+.sdk-preview-error {
+  color: var(--vp-c-danger-1);
+}
+
+.sdk-preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sdk-preview-tabs button {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sdk-preview-tabs button[aria-pressed='true'] {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.sdk-preview-component-card {
+  min-height: 220px;
+  padding: 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #20304b;
+  overflow: auto;
+}
+
+.sdk-preview-component-card[data-appearance='dark'] {
+  background: #101b2e;
+  color: #e4ebf7;
+  border-color: #344963;
+}
+
+.sdk-preview-json {
+  margin: 12px 0 0;
+  padding: 12px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.sdk-preview-hint {
+  margin: 12px 0 0;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+/* The SDK skins style their own paragraphs and headings. Neutralize docs prose
+   rules inside the preview so the demo matches the real component. */
+.vp-doc .sdk-preview :is(p, li) {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.vp-doc .sdk-preview .st-text {
+  margin: 0 0 9px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.vp-doc .sdk-preview :is(h3, h4) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.vp-doc .sdk-preview a {
+  text-decoration: none;
+}
+
+/* The docs dark theme paints table rows and headers; keep the SDK table surface
+   neutral so light GenUI tables remain readable in either docs theme. */
+.vp-doc .sdk-preview table,
+.vp-doc .sdk-preview table thead,
+.vp-doc .sdk-preview table tbody,
+.vp-doc .sdk-preview table tr,
+.vp-doc .sdk-preview table th,
+.vp-doc .sdk-preview table td {
+  background-color: transparent;
+}
+
+.vp-doc .sdk-preview table th {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .sdk-preview-stage {
+    padding: 10px;
+  }
+
+  .sdk-preview-bar {
+    gap: 8px 10px;
+    padding: 10px;
+  }
+
+  .sdk-preview-range input {
+    width: 76px;
+  }
+}

@@ -1,7 +1,7 @@
 ---
 title: SDK 依赖
 productVersion: "0.2.2"
-updated: "2026-12-07"
+updated: "2026-12-08"
 ---
 
 # SDK 依赖索引
@@ -20,11 +20,10 @@ updated: "2026-12-07"
 
 ## 前端 SDK（React / Vue / JS）
 
-稳定入口见 [前端 SDK 总览](../前端SDK.md)：
+稳定入口见 [前端 SDK 总览](../前端SDK.md)，深度指南按功能包分为三篇：
 
-| 章节 | 包名（`@sparktide/*@0.2.2`） | 何时加入 |
+| 专题指南 | 涵盖包名（`@sparktide/*@0.2.2`） | 适合什么时候看 |
 | --- | --- | --- |
-| [前端核心](./前端核心.md) | `@sparktide/frontend-sdk` | 任何业务页面（核心客户端与框架状态） |
-| [基础界面](./基础界面.md) | `@sparktide/ui-basic` | 标准办公聊天界面 |
-| [大屏界面](./大屏界面.md) | `@sparktide/ui-dashboard` | 数据大屏界面（不与基础样式叠用） |
-| [通用展示组件](./通用展示组件.md) | `@sparktide/ai-components` | 可选的通用展示卡片、表单与问卷组件 |
+| [前端核心](./前端核心.md) | `@sparktide/frontend-sdk` | 配置 `createClient` 与三种认证、`identityKey` 隔离、`AiClient` / `RunHandle` / `ChatStore` API、`defineAiComponent` 卡片契约与错误处理 |
+| [聊天界面（基础 / 大屏）](./基础界面.md) | `@sparktide/ui-basic`、`@sparktide/ui-dashboard` | 同一套 14 个聊天组件与属性，按办公/大屏两套皮肤选择；含主题变量、插槽与同状态换肤 |
+| [通用展示组件](./通用展示组件.md) | `@sparktide/ai-components` | 启用 4 组 `3.0.0` 通用合同与 52 种 GenUI 节点、配置 Vite `genuiAssets()` 引擎资产托管及表单/问卷回传 |
