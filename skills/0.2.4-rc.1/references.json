@@ -1,0 +1,20 @@
+{
+  "sparktide-backend": [
+    "开发接入/后端接入.md",
+    "开发接入/身份与权限.md",
+    "参考资料/SDK依赖/核心与SpringBoot.md",
+    "参考资料/SDK依赖/文档与GraphQL扩展.md"
+  ],
+  "sparktide-frontend": [
+    "开发接入/前端接入.md",
+    "参考资料/SDK依赖/前端核心.md",
+    "开发接入/自定义界面.md"
+  ],
+  "sparktide-models": [
+    "参考资料/SDK依赖/模型与适配器.md"
+  ],
+  "sparktide-troubleshooting": [
+    "参考资料/公共错误码.md",
+    "参考资料/能力与限制.md"
+  ]
+}
