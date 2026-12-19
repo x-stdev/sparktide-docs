@@ -51,7 +51,7 @@ export async function runDoctor({ dir = '.', platformUrl } = {}) {
         level: 'error',
         code: 'WRONG_MAVEN_GROUP_ID',
         message: '检测到错误的 Maven groupId `dev.sparktide`。',
-        fix: '启澜 0.2.2 在 Maven Central 的 groupId 为 `fun.stdev.sparktide`（Java 代码包名仍为 `dev.sparktide.sdk.*`）。'
+        fix: '启澜 0.2.5 在 Maven Central 的 groupId 为 `fun.stdev.sparktide`（Java 代码包名仍为 `dev.sparktide.sdk.*`）。'
       })
     }
 
@@ -76,7 +76,7 @@ export async function runDoctor({ dir = '.', platformUrl } = {}) {
           level: 'warn',
           code: 'MISSING_MODEL_ADAPTER',
           message: '未检测到具体模型供应商适配器依赖（如 sdk-model-openai-compatible）。',
-          fix: 'Starter 不包含模型适配器，需按实际模型服务补充对应 fun.stdev.sparktide:sdk-model-*:0.2.2 依赖。'
+          fix: 'Starter 不包含模型适配器，需按实际模型服务补充对应 fun.stdev.sparktide:sdk-model-*:0.2.5 依赖。'
         })
       }
     }
@@ -85,7 +85,7 @@ export async function runDoctor({ dir = '.', platformUrl } = {}) {
       checks.push({
         level: 'info',
         code: 'MAVEN_LOCAL_PRESENT',
-        message: '构建文件中包含 mavenLocal()；0.2.2 已公开发布至 Maven Central，常规环境只需 mavenCentral()。'
+        message: '构建文件中包含 mavenLocal()；0.2.5 已公开发布至 Maven Central，常规环境只需 mavenCentral()。'
       })
     }
   }
@@ -107,7 +107,7 @@ export async function runDoctor({ dir = '.', platformUrl } = {}) {
           level: 'warn',
           code: 'LEGACY_PLATFORM_PORT',
           message: `${rel} 中包含旧端口 18092。`,
-          fix: '启澜 0.2.2 Docker 单容器默认端口已统一为 9296，请核对 sparktide.platform.base-url。'
+          fix: '启澜 0.2.5 Docker 单容器默认端口已统一为 9296，请核对 sparktide.platform.base-url。'
         })
       }
     }
@@ -128,7 +128,7 @@ export async function runDoctor({ dir = '.', platformUrl } = {}) {
             level: 'warn',
             code: 'FRONTEND_VERSION_MISMATCH',
             message: `检测到多个不同版本的 @sparktide/* 包：${sparkDeps.map(([k, v]) => `${k}@${v}`).join(', ')}`,
-            fix: '建议将所有 @sparktide/* 包对齐到同一版本（如 0.2.2）。'
+            fix: '建议将所有 @sparktide/* 包对齐到同一版本（如 0.2.5）。'
           })
         } else {
           checks.push({
@@ -157,7 +157,7 @@ export async function runDoctor({ dir = '.', platformUrl } = {}) {
         level: 'error',
         code: 'PLATFORM_UNREACHABLE',
         message: `启澜平台地址 ${probe.url} 不可达：${probe.error}`,
-        fix: '请确认 Docker 容器已启动且端口映射为 9296（如 docker run -p 9296:9296 ghcr.io/x-stdev/sparktide-platform:0.2.2）。'
+        fix: '请确认 Docker 容器已启动且端口映射为 9296（如 docker run -p 9296:9296 ghcr.io/x-stdev/sparktide-platform:0.2.5）。'
       })
     }
   }

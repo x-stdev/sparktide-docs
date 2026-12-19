@@ -13,7 +13,7 @@ import {
 import { formatDoctorReport, runDoctor } from '../src/doctor.mjs'
 import { startMcpStdioServer } from '../src/mcp-server.mjs'
 
-const VERSION = '0.2.2'
+const VERSION = '0.2.5'
 
 function printHelp() {
   console.log(`SparkTide (启澜) 官方文档 MCP Server & CLI (v${VERSION})
