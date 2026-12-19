@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { explainStatus, operationAnchor, operationErrors, publicErrorMarkdown, unavailable } from './reference-errors.mjs'
@@ -14,6 +14,7 @@ const dataRoot = path.resolve('docs/.vitepress/api-data', version)
 await mkdir(root, { recursive: true })
 await mkdir(dataRoot, { recursive: true })
 
+const hasEventV2 = existsSync(path.resolve('docs/public', '版本', version, 'agent-event-v2.schema.json'))
 const download = `/版本/${version}`
 const readContract = name => readFile(path.resolve('docs/public', '版本', version, name), 'utf8').then(JSON.parse)
 const contract = await readContract('openapi.json')
@@ -681,7 +682,7 @@ await writeFile(
   [...groups.keys(), '业务聊天接口'].map(name => `- [${name}](${name}.md)`).join('\n') +
   `\n\n## 错误码参考\n\n每个接口的响应标签页已直接附带对应状态码的常见错误与处理建议；完整错误码与领域错误索引见[公共错误码](../公共错误码.md)。\n\n` +
   `## 下载 OpenAPI 与 Schema 文件\n\n` +
-  ['openapi.json', 'business-chat.openapi.json', 'agent-event.schema.json', 'knowledge-callback.schema.json', 'remote-model.schema.json'].map(name => `- [${name}](${download}/${name})`).join('\n') +
+  ['openapi.json', 'business-chat.openapi.json', 'agent-event.schema.json', ...(hasEventV2 ? ['agent-event-v2.schema.json'] : []), 'knowledge-callback.schema.json', 'remote-model.schema.json'].map(name => `- [${name}](${download}/${name})`).join('\n') +
   '\n\n## 调用前注意\n\n1. 浏览器只调用业务后端聊天网关（`/api/ai`）；平台接口供后端与受控运维客户端调用。\n2. 身份校验始终由认证层决定，请求体中的 `appId` 或 `context` 不能代替权限。\n3. 写操作请携带并保留 `Idempotency-Key`；结果未确认时先查询原状态，不要盲目重试。\n4. HTTP 返回 200 / 202 仅表示任务已受理，最终结果请以流式事件或任务终态为准。\n'
 )
 written.push(readme)
@@ -719,7 +720,7 @@ function domainErrorMarkdown() {
 }
 
 async function generateEventProtocolData() {
-  const schema = await readContract('agent-event.schema.json')
+  const schema = await readContract(hasEventV2 ? 'agent-event-v2.schema.json' : 'agent-event.schema.json')
   const COMMON_AGENT_CTX = new Set(['agentCallId', 'parentAgentCallId', 'depth', 'agentId', 'agentVersion'])
 
   const FIELD_GUIDE = {
@@ -832,10 +833,17 @@ async function generateEventProtocolData() {
   }
 
   const out = {}
-  for (const rule of (schema.allOf || [])) {
-    const ev = rule.if?.properties?.event?.const
-    const dataSchema = rule.then?.properties?.data
-    if (!ev || !dataSchema) continue
+  for (const ev of schema.properties.event.enum) {
+    // 合并事件族的公共字段及单事件约束。依赖 data 内容的条件保留在完整 Schema 中。
+    const rules = schema.allOf.filter(rule => {
+      const condition = rule.if?.properties
+      return !condition?.data && (condition?.event?.const === ev || condition?.event?.enum?.includes(ev))
+    }).map(rule => rule.then.properties.data)
+    if (!rules.length) throw new Error(`事件缺少数据定义：${ev}`)
+    const dataSchema = rules.length === 1 ? rules[0] : {
+      ...rules[0], properties: Object.assign({}, ...rules.map(rule => rule.properties)),
+      required: [...new Set(rules.flatMap(rule => rule.required ?? []))],
+    }
 
     let filteredSchema = dataSchema
     if (ev !== 'agent.started' && dataSchema.properties) {
